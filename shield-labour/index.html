@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shield Labour Solutions | Labour Law and POPIA Retainers for Gauteng Employers</title>
+<meta name="description" content="Sample website for Shield Labour Solutions: labour law retainers, disciplinary hearings, CCMA representation, retrenchments and POPIA compliance, with free employer tools.">
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132c52;--slate:#4a5870;--gold:#c9a24d;--gold2:#e6c77a;--emerald:#1f9d74;--bg:#f5f7fa;--line:#e2e7ee;--red:#c2413b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b2536;background:#fff;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.top{background:var(--navy);color:#dbe3ef;font-size:13px;padding:7px 0}
+.top .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top a{text-decoration:none}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--navy)}
+.brand small{display:block;font-weight:500;color:var(--slate);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.menu{display:flex;gap:20px;align-items:center}
+.menu a{text-decoration:none;font-size:15px;color:#2a3650}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:20px}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:10px;padding:12px 20px;font-weight:600;font-size:15px;text-decoration:none;text-align:center;transition:.15s}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--gold2)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn.outline{background:#fff;border:1px solid var(--navy);color:var(--navy)}
+.btn.wa{background:#1fa855;color:#fff}
+.hero{background:linear-gradient(135deg,#081830 0%,#0f2a50 60%,#173a6b 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,77,.25),transparent 70%)}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;position:relative;z-index:1}
+.eyebrow{color:var(--gold2);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:44px;line-height:1.12;margin:10px 0 14px}
+.hero p.lead{font-size:18px;color:#d5deec;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:8px;color:#e3e9f3}
+.ticks li:before{content:"✓";color:var(--gold2);font-weight:700;margin-right:9px}
+.heroCard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:22px}
+.heroCard h3{margin:0 0 12px;font-size:18px}
+.toolLinks{display:grid;gap:10px}
+.toolLinks a{display:flex;justify-content:space-between;align-items:center;background:#fff;color:var(--navy);text-decoration:none;border-radius:12px;padding:13px 15px;font-weight:600}
+.toolLinks a span{color:var(--gold)}
+section{padding:64px 0}
+section.alt{background:var(--bg)}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:32px;color:var(--navy);margin:6px 0 10px;line-height:1.2}
+.sub{color:var(--slate);max-width:720px;margin:0 0 26px}
+.label{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(11,31,58,.04)}
+.card h3{margin:10px 0 8px;color:var(--navy);font-size:19px}
+.card p{margin:0;color:var(--slate);font-size:15px}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--slate);font-size:15px}
+.ico{width:44px;height:44px;border-radius:12px;background:#eef2f8;display:flex;align-items:center;justify-content:center;font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{color:var(--slate);font-size:14px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 24px rgba(11,31,58,.06)}
+.tool h3{margin:0 0 4px;color:var(--navy);font-size:22px}
+.toolHead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.badge{font-size:12px;background:#eef7f3;color:var(--emerald);border:1px solid #cdeadd;padding:4px 10px;border-radius:99px;font-weight:600}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fafbfd}
+.opts input{display:none}
+.opts input:checked + span{font-weight:700}
+.opts label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.two{display:grid;grid-template-columns:1.3fr .7fr;gap:22px}
+.result{background:var(--navy);color:#fff;border-radius:16px;padding:20px;align-self:start;position:sticky;top:84px}
+.result .score{font-size:46px;font-weight:800;line-height:1}
+.meter{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin:12px 0}
+.meter i{display:block;height:100%;width:0;background:var(--gold);transition:.4s}
+.result ul{padding-left:18px;margin:8px 0 14px;font-size:14px;color:#e3e9f3}
+label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px;color:#2a3650}
+input[type=number],input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],select,textarea{width:100%;padding:11px 12px;border:1px solid #cfd6e1;border-radius:10px;font-size:15px;font-family:inherit;background:#fff}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.2);padding:8px 0;font-size:15px}
+.kv b{text-align:right}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tier{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fafbfd}
+.tier.on{border-color:var(--gold);background:#fff9ec;box-shadow:0 0 0 2px var(--gold) inset}
+.tier h4{margin:0 0 4px;color:var(--navy)}
+.tier small{color:var(--slate)}
+.tier ul{padding-left:16px;margin:8px 0 0;font-size:13.5px;color:#33405a}
+.chat{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chatTop{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ddc97}
+.chatBody{padding:16px;background:#f7f9fc;min-height:220px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:15px}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg ol{margin:6px 0 0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+.chip{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px;font-weight:600}
+.chip:hover{background:var(--navy);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.step:before{counter-increment:s;content:counter(s);display:flex;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--navy);align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.quote p{font-style:italic;color:#2a3650;margin:0 0 12px}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:700}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer;color:var(--navy)}
+.faq p{color:var(--slate);margin:10px 0 0}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1;min-width:110px;text-align:center;border:1px solid #cfd6e1;border-radius:10px;padding:10px;cursor:pointer;font-weight:600;font-size:14px}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--navy);color:#fff;border-color:var(--navy)}
+.ok{display:none;background:#eef7f3;border:1px solid #cdeadd;border-radius:12px;padding:14px;margin-top:12px;color:#145c44}
+.appBand{background:linear-gradient(135deg,#0b1f3a,#173a6b);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.phoneMock{background:#fff;color:#1b2536;border-radius:26px;padding:14px;max-width:260px;margin:0 auto;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.phoneMock .bar{height:6px;width:60px;background:#dde3ec;border-radius:9px;margin:0 auto 10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between}
+.pill{font-size:11px;border-radius:99px;padding:2px 8px;background:#eef7f3;color:var(--emerald);font-weight:700}
+footer{background:#081830;color:#b9c4d6;padding:36px 0 90px;font-size:14px}
+footer a{color:#e6c77a;text-decoration:none}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+.note{font-size:12.5px;color:var(--slate);margin-top:10px}
+.sample{background:#fff4d6;color:#6b4e0b;text-align:center;font-size:13px;padding:6px 10px;font-weight:600}
+.mobileBar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:8px;gap:8px}
+.mobileBar a{flex:1;padding:11px 6px;font-size:14px}
+@media (max-width:900px){
+ .hero .grid,.two,.book,.appBand{grid-template-columns:1fr}
+ .cards,.quotes,.steps{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .tiers{grid-template-columns:1fr}
+ .result{position:static}
+ h1{font-size:34px}
+ .menu{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;padding:14px 18px;border-bottom:1px solid var(--line);align-items:flex-start}
+ .menu.open{display:flex}
+ .burger{display:block}
+ .mobileBar{display:flex}
+ section{padding:48px 0}
+}
+@media (max-width:560px){.cards,.quotes,.steps{grid-template-columns:1fr}h1{font-size:30px}h2{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="sample">Sample preview website prepared for Shield Labour Solutions. Forms and tools are working demos.</div>
+<div class="top"><div class="wrap"><span>Gauteng, South Africa · Microsoft Teams, Zoom or face to face meetings</span><span><a href="tel:0711298863">071 129 8863</a> · <a href="mailto:abdul@shieldlabour.com">abdul@shieldlabour.com</a></span></div></div>
+<header class="nav"><div class="wrap">
+ <a class="brand" href="#top"><svg width="38" height="42" viewBox="0 0 38 42" aria-hidden="true"><path d="M19 1 36 7v13c0 10-7 18-17 21C9 38 2 30 2 20V7z" fill="#0b1f3a"/><path d="M19 5 32 9.6V20c0 7.8-5.3 14.4-13 17-7.7-2.6-13-9.2-13-17V9.6z" fill="none" stroke="#c9a24d" stroke-width="1.5"/><path d="M12 21l5 5 9-10" fill="none" stroke="#c9a24d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shield Labour Solutions<small>Labour Law and POPIA</small></span></a>
+ <button class="burger" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+ <nav class="menu" id="menu">
+  <a href="#services">Services</a><a href="#tools">Free Tools</a><a href="#triage">Ask Shield</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#app">Client App</a>
+  <a class="btn gold" href="#book">Book a Consultation</a>
+ </nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap grid">
+ <div>
+  <div class="eyebrow">Labour law compliance for Gauteng employers</div>
+  <h1>Protect your business before the CCMA, the inspector or a dispute arrives.</h1>
+  <p class="lead">Monthly labour law and POPIA retainers for SMEs and employers. Disciplinary hearings, retrenchments, CCMA and Bargaining Council representation, contracts, policies and POPIA compliance, explained in plain terms.</p>
+  <div class="cta"><a class="btn gold" href="#book">Book a Consultation</a><a class="btn wa" id="heroWa" href="#">WhatsApp Abdul</a><a class="btn ghost" href="#tools">Try the Free Tools</a></div>
+  <ul class="ticks"><li>Affordable monthly retainers tailored to your company size</li><li>Unbiased chairperson for internal disciplinary hearings</li><li>Four free compliance posters with every Labour Retainer sign up</li></ul>
+ </div>
+ <div class="heroCard">
+  <h3>Free employer tools</h3>
+  <div class="toolLinks">
+   <a href="#popia">POPIA and PAIA Readiness Score <span>→</span></a>
+   <a href="#s189">Section 189 Severance Estimator <span>→</span></a>
+   <a href="#retainer">Retainer Tier by Headcount <span>→</span></a>
+   <a href="#triage">Ask Shield: Labour Law Triage <span>→</span></a>
+   <a href="#app">See the Client App Demo <span>→</span></a>
+  </div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <div class="label">About us</div>
+ <h2>Clear labour law support, from specialists who treat your business as their own</h2>
+ <p class="sub">Founded in 2024, Shield Labour Solutions supports Gauteng businesses with professional labour law services. Our team is led by an LLB Honours graduate from the University of Johannesburg with six years of experience. Our mission is to elevate compliance within your business while empowering you with excellent service.</p>
+ <div class="stats"><div class="stat"><b>2024</b><span>Founded</span></div><div class="stat"><b>6+</b><span>Years experience</span></div><div class="stat"><b>LLB</b><span>Honours, University of Johannesburg</span></div><div class="stat"><b>3</b><span>Ways to meet: Teams, Zoom, face to face</span></div></div>
+</div></section>
+
+<section class="alt" id="services"><div class="wrap">
+ <div class="label">Our services</div>
+ <h2>Labour law solutions built around monthly retainers</h2>
+ <p class="sub">Labour issues are an unexpected cost that can become very expensive. Our retainer packages give you expert support every month.</p>
+ <div class="cards">
+  <div class="card"><div class="ico">⚖️</div><h3>Labour Law Retainer</h3><p>Ongoing support for disciplinary hearings, employee counselling, poor work performance, retrenchments and CCMA representation, plus work permit guidance.</p></div>
+  <div class="card"><div class="ico">🔒</div><h3>POPIA and PAIA Retainer</h3><p>Risk analysis, PAIA manual drafting, Information Officer appointment and registration with the Information Regulator, and staff training on storing and disposing of information.</p></div>
+  <div class="card"><div class="ico">📝</div><h3>Contracts, Codes and Policies</h3><p>Compliant employment contracts, confidentiality and restraint of trade agreements, and workplace codes, policies and procedures.</p></div>
+  <div class="card"><div class="ico">🧑‍⚖️</div><h3>Disciplinary Hearings and Inquiries</h3><p>Fair and unbiased chairing of internal hearings, conflict management and full documentation of internal procedures.</p></div>
+  <div class="card"><div class="ico">📉</div><h3>Retrenchment and Restructuring</h3><p>Guidance through section 189 and 189A of the LRA, from consultation notices to final selection and severance.</p></div>
+  <div class="card"><div class="ico">🏛️</div><h3>CCMA and Bargaining Councils</h3><p>Representation at conciliation, arbitration and applications, including unfair dismissal and unfair labour practice disputes.</p></div>
+  <div class="card"><div class="ico">🔍</div><h3>Labour Inspection Audits</h3><p>Legal audits to make sure you are compliant and ready for inspections by the Department of Employment and Labour.</p></div>
+  <div class="card"><div class="ico">💬</div><h3>Ad Hoc Legal Support</h3><p>Case by case help for a specific labour issue, starting at R980 per consultation.</p></div>
+  <div class="card"><div class="ico">📋</div><h3>Skills, COIDA and UIF</h3><p>Assistance with Workplace Skills Plans, ATR submissions, COIDA and UIF compliance.</p></div>
+ </div>
+</div></section>
+
+<section id="tools"><div class="wrap">
+ <div class="label">Built in tools</div>
+ <h2>Check your risk in two minutes</h2>
+ <p class="sub">These tools give employers a quick, practical view. They are guides only and not legal advice. For advice on your situation, book a consultation.</p>
+
+ <div class="tool" id="popia">
+  <div class="toolHead"><div><h3>POPIA and PAIA Compliance Readiness Score</h3><div class="note">Answer each question. Your score updates live.</div></div><span class="badge">Live score</span></div>
+  <div class="two"><div id="popiaQs"></div>
+   <div class="result"><div>Your readiness score</div><div class="score"><span id="popiaScore">0</span><span style="font-size:20px">/100</span></div><div class="meter"><i id="popiaBar"></i></div><div id="popiaBand" style="font-weight:700;color:var(--gold2)">Not answered yet</div><div style="margin-top:10px;font-weight:600">Gaps to fix</div><ul id="popiaGaps"><li>Answer the questions to see your gaps.</li></ul><a class="btn gold" id="popiaWa" href="#" style="width:100%">Send my score on WhatsApp</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="alt" id="s189" style="padding-top:0;background:#fff"><div class="wrap">
+ <div class="tool">
+  <div class="toolHead"><div><h3>LRA Section 189 Retrenchment Severance and Timeline Estimator</h3><div class="note">Estimates the statutory minimum severance of one week per completed year of service.</div></div><span class="badge">Calculator</span></div>
+  <div class="two">
+   <div>
+    <label class="f" for="empTotal">Total employees in the business</label><input type="number" id="empTotal" min="1" value="80">
+    <label class="f" for="empAff">Employees you may need to retrench</label><input type="number" id="empAff" min="1" value="12">
+    <label class="f" for="empPrev">Retrenchments in the previous 12 months</label><input type="number" id="empPrev" min="0" value="0">
+    <label class="f" for="avgSal">Average monthly salary per affected employee (R)</label><input type="number" id="avgSal" min="0" value="18000">
+    <label class="f" for="avgYrs">Average completed years of service</label><input type="number" id="avgYrs" min="0" value="5">
+    <label class="f" for="nDate">Planned date of the section 189(3) notice</label><input type="date" id="nDate">
+   </div>
+   <div class="result">
+    <div class="kv"><span>Process that applies</span><b id="rProc">Section 189A</b></div>
+    <div class="kv"><span>Weekly pay per employee</span><b id="rWeek">R0</b></div>
+    <div class="kv"><span>Severance per employee</span><b id="rEach">R0</b></div>
+    <div class="kv"><span>Total minimum severance</span><b id="rTot">R0</b></div>
+    <div class="kv"><span>Earliest dismissal date</span><b id="rEarly">n/a</b></div>
+    <p id="rNote" style="font-size:13.5px;color:#e3e9f3"></p>
+    <a class="btn gold" href="#book" style="width:100%">Have Shield manage the process</a>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="retainer" class="alt"><div class="wrap">
+ <div class="tool">
+  <div class="toolHead"><div><h3>Monthly Retainer Estimator</h3><div class="note">Move the slider to your number of employees to see the recommended tier.</div></div><span class="badge">By headcount</span></div>
+  <label class="f" for="hc">Number of employees: <b id="hcVal">25</b></label>
+  <input type="range" id="hc" min="1" max="250" value="25">
+  <div style="margin-top:10px"><label style="font-size:14px"><input type="checkbox" id="addPopia"> Add POPIA and PAIA compliance</label> <label style="font-size:14px"><input type="checkbox" id="addSkills"> Add Workplace Skills, COIDA and UIF</label></div>
+  <div class="tiers" id="tiers"></div>
+  <p class="note">Tier names are a sample structure for this preview. Monthly fees are confirmed by Shield Labour Solutions after a short consultation.</p>
+  <div class="cta"><a class="btn navy" id="retBook" href="#book">Request a retainer quote</a><a class="btn wa" id="retWa" href="#">Ask about this tier on WhatsApp</a></div>
+ </div>
+</div></section>
+
+<section id="triage"><div class="wrap">
+ <div class="label">Smart skill</div>
+ <h2>Ask Shield: SA Labour Law Triage Assistant</h2>
+ <p class="sub">Pick your situation and get instant, structured next steps based on the LRA, BCEA and POPIA, then continue on WhatsApp or book a consultation with your details filled in.</p>
+ <div class="chat">
+  <div class="chatTop"><span class="dot"></span><b>Shield Labour Assistant</b><span style="margin-left:auto;font-size:13px;opacity:.8">Online, 24/7 intake</span></div>
+  <div class="chatBody" id="chatBody"><div class="msg bot">Hello. I help employers work out what to do next. What is happening in your business right now?</div></div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <p class="note">Automated guidance for general information only. It does not replace advice from Shield Labour Solutions on your specific matter.</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <div class="label">How we work</div>
+ <h2>From first call to monthly peace of mind</h2>
+ <div class="steps">
+  <div class="step"><b>First consultation</b><p class="note">On Microsoft Teams, Zoom or face to face. We listen and explain your options.</p></div>
+  <div class="step"><b>Compliance review</b><p class="note">We check contracts, policies and POPIA readiness, and flag risks.</p></div>
+  <div class="step"><b>Retainer proposal</b><p class="note">A monthly package matched to your headcount and needs.</p></div>
+  <div class="step"><b>Ongoing support</b><p class="note">Hearings, advice, representation and monthly compliance reporting.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="label">Testimonials</div>
+ <h2>What our clients say</h2>
+ <div class="quotes">
+  <div class="quote"><p>"Abdul is an exceptional labour consultant. His dedication and commitment to assisting my business have been truly remarkable. Abdul's wealth of knowledge, coupled with his tireless work ethic, has provided invaluable guidance and support."</p><div class="who"><div class="av">AT</div><div><b>Aton Triester</b></div></div></div>
+  <div class="quote"><p>"Abdul was extremely efficient in assisting me with my hearing at the metal industry commission. Always well prepared and able to assist me with the best routes to follow."</p><div class="who"><div class="av">AS</div><div><b>Adriano Spezialetti</b></div></div></div>
+  <div class="quote"><p>"Excellent service, Abdul always managed to help the situations. Excellent communicator and negotiator and expert in the field."</p><div class="who"><div class="av">QK</div><div><b>Quanita Klaas</b></div></div></div>
+ </div>
+</div></section>
+
+<section class="alt faq" id="faq"><div class="wrap">
+ <div class="label">FAQ</div>
+ <h2>Answers to your labour law questions</h2>
+ <details><summary>How do I prepare for a disciplinary hearing?</summary><p>Investigate first, then give the employee written notice of the allegations, the date, time and place, with reasonable time to prepare. Allow representation by a fellow employee or trade union representative, keep minutes, and have the outcome confirmed in writing. Shield can chair the hearing as an unbiased chairperson.</p></details>
+ <details><summary>Can an employee be put in a hearing without a warning?</summary><p>For serious misconduct, such as assault, theft or gross dishonesty, a hearing may be appropriate without a prior warning. For less serious issues, progressive discipline such as counselling and written warnings usually applies. The disciplinary code and the facts of each case matter.</p></details>
+ <details><summary>What happens if an employee comes to work under the influence?</summary><p>Your policy should set out testing, the procedure and possible sanctions. Follow a fair process: investigate, give notice, hold a hearing where the employee can respond, and apply a consistent sanction. Safety sensitive roles are treated more strictly.</p></details>
+ <details><summary>What are the procedures for disciplinary hearings and retrenchments?</summary><p>Disciplinary hearings must follow procedural and substantive fairness under the Code of Good Practice. Retrenchments follow section 189 of the LRA, and section 189A for larger employers, with written notice, consultation on alternatives, selection criteria and severance pay.</p></details>
+ <details><summary>How can I ensure POPIA compliance for my business?</summary><p>Appoint and register an Information Officer, complete a risk analysis, draft a PAIA manual, put POPIA policies in place, and train your Information Officer and employees on storing and disposing of personal information. Our POPIA Retainer covers each step.</p></details>
+</div></section>
+
+<section id="app" style="padding-top:0"><div class="wrap">
+ <div class="appBand">
+  <div><div class="eyebrow">Client app concept</div><h2 style="color:#fff">Your retainer, in your pocket</h2><p style="color:#d5deec">A client app for retainer clients: an urgent help button for CCMA papers or Labour inspections, a case and hearing tracker, an HR and POPIA document vault, compliance reminders and POPIA staff training records.</p><a class="btn gold" href="../shield-labour-app/">Open the Mobile App Demo</a></div>
+  <div class="phoneMock"><div class="bar"></div><div style="font-weight:700;color:#0b1f3a;margin-bottom:8px">Shield Client Portal</div><div class="mini"><span>Urgent help</span><span class="pill" style="background:#fdecea;color:#c2413b">1 tap</span></div><div class="mini"><span>CCMA conciliation</span><span class="pill">14 Jan</span></div><div class="mini"><span>PAIA manual</span><span class="pill">Up to date</span></div><div class="mini"><span>POPIA training</span><span class="pill">18 of 24</span></div><div class="note" style="text-align:center">Demo data</div></div>
+ </div>
+</div></section>
+
+<section class="alt" id="book"><div class="wrap book">
+ <div>
+  <div class="label">Book a consultation</div>
+  <h2>Let's talk about protecting your business</h2>
+  <p class="sub">Choose Microsoft Teams, Zoom or face to face. Tell us your headcount and issue so we can prepare.</p>
+  <p><b>Phone and WhatsApp:</b> <a href="tel:0711298863">071 129 8863</a><br><b>Email:</b> <a href="mailto:abdul@shieldlabour.com">abdul@shieldlabour.com</a><br><b>Address:</b> Gauteng, South Africa</p>
+ </div>
+ <form class="tool" id="bookForm" novalidate>
+  <label class="f" for="bName">Your name</label><input type="text" id="bName" required>
+  <label class="f" for="bCo">Company name</label><input type="text" id="bCo">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="f" for="bEmail">Email</label><input type="email" id="bEmail"></div><div><label class="f" for="bPhone">Phone</label><input type="tel" id="bPhone"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="f" for="bHc">Number of employees</label><input type="number" id="bHc" min="1"></div><div><label class="f" for="bIssue">Issue</label><select id="bIssue"><option>Monthly Labour Retainer</option><option>POPIA and PAIA compliance</option><option>Disciplinary hearing</option><option>CCMA or Bargaining Council matter</option><option>Retrenchment or restructuring</option><option>Labour inspection</option><option>Ad hoc consultation (from R980)</option></select></div></div>
+  <label class="f">Meeting type</label>
+  <div class="seg"><label><input type="radio" name="mt" value="Microsoft Teams" checked>Microsoft Teams</label><label><input type="radio" name="mt" value="Zoom">Zoom</label><label><input type="radio" name="mt" value="Face to face">Face to face</label></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="f" for="bDate">Preferred date</label><input type="date" id="bDate"></div><div><label class="f" for="bTime">Preferred time</label><input type="time" id="bTime"></div></div>
+  <label class="f" for="bMsg">Anything we should know?</label><textarea id="bMsg" rows="3"></textarea>
+  <div class="cta"><button class="btn gold" type="submit">Request Consultation</button><a class="btn wa" id="bookWa" href="#">Send via WhatsApp</a></div>
+  <div class="ok" id="bookOk"></div>
+  <p class="note">Demo form: requests are prepared on your device and are not sent to a server.</p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap fgrid">
+ <div><b style="color:#fff">Shield Labour Solutions (Pty) Ltd</b><p>Elevating compliance, empowering excellence. Labour law and POPIA compliance support for Gauteng employers.</p></div>
+ <div><b style="color:#fff">Contact</b><p>071 129 8863<br>abdul@shieldlabour.com<br>Gauteng, South Africa</p></div>
+ <div><b style="color:#fff">Explore</b><p><a href="#services">Services</a><br><a href="#tools">Free tools</a><br><a href="../shield-labour-app/">Client app demo</a><br><a href="#book">Book a consultation</a></p></div>
+</div><div class="wrap" style="margin-top:14px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px">Sample preview prepared for Shield Labour Solutions. Tool results are estimates and not legal advice.</div></footer>
+
+<div class="mobileBar"><a class="btn outline" href="tel:0711298863">Call</a><a class="btn wa" id="barWa" href="#">WhatsApp</a><a class="btn gold" href="#book">Book</a></div>
+
+<script>
+(function(){
+var WA='27711298863';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
+function $(id){return document.getElementById(id);}
+function setWa(id,t){var e=$(id); if(e) e.href=wa(t);}
+setWa('heroWa','Hello Abdul, I would like to know more about Shield Labour Solutions retainers.');
+setWa('barWa','Hello Abdul, I would like to know more about Shield Labour Solutions retainers.');
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){$('menu').classList.remove('open');});});
+
+/* POPIA score */
+var pq=[
+ ['Have you appointed an Information Officer?', 'Appoint an Information Officer (usually the head of the business).'],
+ ['Is your Information Officer registered with the Information Regulator?', 'Register the Information Officer with the Information Regulator.'],
+ ['Do you have a PAIA manual?', 'Draft a PAIA manual for your business.'],
+ ['Have you done a POPIA risk analysis for your industry?', 'Complete a POPIA risk analysis to find which policies apply.'],
+ ['Do you have written POPIA policies in place and implemented?', 'Draft and implement the POPIA policies that apply to you.'],
+ ['Has your Information Officer received POPIA training?', 'Train your Information Officer on their duties.'],
+ ['Have employees been trained on storing and disposing of personal information?', 'Train employees on how to store and dispose of personal information.'],
+ ['Do you have a process to securely dispose of old personal records?', 'Put a secure disposal process in place for paper and digital records.'],
+ ['Do you have agreements with service providers who handle personal information for you?', 'Put operator agreements in place with payroll, IT and other providers.'],
+ ['Do you have a plan for handling a data breach?', 'Prepare a data breach response plan and notification steps.']
+];
+var box=$('popiaQs');
+pq.forEach(function(q,i){
+ var d=document.createElement('div'); d.className='q';
+ d.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p><div class="opts">'+['Yes','Partly','No'].map(function(o){return '<label><input type="radio" name="pq'+i+'" value="'+o+'"><span>'+o+'</span></label>';}).join('')+'</div>';
+ box.appendChild(d);
+});
+function popiaCalc(){
+ var score=0, answered=0, gaps=[];
+ pq.forEach(function(q,i){
+  var c=document.querySelector('input[name="pq'+i+'"]:checked');
+  if(!c) return; answered++;
+  if(c.value==='Yes') score+=10; else if(c.value==='Partly'){score+=5; gaps.push(q[1]+' (partly done)');} else gaps.push(q[1]);
+ });
+ $('popiaScore').textContent=score; $('popiaBar').style.width=score+'%';
+ var band= answered===0? 'Not answered yet' : score>=85? 'Strong: keep it maintained' : score>=55? 'Moderate risk: some gaps to close' : 'High risk: act soon';
+ $('popiaBand').textContent=band+(answered? ' ('+answered+' of 10 answered)':'');
+ var ul=$('popiaGaps'); ul.innerHTML='';
+ if(answered===0) ul.innerHTML='<li>Answer the questions to see your gaps.</li>';
+ else if(gaps.length===0) ul.innerHTML='<li>No gaps found. An annual review keeps you compliant.</li>';
+ else gaps.forEach(function(g){var li=document.createElement('li'); li.textContent=g; ul.appendChild(li);});
+ setWa('popiaWa','Hello Abdul, I completed the POPIA and PAIA Readiness Score on your website. My score is '+score+'/100'+(gaps.length?' with '+gaps.length+' gap(s).':'')+' I would like help with POPIA compliance.');
+}
+box.addEventListener('change',popiaCalc); popiaCalc();
+
+/* Section 189 */
+function rand(n){return 'R'+Math.round(n).toLocaleString('en-ZA').replace(/,/g,' ');}
+function addDays(d,n){var x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x;}
+function fmt(d){return d.toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'});}
+(function(){var t=new Date(); $('nDate').value=t.toISOString().slice(0,10);})();
+function s189(){
+ var total=Math.max(1,+$('empTotal').value||1), aff=Math.max(1,+$('empAff').value||1), prev=Math.max(0,+$('empPrev').value||0);
+ var sal=Math.max(0,+$('avgSal').value||0), yrs=Math.max(0,Math.floor(+$('avgYrs').value||0));
+ var week=sal*12/52, each=week*yrs, tot=each*aff;
+ var thr = total<200?10 : total<300?20 : total<400?30 : total<500?40 : 50;
+ var big = total>50 && (aff+prev)>=thr;
+ $('rProc').textContent= big? 'Section 189A (large scale)' : 'Section 189';
+ $('rWeek').textContent=rand(week); $('rEach').textContent=rand(each); $('rTot').textContent=rand(tot);
+ var nd=$('nDate').value? new Date($('nDate').value+'T00:00:00') : new Date();
+ if(big){
+  $('rEarly').textContent=fmt(addDays(nd,60));
+  $('rNote').textContent='You employ more than 50 people and the number affected, plus retrenchments in the last 12 months, reaches '+thr+' or more, so section 189A applies. If a facilitator is appointed, dismissal notices generally cannot be issued until 60 days after the section 189(3) notice. Without a facilitator the employer must wait at least 30 days ('+fmt(addDays(nd,30))+').';
+ } else {
+  $('rEarly').textContent='After meaningful consultation';
+  $('rNote').textContent='Section 189 applies'+(total>50?' (the large scale thresholds in section 189A are not reached)':' (employers with 50 or fewer employees follow section 189)')+'. There is no fixed number of days, but consultation must be a genuine joint consensus seeking process before any dismissal.';
+ }
+}
+['empTotal','empAff','empPrev','avgSal','avgYrs','nDate'].forEach(function(id){$(id).addEventListener('input',s189);}); s189();
+
+/* Retainer tiers */
+var tiers=[
+ {n:'Starter Shield',r:'1 to 10 employees',max:10,i:['Phone and email labour advice','Employment contract templates','Basic disciplinary code','POPIA starter guidance']},
+ {n:'Business Shield',r:'11 to 50 employees',max:50,i:['Everything in Starter Shield','Chairing of disciplinary hearings','CCMA and Bargaining Council representation','Policies and procedures pack','Four free compliance posters']},
+ {n:'Enterprise Shield',r:'51 or more employees',max:1e9,i:['Everything in Business Shield','Retrenchment and restructuring support (section 189 and 189A)','Labour inspection audit and readiness','Quarterly compliance review']}
+];
+function retCalc(){
+ var h=+$('hc').value; $('hcVal').textContent=h>=250?'250+':h;
+ var idx=tiers.findIndex(function(t){return h<=t.max;});
+ var extra=[]; if($('addPopia').checked) extra.push('POPIA and PAIA compliance'); if($('addSkills').checked) extra.push('Workplace Skills, COIDA and UIF');
+ $('tiers').innerHTML=tiers.map(function(t,i){return '<div class="tier'+(i===idx?' on':'')+'"><h4>'+t.n+(i===idx?' · Recommended':'')+'</h4><small>'+t.r+'</small><ul>'+t.i.map(function(x){return '<li>'+x+'</li>';}).join('')+(i===idx?extra.map(function(x){return '<li><b>Added:</b> '+x+'</li>';}).join(''):'')+'</ul></div>';}).join('');
+ var msg='Hello Abdul, I used the Retainer Estimator. We have '+h+' employees and the '+tiers[idx].n+' tier was recommended'+(extra.length?', plus '+extra.join(' and '):'')+'. Please send me a quote.';
+ setWa('retWa',msg);
+ $('retBook').onclick=function(){ if(!$('bHc').value) $('bHc').value=h; $('bMsg').value='Interested in the '+tiers[idx].n+' retainer'+(extra.length?' plus '+extra.join(' and '):'')+'.'; };
+}
+['hc','addPopia','addSkills'].forEach(function(id){$(id).addEventListener('input',retCalc);}); retCalc();
+
+/* Triage */
+var issues={
+ 'CCMA referral received':{t:'CCMA or Bargaining Council referral received',s:['Note the date you received the referral and the case number on the notice.','Find the conciliation date and venue or online link, and diarise it.','Gather the contract, warnings, hearing minutes, outcome letter and payslips.','Decide who will represent the business. Employers may be represented by a director, employee or an employers\' organisation official.','Get advice before conciliation, because settlement offers made there can bind you.']},
+ 'Misconduct hearing':{t:'Employee misconduct',s:['Investigate and collect evidence, witness statements and any CCTV or records.','Check your disciplinary code for the offence and possible sanction.','If needed, suspend on full pay pending the hearing, after giving the employee a chance to respond.','Issue a written notice to attend a disciplinary hearing with the charges, date, time and right to representation.','Hold a fair hearing, keep minutes, and confirm the outcome and appeal rights in writing.']},
+ 'Labour inspection':{t:'Department of Employment and Labour inspection',s:['Ask the inspector for identification and note what they want to see.','Have employment contracts, payslips, attendance and leave records ready.','Check that the BCEA summary, UIF and COIDA records and compliance posters are displayed or available.','Do not sign an undertaking or compliance order without understanding the deadline.','Ask Shield to review any notice or order and help you respond in time.']},
+ 'Retrenchment planned':{t:'Retrenchment or restructuring',s:['Confirm the operational reason: economic, technological, structural or similar needs.','Check whether section 189 or section 189A applies using the estimator above.','Issue a written section 189(3) notice to consulting parties with the required information.','Consult in good faith on alternatives, selection criteria, timing and severance.','Pay at least one week\'s remuneration per completed year of service, unless the employee unreasonably refuses alternative employment.']},
+ 'POPIA registration':{t:'POPIA and PAIA compliance',s:['Appoint an Information Officer, usually the head of the organisation.','Register the Information Officer on the Information Regulator portal.','Draft your PAIA manual and make it available as required.','Complete a risk analysis and implement the POPIA policies for your industry.','Train the Information Officer and staff on storing and disposing of personal information.']},
+ 'Something else':{t:'General labour question',s:['Write down what happened, with dates and names.','Collect the relevant documents, such as contracts, warnings and messages.','Avoid taking action, such as dismissal, before getting advice.','Book a consultation or send a WhatsApp so Abdul can guide you.']}
+};
+var chips=$('chips');
+Object.keys(issues).forEach(function(k){var b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=k; b.onclick=function(){answer(k);}; chips.appendChild(b);});
+function answer(k){
+ var it=issues[k], body=$('chatBody');
+ var me=document.createElement('div'); me.className='msg me'; me.textContent=k; body.appendChild(me);
+ var bot=document.createElement('div'); bot.className='msg bot';
+ bot.innerHTML='<b>'+it.t+': suggested next steps</b><ol>'+it.s.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol><div class="cta" style="margin-top:10px"><a class="btn wa" target="_blank" rel="noopener" href="'+wa('Hello Abdul, I used the Ask Shield assistant about: '+it.t+'. Please advise.')+'">Continue on WhatsApp</a><a class="btn outline" href="#book">Book a consultation</a></div>';
+ body.appendChild(bot);
+ var bk=bot.querySelector('a.btn.outline'); bk.onclick=function(){var sel=$('bIssue'); var map={'CCMA referral received':'CCMA or Bargaining Council matter','Misconduct hearing':'Disciplinary hearing','Labour inspection':'Labour inspection','Retrenchment planned':'Retrenchment or restructuring','POPIA registration':'POPIA and PAIA compliance'}; if(map[k]) sel.value=map[k]; if(!$('bMsg').value) $('bMsg').value='From Ask Shield: '+it.t;};
+ bot.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* Booking */
+function bookingText(){
+ var mt=(document.querySelector('input[name="mt"]:checked')||{}).value||'';
+ return 'Consultation request for Shield Labour Solutions\nName: '+$('bName').value+'\nCompany: '+$('bCo').value+'\nEmail: '+$('bEmail').value+'\nPhone: '+$('bPhone').value+'\nEmployees: '+$('bHc').value+'\nIssue: '+$('bIssue').value+'\nMeeting: '+mt+'\nPreferred: '+$('bDate').value+' '+$('bTime').value+'\nNotes: '+$('bMsg').value;
+}
+$('bookForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var ok=$('bookOk');
+ if(!$('bName').value.trim() || (!$('bEmail').value.trim() && !$('bPhone').value.trim())){ ok.style.display='block'; ok.style.background='#fdecea'; ok.style.color='#8a2a25'; ok.textContent='Please enter your name and an email or phone number.'; return; }
+ ok.style.display='block'; ok.style.background='#eef7f3'; ok.style.color='#145c44';
+ ok.innerHTML='<b>Thank you, '+$('bName').value.replace(/</g,'')+'.</b> Your consultation request is ready. In the live version this goes straight to Abdul and you receive a confirmation email.<br><a class="btn wa" style="margin-top:8px" target="_blank" rel="noopener" href="'+wa(bookingText())+'">Send this request on WhatsApp</a>';
+});
+$('bookWa').addEventListener('click',function(e){e.preventDefault(); window.open(wa(bookingText()),'_blank');});
+})();
+</script>
+</body>
+</html>

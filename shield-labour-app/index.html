@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shield Labour Client App Demo</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0b1f3a;--navy2:#15325c;--gold:#c9a24d;--gold2:#e6c77a;--emerald:#1f9d74;--bg:#f3f5f9;--line:#e2e7ee;--slate:#5a6780;--red:#c2413b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Segoe UI',Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;background:radial-gradient(circle at 20% 10%,#173a6b,#08152a 60%);color:#1b2536;min-height:100vh}
+.stage{display:flex;gap:36px;justify-content:center;align-items:flex-start;padding:30px 16px}
+.side{color:#dbe3ef;max-width:340px;padding-top:20px}
+.side h1{font-family:Georgia,serif;font-size:30px;margin:8px 0;color:#fff}
+.side p{color:#c3cee0;font-size:15px}
+.side a{color:var(--gold2)}
+.side .tag{display:inline-block;background:rgba(201,162,77,.18);color:var(--gold2);border:1px solid rgba(201,162,77,.4);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.side ul{padding-left:18px;color:#c3cee0;font-size:14px}
+.viewToggle{display:flex;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;gap:4px;margin:14px 0}
+.viewToggle button{flex:1;border:0;background:transparent;color:#dbe3ef;padding:10px;border-radius:9px;font-weight:600;cursor:pointer;font-size:14px}
+.viewToggle button.on{background:var(--gold);color:var(--navy)}
+.phone{width:400px;height:850px;background:#000;border-radius:48px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 2px #2a3a55;position:relative;flex:none}
+.screen{background:var(--bg);border-radius:38px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.status{background:var(--navy);color:#fff;display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:13px;font-weight:600}
+.appHead{background:var(--navy);color:#fff;padding:8px 18px 16px}
+.appHead .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.appHead h2{margin:0;font-size:19px}
+.appHead small{color:#b9c6da;font-size:12px}
+.demoTag{background:rgba(255,255,255,.12);border-radius:99px;padding:3px 9px;font-size:11px;color:var(--gold2);font-weight:700;white-space:nowrap}
+.mToggle{display:none;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;margin-top:10px;gap:3px}
+.mToggle button{flex:1;border:0;background:transparent;color:#dbe3ef;padding:8px;border-radius:8px;font-weight:600;font-size:13px}
+.mToggle button.on{background:var(--gold);color:var(--navy)}
+.content{flex:1;overflow-y:auto;padding:14px 14px 90px;-webkit-overflow-scrolling:touch}
+.tabs{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px 12px;z-index:5}
+.tabs button{flex:1;border:0;background:none;font-size:11px;color:#7a869c;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 0}
+.tabs button span{font-size:20px}
+.tabs button.on{color:var(--navy);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.muted{color:var(--slate);font-size:13px}
+.hello{font-size:13px;color:var(--slate)}
+.panic{width:100%;border:0;border-radius:18px;background:linear-gradient(135deg,#d9483f,#a82c26);color:#fff;padding:18px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(194,65,59,.35);display:flex;align-items:center;justify-content:center;gap:10px}
+.panic small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font-size:12px;font-weight:600;color:var(--navy);cursor:pointer}
+.quick button span{display:block;font-size:22px;margin-bottom:4px}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer;display:inline-block;text-decoration:none;text-align:center}
+.btn.navy{background:var(--navy);color:#fff}.btn.gold{background:var(--gold);color:var(--navy)}.btn.wa{background:#1fa855;color:#fff}.btn.light{background:#eef2f8;color:var(--navy)}.btn.red{background:var(--red);color:#fff}
+.btn.block{display:block;width:100%}
+.rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item b{font-size:14px;color:#1b2536}
+.pill{font-size:11px;border-radius:99px;padding:3px 8px;font-weight:700;white-space:nowrap}
+.p-green{background:#e6f6ef;color:#157a58}.p-amber{background:#fff3d6;color:#8a6410}.p-red{background:#fdecea;color:#a82c26}.p-blue{background:#e8eefb;color:#24488a}.p-grey{background:#eef0f4;color:#5a6780}
+label.f{display:block;font-size:13px;font-weight:600;margin:10px 0 5px;color:#2a3650}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cfd6e1;border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #cfd6e1;background:#fff;border-radius:99px;padding:8px 12px;font-size:13px;cursor:pointer;font-weight:600;color:var(--navy)}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sheet{position:absolute;inset:0;background:rgba(8,21,42,.55);z-index:10;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .inner{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:18px 16px 22px;max-height:88%;overflow-y:auto}
+.sheet h3{margin:0 0 6px;color:var(--navy)}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-family:Georgia,serif;font-size:13.5px;line-height:1.5;white-space:pre-wrap;color:#1b2536}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:20;display:none;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:90%;text-align:center}
+.bar{height:8px;background:#e8ecf2;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--emerald)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:22px;color:var(--navy)}
+.kpi span{font-size:12px;color:var(--slate)}
+.subtabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.subtabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--navy)}
+.subtabs button.on{background:var(--gold);border-color:var(--gold)}
+.emp{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.emp:last-child{border-bottom:0}
+.switch{width:44px;height:26px;border-radius:99px;background:#cfd6e1;position:relative;border:0;cursor:pointer;flex:none}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--emerald)}.switch.on:after{left:21px}
+.hidden{display:none!important}
+@media (max-width:820px){
+ body{background:var(--bg)}
+ .stage{padding:0;display:block}
+ .side{display:none}
+ .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+ .screen{border-radius:0}
+ .mToggle{display:flex}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+ <div class="side">
+  <span class="tag">Interactive app demo</span>
+  <h1>Shield Labour Client App</h1>
+  <p>A concept app that keeps monthly retainer clients close to Abdul: urgent help, case tracking, a compliance vault and smart drafting tools.</p>
+  <div class="viewToggle" id="sideToggle"><button data-v="client" class="on">Client Portal View</button><button data-v="admin">Abdul's Growth and Admin View</button></div>
+  <ul><li>Urgent Help button for CCMA, inspections and misconduct</li><li>Cases and hearings tracker with new case entry</li><li>HR and POPIA vault with template previews</li><li>Charge sheet generator, POPIA training tracker and retainer value report</li></ul>
+  <p>All client names, cases and figures are demo data.<br><a href="../shield-labour/">← Back to the website sample</a></p>
+ </div>
+
+ <div class="phone"><div class="screen">
+  <div class="status"><span id="clock">09:41</span><span>5G ▮▮▮ 🔋</span></div>
+  <div class="appHead">
+   <div class="row"><div><h2 id="appTitle">Shield Client Portal</h2><small id="appSub">Demo client: Kestrel Logistics (Pty) Ltd</small></div><span class="demoTag">DEMO DATA</span></div>
+   <div class="mToggle" id="mToggle"><button data-v="client" class="on">Client Portal</button><button data-v="admin">Abdul Admin</button></div>
+  </div>
+  <div class="content" id="content"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="sheet" id="sheet"><div class="inner" id="sheetInner"></div></div>
+  <div class="toast" id="toast"></div>
+ </div></div>
+</div>
+
+<script>
+(function(){
+var WA='27711298863';
+function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var view='client', tab='home', skill='charge';
+var now=new Date(); $('clock').textContent=now.toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit',hour12:false});
+
+var cases=[
+ {ref:'GAJB 12345-26',type:'CCMA conciliation',who:'Unfair dismissal referral: T. Mokoena',date:'2027-01-14',status:'Scheduled',tone:'p-blue'},
+ {ref:'DH 018',type:'Disciplinary hearing',who:'Gross insubordination: S. Dlamini',date:'2026-12-23',status:'Notice issued',tone:'p-amber'},
+ {ref:'MEIBC 4410',type:'Bargaining Council arbitration',who:'Unfair labour practice: P. Nkosi',date:'2027-02-03',status:'Awaiting set down',tone:'p-grey'},
+ {ref:'DH 017',type:'Disciplinary hearing',who:'Poor work performance: L. van Wyk',date:'2026-12-05',status:'Final written warning',tone:'p-green'},
+ {ref:'R 003',type:'Retrenchment consultation',who:'Section 189: 4 warehouse roles',date:'2027-01-08',status:'Consultation 2 of 3',tone:'p-amber'}
+];
+var tickets=[];
+var vault=[
+ {n:'Employment Contract Checklist',d:'BCEA section 29 written particulars',s:'Ready',tone:'p-green',body:'EMPLOYMENT CONTRACT CHECKLIST (sample)\n\nWritten particulars required by section 29 of the BCEA:\n[x] Full name and address of employer\n[x] Name and occupation of employee\n[x] Place of work\n[x] Date employment began\n[x] Ordinary hours and days of work\n[x] Wage or rate, and how it is calculated\n[x] Rate for overtime\n[x] Other cash payments and payment in kind\n[x] Frequency of payment\n[ ] Deductions to be made\n[x] Leave entitlement\n[x] Notice period\n[ ] Description of council or sectoral determination\n[ ] List of documents forming part of the contract\n\nAlso recommended:\n[x] Confidentiality clause\n[ ] Restraint of trade (where justified)\n[x] POPIA consent and privacy notice'},
+ {n:'Disciplinary Code',d:'Version 3, reviewed November 2026',s:'Up to date',tone:'p-green',body:'DISCIPLINARY CODE (sample extract)\n\n1. Purpose\nTo promote fair and consistent discipline in line with the Code of Good Practice: Dismissal.\n\n2. Progressive discipline\nCounselling, verbal warning, written warning, final written warning, dismissal.\n\n3. Examples of serious misconduct\nTheft, fraud, assault, gross insubordination, being under the influence at work, unauthorised removal of company property.\n\n4. Hearing procedure\nWritten notice, reasonable time to prepare, representation by a fellow employee or trade union representative, opportunity to state a case, written outcome and appeal.'},
+ {n:'PAIA Manual',d:'Section 51 manual for private bodies',s:'Review due Jan 2027',tone:'p-amber',body:'PAIA MANUAL STATUS (sample)\n\nStatus: Drafted and in use\nLast review: January 2026\nNext review: January 2027\n\nContents:\n1. Contact details of the Information Officer\n2. Guide on how to use PAIA\n3. Records available without a request\n4. Records held under other legislation\n5. Subjects and categories of records\n6. Processing of personal information (POPIA section 51)\n7. Request procedure and fees'},
+ {n:'Information Officer Registration',d:'Registered with the Information Regulator',s:'Registered',tone:'p-green',body:'INFORMATION OFFICER (sample)\n\nInformation Officer: Operations Director\nDeputy Information Officer: HR Manager\nRegistration status: Registered with the Information Regulator\nLast details check: March 2026\n\nDuties:\n- Encourage compliance with POPIA\n- Handle requests made under PAIA\n- Work with the Information Regulator on investigations\n- Ensure staff are trained on POPIA'}
+];
+var alerts=[
+ {n:'BCEA summary poster',d:'Check the latest version is displayed at every site',due:'Due 15 Jan 2027',tone:'p-amber'},
+ {n:'Annual POPIA refresher training',d:'6 staff still outstanding',due:'Due 31 Jan 2027',tone:'p-amber'},
+ {n:'COIDA letter of good standing',d:'Renew before expiry',due:'Due 28 Feb 2027',tone:'p-blue'},
+ {n:'Workplace Skills Plan and ATR',d:'Submit to the SETA',due:'Due 30 Apr 2027',tone:'p-blue'}
+];
+var staff=[
+ {n:'Thabo M.',r:'Driver',done:true},{n:'Sipho D.',r:'Warehouse',done:true},{n:'Lerato v. W.',r:'Admin',done:true},
+ {n:'Priya N.',r:'Dispatch',done:true},{n:'Johan B.',r:'Driver',done:false},{n:'Aisha K.',r:'HR',done:true},
+ {n:'Mandla Z.',r:'Warehouse',done:false},{n:'Chantel P.',r:'Finance',done:true}
+];
+var pipeline=[
+ {n:'Ubuntu Fresh Foods',src:'POPIA Score tool',hc:34,st:'Proposal sent',tone:'p-amber'},
+ {n:'Ridgeway Security',src:'Ask Shield triage',hc:120,st:'Consultation booked',tone:'p-blue'},
+ {n:'Mokoena Attorneys',src:'Referral: Kestrel Logistics',hc:9,st:'New lead',tone:'p-grey'},
+ {n:'Bokamoso Civils',src:'Section 189 estimator',hc:62,st:'Retainer signed',tone:'p-green'}
+];
+var clients=[
+ {n:'Kestrel Logistics (Pty) Ltd',tier:'Business Shield',hc:48},{n:'Sandton Smile Dental',tier:'Starter Shield',hc:8},{n:'Vaal Steelworks',tier:'Enterprise Shield',hc:210}
+];
+
+function toast(t){var e=$('toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(function(){e.style.display='none';},2600);}
+function fmtD(s){var d=new Date(s+'T00:00:00'); return isNaN(d)? s : d.toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'});}
+function openSheet(h){$('sheetInner').innerHTML=h; $('sheet').classList.add('open');}
+function closeSheet(){$('sheet').classList.remove('open');}
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet')) closeSheet();});
+
+var clientTabs=[['home','🏠','Home'],['cases','📅','Cases'],['vault','🗂️','Vault'],['skills','✨','Skills'],['chat','💬','Contact']];
+var adminTabs=[['home','📊','Overview'],['cases','📅','Cases'],['pipeline','🧲','Pipeline'],['skills','✨','Skills'],['clients','👥','Clients']];
+
+function renderTabs(){
+ var t=view==='client'?clientTabs:adminTabs;
+ if(!t.some(function(x){return x[0]===tab;})) tab='home';
+ $('tabs').innerHTML=t.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===tab?'on':'')+'"><span>'+x[1]+'</span>'+x[2]+'</button>';}).join('');
+}
+function setView(v){
+ view=v; tab='home'; skill=v==='admin'?'report':'charge';
+ document.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',b.dataset.v===v);});
+ $('appTitle').textContent=v==='client'?'Shield Client Portal':'Shield Growth Admin';
+ $('appSub').textContent=v==='client'?'Demo client: Kestrel Logistics (Pty) Ltd':'Abdul, Shield Labour Solutions';
+ render();
+}
+document.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.v);});});
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; tab=b.dataset.t; render();});
+
+function render(){
+ renderTabs();
+ var c=$('content'), h='';
+ if(view==='client'){
+  if(tab==='home') h=cHome(); if(tab==='cases') h=cCases(); if(tab==='vault') h=cVault(); if(tab==='skills') h=cSkills(); if(tab==='chat') h=cChat();
+ } else {
+  if(tab==='home') h=aHome(); if(tab==='cases') h=cCases(true); if(tab==='pipeline') h=aPipe(); if(tab==='skills') h=aSkills(); if(tab==='clients') h=aClients();
+ }
+ c.innerHTML=h; c.scrollTop=0; bind();
+}
+
+/* CLIENT VIEWS */
+function cHome(){
+ var up=cases.slice().sort(function(a,b){return a.date<b.date?-1:1;}).filter(function(x){return x.status!=='Final written warning';})[0];
+ return '<div class="hello">Good day, HR Manager</div><h3 style="margin:2px 0 12px;color:var(--navy)">Your retainer is active</h3>'+
+ '<button class="panic" id="panicBtn">🚨 <span>Urgent Help<small>CCMA papers, Labour inspection or serious misconduct</small></span></button>'+
+ '<div class="quick"><button data-go="cases"><span>📅</span>Cases</button><button data-go="vault"><span>🗂️</span>HR Vault</button><button data-go="skills"><span>📝</span>Charge Sheet</button></div>'+
+ (tickets.length?'<div class="card"><h3>Your urgent requests</h3>'+tickets.map(function(t){return '<div class="item"><div><b>'+esc(t.type)+'</b><div class="muted">'+esc(t.id)+' · '+esc(t.note||'No details added')+'</div></div><span class="pill p-red">'+t.status+'</span></div>';}).join('')+'</div>':'')+
+ '<div class="card"><h3>Next key date</h3><div class="item"><div><b>'+esc(up.type)+'</b><div class="muted">'+esc(up.who)+'</div></div><span class="pill p-blue">'+fmtD(up.date)+'</span></div></div>'+
+ '<div class="card"><h3>Compliance snapshot</h3><div class="item"><div><b>POPIA staff training</b><div class="muted">'+staff.filter(function(s){return s.done;}).length+' of '+staff.length+' completed</div></div><span class="pill p-amber">In progress</span></div><div class="item"><div><b>PAIA manual</b></div><span class="pill p-amber">Review due Jan 2027</span></div><div class="item"><div><b>Information Officer</b></div><span class="pill p-green">Registered</span></div></div>'+
+ '<div class="card"><h3>Book a chairperson</h3><div class="muted">Request Abdul to chair a disciplinary hearing on Microsoft Teams, Zoom or face to face.</div><div class="rowb"><button class="btn navy" id="chairBtn">Request a hearing date</button></div></div>';
+}
+function cCases(admin){
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">'+(admin?'All client cases and hearings':'Cases and Hearings')+'</h3>'+
+ '<div class="card">'+cases.map(function(x,i){return '<div class="item" data-case="'+i+'" style="cursor:pointer"><div><b>'+esc(x.type)+'</b><div class="muted">'+esc(x.who)+'</div><div class="muted">Ref '+esc(x.ref)+(admin?' · Kestrel Logistics':'')+'</div></div><div style="text-align:right"><span class="pill '+x.tone+'">'+esc(x.status)+'</span><div class="muted" style="margin-top:4px">'+fmtD(x.date)+'</div></div></div>';}).join('')+'</div>'+
+ '<button class="btn gold block" id="addCase">+ Add a new case</button><p class="muted" style="text-align:center">Sample cases for demo purposes only.</p>';
+}
+function cVault(){
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">HR and POPIA Vault</h3><div class="card">'+vault.map(function(v,i){return '<div class="item"><div><b>'+esc(v.n)+'</b><div class="muted">'+esc(v.d)+'</div><div class="rowb"><button class="btn light" data-doc="'+i+'">Preview</button><button class="btn light" data-dl="'+i+'">Download</button></div></div><span class="pill '+v.tone+'">'+esc(v.s)+'</span></div>';}).join('')+'</div>'+
+ '<div class="card"><h3>Compliance alerts</h3>'+alerts.map(function(a){return '<div class="item"><div><b>'+esc(a.n)+'</b><div class="muted">'+esc(a.d)+'</div></div><span class="pill '+a.tone+'">'+esc(a.due)+'</span></div>';}).join('')+'</div>';
+}
+function skillTabs(list){return '<div class="subtabs">'+list.map(function(s){return '<button data-skill="'+s[0]+'" class="'+(skill===s[0]?'on':'')+'">'+s[1]+'</button>';}).join('')+'</div>';}
+function cSkills(){
+ if(skill!=='charge' && skill!=='training') skill='charge';
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">Smart Skills</h3>'+skillTabs([['charge','Charge Sheet Generator'],['training','POPIA Training Tracker']])+(skill==='charge'?chargeForm():trainingView(false));
+}
+function chargeForm(){
+ return '<div class="card"><h3>Disciplinary Charge Sheet and Notice</h3><div class="muted">Generates a draft notice to attend a disciplinary hearing for Abdul or HR to review.</div>'+
+ '<label class="f">Offence type</label><select id="offence"><option>Gross insubordination</option><option>Theft or unauthorised possession</option><option>Under the influence of alcohol or drugs</option><option>Absent without leave</option><option>Negligence causing loss</option><option>Poor work performance</option><option>Breach of confidentiality</option></select>'+
+ '<label class="f">Employee name</label><input id="empName" value="Sipho Dlamini">'+
+ '<label class="f">Employee position</label><input id="empPos" value="Warehouse Supervisor">'+
+ '<label class="f">Short description of the incident</label><textarea id="incident" rows="2">Refused a lawful instruction from the operations manager in front of the team on 15 December 2026.</textarea>'+
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="f">Hearing date</label><input type="date" id="hDate" value="2026-12-23"></div><div><label class="f">Hearing time</label><input type="time" id="hTime" value="10:00"></div></div>'+
+ '<label class="f">Venue or platform</label><select id="hVenue"><option>Company boardroom, face to face</option><option>Microsoft Teams</option><option>Zoom</option></select>'+
+ '<div class="rowb"><button class="btn navy" id="genCharge">Generate notice</button></div></div><div id="chargeOut"></div>';
+}
+var offences={
+ 'Gross insubordination':'Gross insubordination, in that you refused or failed to carry out a lawful and reasonable instruction.',
+ 'Theft or unauthorised possession':'Theft or unauthorised possession of company property.',
+ 'Under the influence of alcohol or drugs':'Being under the influence of alcohol or drugs while on duty.',
+ 'Absent without leave':'Absence from work without permission or a valid reason.',
+ 'Negligence causing loss':'Negligence in the performance of your duties, resulting in loss or damage.',
+ 'Poor work performance':'Poor work performance, in that you failed to meet the required performance standard.',
+ 'Breach of confidentiality':'Breach of confidentiality by disclosing or misusing confidential company information.'
+};
+function buildCharge(){
+ var o=$('offence').value, n=$('empName').value||'[Employee name]', p=$('empPos').value||'[Position]', inc=$('incident').value, d=$('hDate').value, t=$('hTime').value, v=$('hVenue').value;
+ var perf = o==='Poor work performance';
+ return 'NOTICE TO ATTEND A '+(perf?'POOR WORK PERFORMANCE INQUIRY':'DISCIPLINARY HEARING')+'\n\nTo: '+n+' ('+p+')\nFrom: Kestrel Logistics (Pty) Ltd\nDate issued: '+fmtD(new Date().toISOString().slice(0,10))+'\n\nYou are hereby notified to attend a '+(perf?'poor work performance inquiry':'disciplinary hearing')+' on '+fmtD(d)+' at '+t+', held at: '+v+'.\n\nALLEGATION\n'+offences[o]+'\n\nDetails: '+inc+'\n\nYOUR RIGHTS\n1. You have the right to be informed of the allegation in a language you understand, and you have been given reasonable time to prepare.\n2. You may be represented by a fellow employee or a trade union representative.\n3. You may state your case, call witnesses and question the evidence against you.\n4. You may request an interpreter if needed.\n5. You will receive the outcome in writing, with reasons, and you may appeal in terms of company policy.\n\nPlease note that if you fail to attend without a valid reason, the hearing may proceed in your absence.\n\n______________________        ______________________\nEmployer representative        Employee acknowledgement of receipt\n\nDRAFT for review by Shield Labour Solutions. Aligned with the Code of Good Practice: Dismissal (Schedule 8 of the LRA). Demo document.';
+}
+function trainingView(admin){
+ var done=staff.filter(function(s){return s.done;}).length, pct=Math.round(done/staff.length*100);
+ return '<div class="card"><h3>POPIA Staff Training Tracker</h3><div class="muted">'+(admin?'Kestrel Logistics (Pty) Ltd · ':'')+done+' of '+staff.length+' employees completed ('+pct+'%)</div><div class="bar"><i style="width:'+pct+'%"></i></div><div style="margin-top:10px">'+staff.map(function(s,i){return '<div class="emp"><div><b>'+esc(s.n)+'</b> <span class="muted">'+esc(s.r)+'</span></div><button class="switch'+(s.done?' on':'')+'" data-staff="'+i+'" aria-label="Toggle training"></button></div>';}).join('')+'</div><div class="rowb"><button class="btn gold" id="certBtn">Issue completion certificates</button>'+(done<staff.length?'<button class="btn light" id="remindBtn">Remind outstanding staff</button>':'')+'</div><div id="certOut"></div></div>';
+}
+function cChat(){
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">Contact Abdul</h3><div class="card"><div class="item"><div><b>Abdul</b><div class="muted">Shield Labour Solutions</div></div><span class="pill p-green">Retainer support</span></div><div class="rowb"><a class="btn wa" target="_blank" rel="noopener" href="'+wa('Hello Abdul, this is Kestrel Logistics. I need help with a labour matter.')+'">WhatsApp</a><a class="btn navy" href="tel:0711298863">Call 071 129 8863</a><a class="btn light" href="mailto:abdul@shieldlabour.com">Email</a></div></div>'+
+ '<div class="card"><h3>Meetings</h3><div class="muted">Consultations on Microsoft Teams, Zoom or face to face.</div></div>'+
+ '<div class="card"><h3>Refer a business, get a free month</h3><div class="muted">Refer another employer. When they sign a monthly retainer, you receive one free month of your retainer.</div><div class="rowb"><button class="btn gold" id="referBtn">Send a referral</button></div></div>'+
+ '<div class="card"><h3>Website sample</h3><a class="btn light" href="../shield-labour/">Open the Shield Labour website sample</a></div>';
+}
+
+/* ADMIN VIEWS */
+function aHome(){
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">Growth overview</h3><div class="kpi"><div><b>14</b><span>Active retainers</span></div><div><b>R'+'86 400'.replace(' ',' ')+'</b><span>Monthly retainer revenue</span></div><div><b>'+(4+pipeline.filter(function(p){return p.st==='New lead';}).length)+'</b><span>Open leads</span></div><div><b>96%</b><span>Retainer retention (12 months)</span></div></div>'+
+ (tickets.length?'<div class="card" style="margin-top:12px"><h3>Urgent tickets</h3>'+tickets.map(function(t){return '<div class="item"><div><b>'+esc(t.type)+'</b><div class="muted">'+esc(t.id)+' · '+esc(t.client)+'</div></div><span class="pill p-red">'+t.status+'</span></div>';}).join('')+'</div>':'')+
+ '<div class="card" style="margin-top:12px"><h3>This week</h3><div class="item"><div><b>Disciplinary hearing DH 018</b><div class="muted">Kestrel Logistics · chairing</div></div><span class="pill p-amber">23 Dec</span></div><div class="item"><div><b>CCMA conciliation</b><div class="muted">GAJB 12345-26</div></div><span class="pill p-blue">14 Jan</span></div><div class="item"><div><b>Monthly value reports</b><div class="muted">14 clients</div></div><span class="pill p-green">Ready to send</span></div></div>'+
+ '<div class="card"><h3>Referrals</h3><div class="item"><div><b>3 referrals this quarter</b><div class="muted">1 converted to a retainer</div></div><span class="pill p-green">1 free month awarded</span></div></div><p class="muted" style="text-align:center">All figures are demo data.</p>';
+}
+function aPipe(){
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">Lead magnet to retainer pipeline</h3><div class="card">'+pipeline.map(function(p,i){return '<div class="item"><div><b>'+esc(p.n)+'</b><div class="muted">Source: '+esc(p.src)+' · '+p.hc+' employees</div><div class="rowb"><button class="btn light" data-advance="'+i+'">Move to next stage</button></div></div><span class="pill '+p.tone+'">'+esc(p.st)+'</span></div>';}).join('')+'</div><p class="muted">Leads come from the website tools, the Ask Shield triage assistant and client referrals. Demo data.</p>';
+}
+function aSkills(){
+ if(['charge','training','report','summary'].indexOf(skill)<0) skill='report';
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">Smart Skills for Abdul</h3>'+skillTabs([['report','Retainer Value Report'],['charge','Charge Sheet'],['summary','Case Intake Summary'],['training','POPIA Training']])+
+ (skill==='report'?reportView():skill==='charge'?chargeForm():skill==='summary'?summaryView():trainingView(true));
+}
+function reportView(){
+ return '<div class="card"><h3>Monthly Retainer Value Report</h3><div class="muted">Shows each client what their retainer delivered, so they see the value and stay.</div><label class="f">Client</label><select id="repClient">'+clients.map(function(c,i){return '<option value="'+i+'">'+esc(c.n)+'</option>';}).join('')+'</select><label class="f">Month</label><input type="month" id="repMonth" value="2026-12"><div class="rowb"><button class="btn navy" id="genReport">Generate report</button></div></div><div id="reportOut"></div>';
+}
+function summaryView(){
+ return '<div class="card"><h3>AI Case Intake Summarizer</h3><div class="muted">Paste notes or messages from a new client to get a one page summary.</div><label class="f">Intake notes</label><textarea id="sumIn" rows="5">Employee dismissed on 2 December 2026 for absenteeism. CCMA referral received 10 December, conciliation set for 14 January 2027. Two written warnings on file from 2026. No hearing minutes found yet.</textarea><div class="rowb"><button class="btn navy" id="genSummary">Summarize</button></div></div><div id="sumOut"></div>';
+}
+function aClients(){
+ return '<h3 style="margin:4px 0 10px;color:var(--navy)">Retainer clients</h3><div class="card">'+clients.map(function(c){return '<div class="item"><div><b>'+esc(c.n)+'</b><div class="muted">'+esc(c.tier)+' · '+c.hc+' employees</div></div><span class="pill p-green">Active</span></div>';}).join('')+'</div><div class="card"><h3>Upsell prompts</h3><div class="item"><div><b>Sandton Smile Dental</b><div class="muted">No POPIA retainer yet</div></div><span class="pill p-amber">Offer POPIA</span></div><div class="item"><div><b>Vaal Steelworks</b><div class="muted">Workplace Skills Plan due April</div></div><span class="pill p-blue">Offer Skills</span></div></div><p class="muted" style="text-align:center">Demo data.</p>';
+}
+
+/* BINDINGS */
+function bind(){
+ document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){tab=b.dataset.go; render();};});
+ document.querySelectorAll('[data-skill]').forEach(function(b){b.onclick=function(){skill=b.dataset.skill; render();};});
+ var pb=$('panicBtn'); if(pb) pb.onclick=openPanic;
+ var cb=$('chairBtn'); if(cb) cb.onclick=function(){openSheet('<h3>Request a chairperson</h3><label class="f">Preferred date</label><input type="date" id="chDate"><label class="f">Platform</label><select id="chPlat"><option>Microsoft Teams</option><option>Zoom</option><option>Face to face</option></select><label class="f">Employee and allegation</label><input id="chNote" placeholder="For example: hearing for late coming"><div class="rowb"><button class="btn navy" id="chSend">Send request</button><button class="btn light" id="shClose">Cancel</button></div>'); $('chSend').onclick=function(){closeSheet(); toast('Chairperson request sent to Abdul (demo)');}; $('shClose').onclick=closeSheet;};
+ var ac=$('addCase'); if(ac) ac.onclick=openAddCase;
+ document.querySelectorAll('[data-doc]').forEach(function(b){b.onclick=function(){var v=vault[+b.dataset.doc]; openSheet('<h3>'+esc(v.n)+'</h3><div class="doc">'+esc(v.body)+'</div><div class="rowb"><button class="btn navy" data-dl2="'+b.dataset.doc+'">Download</button><button class="btn light" id="shClose">Close</button></div>'); $('shClose').onclick=closeSheet; document.querySelector('[data-dl2]').onclick=function(){download(v.n,v.body);};};});
+ document.querySelectorAll('[data-dl]').forEach(function(b){b.onclick=function(){var v=vault[+b.dataset.dl]; download(v.n,v.body);};});
+ var g=$('genCharge'); if(g) g.onclick=function(){var txt=buildCharge(); $('chargeOut').innerHTML='<div class="card"><h3>Draft notice</h3><div class="doc" id="chargeDoc">'+esc(txt)+'</div><div class="rowb"><button class="btn navy" id="dlCharge">Download</button><button class="btn light" id="cpCharge">Copy</button><a class="btn wa" target="_blank" rel="noopener" href="'+wa('Hello Abdul, please review this draft disciplinary notice:\n\n'+txt)+'">Send to Abdul</a></div><p class="muted">Draft for review only. Demo document.</p></div>'; $('dlCharge').onclick=function(){download('Disciplinary notice draft',txt);}; $('cpCharge').onclick=function(){ if(navigator.clipboard) navigator.clipboard.writeText(txt); toast('Copied'); }; $('chargeOut').scrollIntoView({behavior:'smooth'});};
+ document.querySelectorAll('[data-staff]').forEach(function(b){b.onclick=function(){var s=staff[+b.dataset.staff]; s.done=!s.done; render();};});
+ var ce=$('certBtn'); if(ce) ce.onclick=function(){var d=staff.filter(function(s){return s.done;}); $('certOut').innerHTML=d.map(function(s){return '<div class="doc" style="margin-top:8px;text-align:center"><b>Certificate of Completion</b>\n\nThis certifies that\n<b>'+esc(s.n)+'</b>\ncompleted POPIA awareness training on storing and disposing of personal information.\n\nKestrel Logistics (Pty) Ltd · Shield Labour Solutions\nDemo certificate</div>';}).join('')+(d.length?'<div class="rowb"><button class="btn light" id="dlCerts">Download all certificates</button></div>':''); var dc=$('dlCerts'); if(dc) dc.onclick=function(){download('POPIA certificates',d.map(function(s){return 'Certificate of Completion: '+s.n+' completed POPIA awareness training. Kestrel Logistics (Pty) Ltd. Demo certificate.';}).join('\n\n'));};};
+ var rb=$('remindBtn'); if(rb) rb.onclick=function(){toast('Reminder sent to '+staff.filter(function(s){return !s.done;}).length+' staff (demo)');};
+ var gr=$('genReport'); if(gr) gr.onclick=function(){var c=clients[+$('repClient').value], m=$('repMonth').value; var txt='MONTHLY RETAINER VALUE REPORT\n'+c.n+'\nMonth: '+m+'\nRetainer: '+c.tier+' ('+c.hc+' employees)\n\nWhat we delivered this month\n- 2 disciplinary hearings chaired\n- 7 labour advice queries answered\n- 1 CCMA conciliation prepared and attended\n- Disciplinary code updated\n- POPIA staff training completed for 6 employees\n\nRisks avoided\n- Procedural errors in hearings that could lead to unfair dismissal awards\n- Missed CCMA deadlines\n\nComing up\n- CCMA conciliation on 14 January 2027\n- PAIA manual annual review\n\nThank you for trusting Shield Labour Solutions.\nAbdul\n\nDemo report with sample figures.'; $('reportOut').innerHTML='<div class="card"><div class="doc">'+esc(txt)+'</div><div class="rowb"><button class="btn navy" id="dlRep">Download</button><button class="btn gold" id="sendRep">Send to client</button></div></div>'; $('dlRep').onclick=function(){download('Retainer value report',txt);}; $('sendRep').onclick=function(){toast('Report sent to '+c.n+' (demo)');};};
+ var gs=$('genSummary'); if(gs) gs.onclick=function(){var t=$('sumIn').value; var dates=(t.match(/\d{1,2} [A-Z][a-z]+ 20\d\d/g)||[]); var txt='CASE INTAKE SUMMARY (demo)\n\nMatter: Possible unfair dismissal, absenteeism\nForum: CCMA\n\nKey dates found:\n'+(dates.length?dates.map(function(d){return '- '+d;}).join('\n'):'- None detected')+'\n\nDocuments on file:\n- Written warnings mentioned\n\nMissing documents:\n- Hearing minutes\n- Dismissal letter\n- Employment contract\n\nSuggested next steps:\n1. Request hearing minutes and outcome letter\n2. Confirm conciliation attendance\n3. Prepare settlement mandate before conciliation\n\nDraft for Abdul to review.'; $('sumOut').innerHTML='<div class="card"><div class="doc">'+esc(txt)+'</div></div>';};
+ document.querySelectorAll('[data-advance]').forEach(function(b){b.onclick=function(){var p=pipeline[+b.dataset.advance]; var order=[['New lead','p-grey'],['Consultation booked','p-blue'],['Proposal sent','p-amber'],['Retainer signed','p-green']]; var i=order.findIndex(function(o){return o[0]===p.st;}); i=Math.min(i+1,order.length-1); p.st=order[i][0]; p.tone=order[i][1]; render(); toast(p.n+': '+p.st);};});
+ var rf=$('referBtn'); if(rf) rf.onclick=function(){openSheet('<h3>Refer a business</h3><div class="muted">When your referral signs a monthly retainer, you get one free month.</div><label class="f">Business name</label><input id="rfName"><label class="f">Contact person and phone</label><input id="rfContact"><div class="rowb"><button class="btn gold" id="rfSend">Send referral</button><button class="btn light" id="shClose">Cancel</button></div>'); $('shClose').onclick=closeSheet; $('rfSend').onclick=function(){var n=$('rfName').value||'Referral'; pipeline.unshift({n:n,src:'Referral: Kestrel Logistics',hc:0,st:'New lead',tone:'p-grey'}); closeSheet(); toast('Referral sent. Thank you! (demo)');};};
+}
+function download(name,text){var b=new Blob([text],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'-sample.txt'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},500); toast('Sample file downloaded');}
+
+var panicType='CCMA papers received';
+function openPanic(){
+ var types=['CCMA papers received','Labour inspector on site','Serious misconduct'];
+ openSheet('<h3 style="color:#a82c26">🚨 Urgent Help</h3><div class="muted">Tell Abdul what is happening. An urgent ticket is created straight away.</div><label class="f">What is happening?</label><div class="seg" id="pSeg">'+types.map(function(t,i){return '<button data-p="'+t+'" class="'+(i===0?'on':'')+'">'+t+'</button>';}).join('')+'</div><label class="f">Details (optional)</label><textarea id="pNote" rows="3" placeholder="For example: received a CCMA 7.11 referral today"></textarea><label class="f">Call back number</label><input id="pPhone" value="071 000 0000"><div class="rowb"><button class="btn red" id="pSend">Send urgent request</button><a class="btn wa" target="_blank" rel="noopener" id="pWa" href="#">WhatsApp Abdul</a><button class="btn light" id="shClose">Cancel</button></div>');
+ panicType=types[0];
+ $('shClose').onclick=closeSheet;
+ document.querySelectorAll('#pSeg button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#pSeg button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); panicType=b.dataset.p; updWa();};});
+ function updWa(){$('pWa').href=wa('URGENT: '+panicType+'. '+($('pNote').value||'')+' Kestrel Logistics (demo).');}
+ $('pNote').oninput=updWa; updWa();
+ $('pSend').onclick=function(){var id='URG-'+(1000+tickets.length+Math.floor(Math.random()*90)); tickets.unshift({id:id,type:panicType,note:$('pNote').value,status:'Received',client:'Kestrel Logistics'}); closeSheet(); render(); toast('Ticket '+id+' created. Abdul has been alerted (demo).');};
+}
+function openAddCase(){
+ openSheet('<h3>Add a new case</h3><label class="f">Type</label><select id="ncType"><option>CCMA conciliation</option><option>CCMA arbitration</option><option>Bargaining Council matter</option><option>Disciplinary hearing</option><option>Retrenchment consultation</option><option>Labour inspection</option></select><label class="f">Employee or description</label><input id="ncWho" placeholder="For example: Late coming, J. Botha"><label class="f">Reference (optional)</label><input id="ncRef" placeholder="For example: GAJB 00000-27"><label class="f">Date</label><input type="date" id="ncDate" value="'+new Date().toISOString().slice(0,10)+'"><div class="rowb"><button class="btn navy" id="ncSave">Save case</button><button class="btn light" id="shClose">Cancel</button></div>');
+ $('shClose').onclick=closeSheet;
+ $('ncSave').onclick=function(){cases.unshift({ref:$('ncRef').value||'NEW '+String(cases.length+1).padStart(3,'0'),type:$('ncType').value,who:$('ncWho').value||'New matter',date:$('ncDate').value,status:'New',tone:'p-blue'}); closeSheet(); render(); toast('Case added (demo)');};
+}
+render();
+})();
+</script>
+</body>
+</html>
