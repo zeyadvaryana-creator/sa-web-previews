@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestige Auto Panelbeating and Spraypainting | Accident Repairs in Ballito Business Pk, Ballito</title>
+  <meta name="description" content="Prestige Auto Panelbeating and Spraypainting in Ballito Business Pk, Ballito. Accident Repairs offering direct bookings, interactive client tools, and responsive local service." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1E293B;
+      --primary-dark: #0F172A;
+      --accent: #EA580C;
+      --accent-soft: #FFF7ED;
+      --bg: #F8F9FA;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --muted: #4B5563;
+      --border: rgba(15, 23, 42, 0.10);
+      --radius: 14px;
+      --font-head: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; padding-bottom: 68px; }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+    a { color: inherit; text-decoration: none; }
+    svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .preview-bar { background: var(--primary-dark); color: rgba(255,255,255,0.92); font-size: 13px; text-align: center; padding: 9px 16px; letter-spacing: 0.01em; }
+    .preview-bar strong { color: #fff; font-weight: 600; }
+    header.site-header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 18px; color: var(--primary); line-height: 1.2; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+    nav.nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); }
+    nav.nav-links a:hover { color: var(--primary); }
+    @media (min-width: 860px) { nav.nav-links { display: flex; } }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid transparent; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--primary); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .hero { padding: 52px 0 44px; background: radial-gradient(circle at top right, var(--accent-soft), transparent 58%), var(--bg); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 900px) { .hero { padding: 72px 0 64px; } .hero-grid { grid-template-columns: 1.25fr 0.85fr; gap: 40px; } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--primary); font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-family: var(--font-head); font-size: clamp(30px, 4.4vw, 48px); line-height: 1.14; margin: 0 0 16px; color: var(--primary-dark); letter-spacing: -0.015em; }
+    .hero p.lead { font-size: 17px; color: var(--muted); margin: 0 0 26px; max-width: 58ch; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.06); }
+    .hero-card h2 { font-family: var(--font-head); font-size: 20px; margin: 0 0 16px; color: var(--primary); }
+    .info-stack { display: flex; flex-direction: column; gap: 14px; }
+    .info-row { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
+    .info-row svg { color: var(--accent); margin-top: 2px; }
+    .info-row strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .info-row a { color: var(--primary); font-weight: 600; }
+    section.band { padding: 56px 0; }
+    section.band.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { margin-bottom: 28px; max-width: 640px; }
+    .section-head h2 { font-family: var(--font-head); font-size: clamp(24px, 3vw, 34px); margin: 0 0 8px; color: var(--primary-dark); }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 720px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04); }
+    .service-card h3 { font-family: var(--font-head); font-size: 19px; margin: 12px 0 8px; color: var(--primary); }
+    .service-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .icon-badge { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: inline-grid; place-items: center; flex-shrink: 0; }
+    .tool-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 860px) { .tool-grid { grid-template-columns: 1.1fr 0.9fr; } }
+    .card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .card-head h3 { font-family: var(--font-head); font-size: 20px; margin: 0 0 4px; color: var(--primary-dark); }
+    .card-head p { margin: 0; font-size: 14px; }
+    .muted { color: var(--muted); }
+    .field-row { margin-bottom: 14px; }
+    .field-row.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .field-row.two-col { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select, textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(15, 23, 42, 0.18); background: #fff; font-family: inherit; font-size: 14px; color: var(--ink); }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .calc-results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 12px; }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .stat-box span { display: block; font-size: 12px; color: var(--muted); }
+    .stat-box strong { display: block; font-size: 18px; color: var(--primary); margin-top: 2px; }
+    .fine-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+    .progress-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .progress-bar { flex: 1; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-bar > div { height: 100%; background: var(--accent); transition: width 0.2s ease; }
+    .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .check-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 400; cursor: pointer; padding: 8px 10px; border-radius: 8px; background: var(--bg); }
+    .check-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
+    .tag { font-style: normal; font-size: 11px; font-weight: 600; background: var(--accent-soft); color: var(--primary); padding: 2px 7px; border-radius: 999px; margin-left: 4px; }
+    .result-banner { margin-top: 14px; padding: 13px 15px; border-radius: 10px; background: var(--accent-soft); color: var(--primary-dark); font-size: 13.5px; font-weight: 500; }
+    .area-pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 9px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--primary); font-size: 13px; font-weight: 600; }
+    .step-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+    .step-list li { background: var(--bg); padding: 13px 15px; border-radius: 10px; border-left: 3px solid var(--accent); }
+    .step-list strong { display: block; color: var(--primary); font-size: 14px; margin-bottom: 3px; }
+    .step-list span { font-size: 13.5px; color: var(--muted); }
+    .accordion { display: flex; flex-direction: column; gap: 10px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px 18px; }
+    summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 15px; color: var(--primary-dark); }
+    summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.2s ease; color: var(--accent); display: inline-flex; }
+    details p { margin: 12px 0 0; font-size: 14.5px; color: var(--muted); }
+    .booking-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 860px) { .booking-grid { grid-template-columns: 1.2fr 0.8fr; } }
+    .confirm-box { display: none; margin-top: 16px; padding: 16px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent); }
+    .confirm-box.show { display: block; }
+    .confirm-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+    .confirm-box p { margin: 0 0 12px; font-size: 14px; color: var(--ink); }
+    footer { background: var(--primary-dark); color: rgba(255,255,255,0.82); padding: 36px 0; font-size: 14px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+    footer strong { color: #fff; }
+    .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08); }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    Custom website preview prepared for <strong>Prestige Auto Panelbeating and Spraypainting</strong>. Ready to connect to your domain.
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">PR</span>
+        <span>Prestige Auto Panelbeating and Spraypainting</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#tool-section">Interactive Tools</a>
+        <a href="#contact-section">Book Now</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+27329401164" class="btn btn-outline btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <span>032 940 1164</span></a>
+        <a href="#contact-section" class="btn btn-primary btn-sm">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Accident Repairs serving Ballito Business Pk, Ballito</div>
+          <h1>Dependable Accident Repairs in Ballito Business Pk</h1>
+          <p class="lead">Prestige Auto Panelbeating and Spraypainting delivers tidy, reliable workmanship across Ballito Business Pk, Ballito. Build your job scope in seconds, request a quote, or call us directly for urgent assistance.</p>
+          <div class="btn-row">
+            <a href="#contact-section" class="btn btn-primary">Build Instant Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a href="#contact-section" class="btn btn-outline">Call Directly</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Direct Contact Details</h2>
+          <div class="info-stack">
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><strong>Location</strong><span>Ballito Business Pk, Ballito, Kwazulu Natal</span></div>
+            </div>
+            
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div><strong>Phone</strong><a href="tel:+27329401164">032 940 1164</a></div>
+            </div>
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div><strong>Alternate Phone</strong><a href="tel:+27837867993">083 786 7993</a></div>
+            </div>
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <div><strong>Email</strong><a href="mailto:clement@prestigeinc.co.za">clement@prestigeinc.co.za</a></div>
+            </div>
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <div><strong>Typical Hours</strong><span>Monday to Saturday, 07:30 to 17:30 | Urgent enquiries welcome</span></div>
+            </div>
+          </div>
+          <div class="btn-row"><a href="https://wa.me/27837867993" target="_blank" rel="noopener" class="btn btn-accent" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Message on WhatsApp</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="band alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>What We Handle</h2>
+          <p>Practical, straightforward service across Ballito Business Pk, Ballito.</p>
+        </div>
+        <div class="cards-grid">
+          
+            <article class="card service-card">
+              <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>Diagnostics and Mechanical Repairs</h3>
+              <p>Accurate fault scanning, servicing, brakes, suspension, and dependable mechanical workmanship.</p>
+            </article>
+          
+            <article class="card service-card">
+              <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>Panelbeating and Paint Refinishing</h3>
+              <p>Careful dent removal, colour matching, and clean refinishing for private and insurance repairs.</p>
+            </article>
+          
+            <article class="card service-card">
+              <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>Routine Maintenance and Safety Checks</h3>
+              <p>Scheduled servicing, fluid checks, and roadworthy preparation to keep your vehicle reliable.</p>
+            </article>
+          
+            <article class="card service-card">
+              <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>Tyres, Alignment and Parts Fitment</h3>
+              <p>Clean fitment and honest advice before any work is carried out.</p>
+            </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <section id="tool-section" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Client Tools</h2>
+          <p>Built to help clients prepare faster and reach Prestige Auto Panelbeating and Spraypainting with the right details from the first message.</p>
+        </div>
+        
+      <div class="tool-grid">
+        <div class="card tool-card">
+          <div class="card-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/></svg></span>
+            <div>
+              <h3>Instant Quote Scope Builder</h3>
+              <p class="muted">Select your job details to build a clear quote request in seconds.</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="tradeJob">Job Type</label>
+            <select id="tradeJob">
+              <option value="Minor or major vehicle service">Minor or major vehicle service</option><option value="Panelbeating and spraypainting">Panelbeating and spraypainting</option><option value="Accident damage assessment">Accident damage assessment</option><option value="Diagnostic scan and fault check">Diagnostic scan and fault check</option><option value="Brakes, suspension or tyre fitment">Brakes, suspension or tyre fitment</option>
+            </select>
+          </div>
+          <div class="field-row two-col">
+            <div>
+              <label for="tradeUrgency">Urgency</label>
+              <select id="tradeUrgency">
+                <option value="Standard Scheduled Job">Standard Scheduled Job</option>
+                <option value="Urgent Same Day Call Out">Urgent Same Day Call Out</option>
+              </select>
+            </div>
+            <div>
+              <label for="tradeProp">Property or Vehicle Type</label>
+              <select id="tradeProp">
+                <option value="Residential Home">Residential Home</option>
+                <option value="Estate or Complex">Estate or Complex</option>
+                <option value="Office or Commercial">Office or Commercial</option>
+                <option value="Private or Fleet Vehicle">Private or Fleet Vehicle</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="tradeSuburb">Your Suburb</label>
+            <input id="tradeSuburb" type="text" value="Ballito Business Pk" />
+          </div>
+          <div id="tradeScopeOut" class="result-banner"></div>
+          <div class="btn-row">
+            <a id="tradeWaBtn" class="btn btn-accent" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Send Scope on WhatsApp</a>
+            <a id="tradeMailBtn" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email This Quote Request</a>
+          </div>
+        </div>
+
+        <div class="card tool-card">
+          <div class="card-head">
+            <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <div>
+              <h3>Preventative Maintenance Checklist</h3>
+              <p class="muted">Simple checks to prevent costly breakdowns.</p>
+            </div>
+          </div>
+          <ul class="checklist">
+            
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" />
+                  <span>Check tyre pressure and tread depth every two weeks</span>
+                </label>
+              </li>
+            
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" />
+                  <span>Inspect oil, coolant, and brake fluid levels before long trips</span>
+                </label>
+              </li>
+            
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" />
+                  <span>Address dashboard warning lights promptly before parts wear</span>
+                </label>
+              </li>
+            
+              <li>
+                <label class="check-item">
+                  <input type="checkbox" />
+                  <span>Keep your service history logbook in the glove compartment</span>
+                </label>
+              </li>
+            
+          </ul>
+          <div class="area-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Serving Ballito Business Pk, Ballito and surrounding suburbs</div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section id="contact-section" class="band alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Request a Callback or Site Quote</h2>
+          <p>Complete the form below to generate an instant booking summary you can send straight to our team.</p>
+        </div>
+        <div class="booking-grid">
+          <form class="card" id="bookingForm">
+            <div class="field-row two-col">
+              <div>
+                <label for="clientName">Your Full Name</label>
+                <input id="clientName" type="text" required placeholder="Your name" />
+              </div>
+              <div>
+                <label for="clientPhone">Your Phone Number</label>
+                <input id="clientPhone" type="tel" required placeholder="082 000 0000" />
+              </div>
+            </div>
+            <div class="field-row two-col">
+              <div>
+                <label for="servicePick">Service or Matter</label>
+                <select id="servicePick">
+                  <option value="Minor or major vehicle service">Minor or major vehicle service</option><option value="Panelbeating and spraypainting">Panelbeating and spraypainting</option><option value="Accident damage assessment">Accident damage assessment</option><option value="Diagnostic scan and fault check">Diagnostic scan and fault check</option><option value="Brakes, suspension or tyre fitment">Brakes, suspension or tyre fitment</option>
+                </select>
+              </div>
+              <div>
+                <label for="prefDate">Preferred Date</label>
+                <input id="prefDate" type="date" />
+              </div>
+            </div>
+            <div class="field-row">
+              <label for="clientNotes">Brief Details</label>
+              <textarea id="clientNotes" rows="3" placeholder="Share any helpful context or preferred time of day"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Prepare Request Summary <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+
+            <div class="confirm-box" id="confirmBox">
+              <h4>Your Request Summary Is Ready</h4>
+              <p id="confirmText"></p>
+              <div class="btn-row">
+                <a id="confirmWa" class="btn btn-accent" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Send via WhatsApp</a>
+                <a id="confirmMail" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Send via Email</a>
+              </div>
+            </div>
+          </form>
+
+          <div class="card">
+            <h3 style="font-family:var(--font-head);margin:0 0 12px;color:var(--primary)">Prefer to Speak Directly?</h3>
+            <p class="muted" style="margin:0 0 18px;font-size:14.5px">Reach Prestige Auto Panelbeating and Spraypainting in Ballito Business Pk, Ballito by phone or email for straightforward assistance.</p>
+            <div class="info-stack">
+              <a href="tel:+27329401164" class="btn btn-outline" style="justify-content:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call 032 940 1164</a><a href="tel:+27837867993" class="btn btn-outline" style="justify-content:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call 083 786 7993</a>
+              <a href="https://wa.me/27837867993" target="_blank" rel="noopener" class="btn btn-accent" style="justify-content:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Chat on WhatsApp</a>
+              <a href="mailto:clement@prestigeinc.co.za" class="btn btn-outline" style="justify-content:flex-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> clement@prestigeinc.co.za</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers to common questions before you get in touch.</p>
+        </div>
+        <div class="accordion">
+          
+            <details open>
+              <summary>Which areas do you service? <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p>We serve clients across Ballito Business Pk, Ballito and neighbouring suburbs. Include your suburb in the quote builder for the fastest response.</p>
+            </details>
+          
+            <details >
+              <summary>How do I get a clear quote? <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p>Use the Instant Quote Scope Builder on this page to pick your job type and urgency, then send the summary directly via WhatsApp or email.</p>
+            </details>
+          
+            <details >
+              <summary>Do you handle both residential and commercial jobs? <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p>Yes. We assist homeowners, estates, offices, and commercial properties with both once off call outs and scheduled maintenance.</p>
+            </details>
+          
+            <details >
+              <summary>Are quotes confirmed before work begins? <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+              <p>Yes. We inspect the job and confirm the scope and cost clearly before starting any work.</p>
+            </details>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Prestige Auto Panelbeating and Spraypainting</strong> | Accident Repairs | Ballito Business Pk, Ballito, Kwazulu Natal</div>
+      <div>Custom website preview ready to connect to your domain.</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Quick contact actions">
+    <a href="tel:+27329401164" class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call Now</a>
+    <a href="https://wa.me/27837867993" target="_blank" rel="noopener" class="btn btn-accent btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+  </div>
+
+  <script>
+    
+      function updateTradeScope() {
+        var job = document.getElementById("tradeJob").value;
+        var urg = document.getElementById("tradeUrgency").value;
+        var prop = document.getElementById("tradeProp").value;
+        var sub = document.getElementById("tradeSuburb").value.trim() || "Ballito Business Pk";
+        var msg = "Hi " + "Prestige Auto Panelbeating and Spraypainting" + ", I would like a quote for: " + job + " (" + urg + ") for a " + prop + " in " + sub + ". Please let me know your earliest availability.";
+        document.getElementById("tradeScopeOut").textContent = "Scope ready: " + job + " | " + urg + " | " + prop + " in " + sub;
+        var waEl = document.getElementById("tradeWaBtn");
+        if (waEl) waEl.href = "https://wa.me/27837867993" + "?text=" + encodeURIComponent(msg);
+        var mailEl = document.getElementById("tradeMailBtn");
+        if (mailEl) mailEl.href = "mailto:" + "clement@prestigeinc.co.za" + "?subject=" + encodeURIComponent("Quote Request: " + job) + "&body=" + encodeURIComponent(msg);
+      }
+      ["tradeJob","tradeUrgency","tradeProp","tradeSuburb"].forEach(function(id) { document.getElementById(id).addEventListener("input", updateTradeScope); });
+      updateTradeScope();
+      
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      var name = document.getElementById("clientName").value.trim();
+      var phone = document.getElementById("clientPhone").value.trim();
+      var service = document.getElementById("servicePick").value;
+      var dt = document.getElementById("prefDate").value || "next available slot";
+      var notes = document.getElementById("clientNotes").value.trim();
+      var extra = document.getElementById("intakeSummary") ? " | " + document.getElementById("intakeSummary").textContent : "";
+      var summary = "Hello " + "Prestige Auto Panelbeating and Spraypainting" + ", my name is " + name + " (" + phone + "). I would like to enquire about " + service + " for " + dt + "." + (notes ? " Notes: " + notes : "") + extra;
+      document.getElementById("confirmText").textContent = summary;
+      var mail = document.getElementById("confirmMail");
+      mail.href = "mailto:" + "clement@prestigeinc.co.za" + "?subject=" + encodeURIComponent("Website Enquiry: " + service) + "&body=" + encodeURIComponent(summary);
+      var wa = document.getElementById("confirmWa");
+      if (wa) wa.href = "https://wa.me/27837867993" + "?text=" + encodeURIComponent(summary);
+      document.getElementById("confirmBox").classList.add("show");
+    });
+  </script>
+</body>
+</html>
