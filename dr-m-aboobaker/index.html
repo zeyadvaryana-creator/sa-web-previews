@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr M Aboobaker | General Practitioner in Umhlanga Ridge</title>
+<style>
+  :root {
+    --primary: #0f4c5c;
+    --primary-dark: #0a3642;
+    --accent: #0d9488;
+    --accent-soft: #e6f6f4;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .topbar { background: var(--primary-dark); color: #e2f1f4; font-size: 13px; padding: 9px 16px; text-align: center; }
+  .topbar a { font-weight: 600; text-decoration: underline; margin-left: 8px; }
+  header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+  .nav { max-width: 1080px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-size: 18px; font-weight: 700; color: var(--primary); }
+  .brand span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .nav-cta { background: var(--primary); color: #ffffff; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 10px; }
+  .hero { background: linear-gradient(135deg, #0f4c5c 0%, #0d6b73 100%); color: #ffffff; padding: 56px 20px 64px; }
+  .hero-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,0.16); color: #e6fffa; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; letter-spacing: 0.03em; }
+  .hero h1 { font-size: 38px; line-height: 1.18; font-weight: 800; margin-bottom: 14px; }
+  .hero p { font-size: 16px; color: #dbeafe; margin-bottom: 24px; max-width: 540px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-primary { background: #ffffff; color: var(--primary); font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 10px; display: inline-block; }
+  .btn-outline { border: 1.5px solid rgba(255,255,255,0.7); color: #ffffff; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 10px; display: inline-block; }
+  .hero-card { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 16px; padding: 24px; backdrop-filter: blur(8px); }
+  .hero-card h3 { font-size: 17px; margin-bottom: 14px; color: #ffffff; }
+  .info-line { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 14px; color: #e2f1f4; }
+  .info-line:last-child { border-bottom: none; }
+  .info-line strong { display: block; color: #ffffff; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; margin-bottom: 2px; }
+  section { max-width: 1080px; margin: 0 auto; padding: 56px 20px; }
+  .sec-label { color: var(--accent); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .sec-title { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+  .sec-sub { color: var(--muted); font-size: 15px; max-width: 620px; margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+  .icon { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--muted); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .form-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .field input, .field select, .field textarea { width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; font-family: inherit; background: #ffffff; }
+  .submit-btn { width: 100%; background: var(--primary); color: #ffffff; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .submit-btn:hover { background: var(--primary-dark); }
+  .success { display: none; margin-top: 14px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+  .contact-card { background: var(--primary); color: #ffffff; border-radius: 16px; padding: 28px; }
+  .contact-card h3 { font-size: 22px; margin-bottom: 10px; }
+  .contact-card p { color: #dbeafe; font-size: 14px; margin-bottom: 20px; }
+  .contact-item { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: block; }
+  .contact-item span { display: block; font-size: 12px; color: #bae6fd; text-transform: uppercase; letter-spacing: 0.04em; }
+  .contact-item strong { font-size: 16px; color: #ffffff; }
+  footer { background: #0f172a; color: #94a3b8; padding: 28px 20px; text-align: center; font-size: 13px; }
+  footer strong { color: #f8fafc; }
+  @media (max-width: 820px) {
+    .hero-inner, .grid, .split { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    Umhlanga Ridge, KwaZulu-Natal
+    <a href="tel:+27315664439">Call 031 566 4439</a>
+  </div>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        Dr M Aboobaker
+        <span>General Practitioner · Umhlanga Ridge</span>
+      </div>
+      <a class="nav-cta" href="#book">Book Appointment</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="pill">General Practice · Umhlanga Ridge</span>
+        <h1>Personal, attentive family medical care in Umhlanga Ridge.</h1>
+        <p>Compassionate primary healthcare for adults and children. Book a consultation easily online or reach the practice directly by phone or WhatsApp.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="#book">Request an Appointment</a>
+          <a class="btn-outline" href="tel:+27315664439">Call 031 566 4439</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Practice Details</h3>
+        <div class="info-line">
+          <strong>Location</strong>
+          Umhlanga Ridge, Umhlanga, KwaZulu-Natal
+        </div>
+        <div class="info-line">
+          <strong>Practice Phone</strong>
+          <a href="tel:+27315664439">031 566 4439</a>
+        </div>
+        <div class="info-line">
+          <strong>Mobile and WhatsApp</strong>
+          <a href="tel:+27843722537">084 372 2537</a>
+        </div>
+        <div class="info-line">
+          <strong>Email</strong>
+          <a href="mailto:drmaboobaker@gmail.com">drmaboobaker@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="sec-label">Medical Services</div>
+    <h2 class="sec-title">Primary healthcare for every stage of life</h2>
+    <p class="sec-sub">Clear, thorough consultations focused on prevention, accurate diagnosis and ongoing patient support.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">01</div>
+        <h3>General Consultations</h3>
+        <p>Thorough medical assessments for acute illness, infections, minor injuries and everyday health concerns.</p>
+      </div>
+      <div class="card">
+        <div class="icon">02</div>
+        <h3>Family and Paediatric Care</h3>
+        <p>Care for infants, children, adults and seniors with continuity across your whole household.</p>
+      </div>
+      <div class="card">
+        <div class="icon">03</div>
+        <h3>Chronic Disease Management</h3>
+        <p>Ongoing monitoring and treatment plans for hypertension, diabetes, asthma and cholesterol.</p>
+      </div>
+      <div class="card">
+        <div class="icon">04</div>
+        <h3>Preventative Health Checks</h3>
+        <p>Routine screenings, blood pressure checks, wellness reviews and early risk detection.</p>
+      </div>
+      <div class="card">
+        <div class="icon">05</div>
+        <h3>Prescriptions and Referrals</h3>
+        <p>Medication reviews, repeat script management and specialist referrals when further care is needed.</p>
+      </div>
+      <div class="card">
+        <div class="icon">06</div>
+        <h3>Medical Certificates</h3>
+        <p>Work, school and travel medical certificates following an in person consultation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="padding-top: 12px;">
+    <div class="split">
+      <div class="form-box">
+        <div class="sec-label">Online Booking</div>
+        <h2 class="sec-title" style="font-size: 24px;">Request an Appointment</h2>
+        <p style="color: var(--muted); font-size: 14px; margin-bottom: 18px;">Send your preferred day and time and the practice will confirm your appointment slot.</p>
+        <form id="bookingForm">
+          <div class="field">
+            <label for="pname">Patient Full Name</label>
+            <input id="pname" type="text" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="pphone">Phone or WhatsApp Number</label>
+            <input id="pphone" type="tel" placeholder="e.g. 084 000 0000" required>
+          </div>
+          <div class="field">
+            <label for="ptype">Consultation Type</label>
+            <select id="ptype">
+              <option>General Consultation</option>
+              <option>Child or Family Visit</option>
+              <option>Chronic Care Follow Up</option>
+              <option>Preventative Health Check</option>
+              <option>Prescription or Medical Certificate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pnote">Preferred Day and Time</label>
+            <textarea id="pnote" rows="3" placeholder="Share your preferred day, morning or afternoon, and any brief notes"></textarea>
+          </div>
+          <button class="submit-btn" type="submit">Send Appointment Request</button>
+          <div class="success" id="successMsg">Thank you. Your appointment request has been captured. For urgent medical matters, please call 031 566 4439 directly.</div>
+        </form>
+      </div>
+
+      <div class="contact-card">
+        <h3>Direct Practice Contact</h3>
+        <p>Prefer to speak with reception or confirm consultation hours and medical aid details? Reach the practice directly below.</p>
+        <a class="contact-item" href="tel:+27315664439">
+          <span>Practice Landline</span>
+          <strong>031 566 4439</strong>
+        </a>
+        <a class="contact-item" href="https://wa.me/27843722537?text=Hi%20Dr%20M%20Aboobaker%20Practice%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+          <span>WhatsApp Reception</span>
+          <strong>084 372 2537</strong>
+        </a>
+        <a class="contact-item" href="mailto:drmaboobaker@gmail.com">
+          <span>Email Address</span>
+          <strong>drmaboobaker@gmail.com</strong>
+        </a>
+        <div class="contact-item">
+          <span>Area</span>
+          <strong>Umhlanga Ridge, Umhlanga, KwaZulu-Natal</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Dr M Aboobaker · General Practitioner</strong><br>
+    Umhlanga Ridge, Umhlanga, KwaZulu-Natal · Website Preview
+  </footer>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("successMsg").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
