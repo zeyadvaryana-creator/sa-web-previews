@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capella Digital Marketing | Marketing, Websites and Automation in Sandown, Sandton</title>
+<meta name="description" content="A friendly team in Sandown, Sandton helping South African businesses with branding, social media, websites, apps and automation. We would love to have a call.">
+<meta property="og:title" content="Capella Digital Marketing">
+<meta property="og:description" content="Branding, social media, websites, apps and automation from one friendly team in Sandown, Sandton. We would love to have a call.">
+<meta property="og:image" content="https://zeyadvaryana-creator.github.io/sa-web-previews/capella-digital/capella-logo.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1012;
+  --bg2:#141618;
+  --card:#191b1e;
+  --card2:#1f2125;
+  --gold:#c59c5a;
+  --gold-bright:#d4a864;
+  --gold-light:#e6c48a;
+  --gold-deep:#9a7440;
+  --cream:#dbd3c4;
+  --white:#f4f1ea;
+  --muted:#b9b3a6;
+  --teal:#3c5a5a;
+  --line:rgba(197,156,90,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:"Nunito Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--gold-light)}
+h1,h2,h3{font-family:"Cinzel",Georgia,serif;font-weight:600;letter-spacing:.03em;margin:0 0 .5em;line-height:1.2}
+.wrap{width:min(1100px,100% - 36px);margin:0 auto}
+.gold{background:linear-gradient(180deg,#f1d9a6 0%,#d4a864 40%,#c59c5a 70%,#a9824a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.eyebrow::before,.eyebrow::after{content:"✦";font-size:11px;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(180deg,#e6c48a,#c59c5a 55%,#a9824a);color:#16120a;box-shadow:0 8px 24px rgba(197,156,90,.25)}
+.btn.ghost{border-color:var(--gold);color:var(--gold-light);background:rgba(197,156,90,.06)}
+.btn.wa{background:#25d366;color:#062b14}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,16,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+.brand img{width:52px;height:52px;border-radius:50%}
+.brand span{font-family:"Cinzel",serif;font-size:17px;letter-spacing:.12em;color:var(--gold-light);line-height:1.1}
+.brand small{display:block;font-family:"Nunito Sans",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--cream);text-transform:uppercase}
+nav.links{display:none;gap:22px}
+nav.links a{color:var(--cream);text-decoration:none;font-weight:600;font-size:15px}
+.top .btn{padding:10px 18px;font-size:15px}
+
+.hero{position:relative;overflow:hidden;padding:48px 0 56px;background:
+  radial-gradient(ellipse at 50% -10%,rgba(197,156,90,.22),transparent 55%),
+  radial-gradient(circle at 12% 30%,rgba(60,90,90,.35),transparent 40%),
+  linear-gradient(180deg,#17191c 0%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:70px;border-top:2px solid transparent;border-image:linear-gradient(90deg,transparent,#c59c5a,#f1d9a6,#c59c5a,transparent) 1;border-radius:50% 50% 0 0 / 100% 100% 0 0;pointer-events:none}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#e6c48a,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 15%,#e6c48a,transparent),radial-gradient(1px 1px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 85%,#e6c48a,transparent),radial-gradient(1px 1px at 20% 90%,#fff,transparent),radial-gradient(1px 1px at 92% 30%,#e6c48a,transparent)}
+.hero .wrap{position:relative;text-align:center}
+.hero img.logo{width:170px;margin:0 auto 18px;filter:drop-shadow(0 10px 30px rgba(197,156,90,.25))}
+.hero h1{font-size:clamp(30px,7vw,54px);margin-top:14px}
+.hero p.lead{max-width:680px;margin:14px auto 0;color:var(--cream);font-size:clamp(17px,2.4vw,20px)}
+.hero .callout{display:inline-block;margin-top:22px;padding:10px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(25,27,30,.7);font-family:"Cinzel",serif;color:var(--gold-light);font-size:clamp(17px,3vw,22px);letter-spacing:.04em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+.loc{margin-top:18px;color:var(--muted);font-size:15px}
+
+section{padding:64px 0}
+section.alt{background:var(--bg2)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 36px}
+.sec-head h2{font-size:clamp(26px,5vw,40px);margin-top:12px}
+.sec-head p{color:var(--cream);margin:0}
+
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:19px;color:var(--white);margin:0}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.price{margin-top:auto;padding-top:10px;font-family:"Cinzel",serif;font-size:22px;color:var(--gold-light)}
+.price small{font-family:"Nunito Sans",sans-serif;font-size:14px;color:var(--cream);font-weight:600}
+.icon{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-light);margin-bottom:6px}
+.icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.sub{margin:40px 0 18px;text-align:center}
+.sub h3{font-family:"Cinzel",serif;color:var(--gold-light);font-size:22px;letter-spacing:.08em}
+.retainers{display:grid;gap:16px;grid-template-columns:1fr}
+.ret{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);position:relative}
+.ret h4{margin:0 0 6px;font-family:"Cinzel",serif;font-size:19px;color:var(--white);letter-spacing:.04em}
+.ret .range{font-family:"Cinzel",serif;font-size:21px;color:var(--gold-light);margin-bottom:10px}
+.ret ul{margin:0;padding:0;list-style:none;color:var(--cream);font-size:15.5px}
+.ret li{padding:4px 0 4px 20px;position:relative}
+.ret li::before{content:"✦";position:absolute;left:0;color:var(--gold);font-size:11px;top:8px}
+.ret .best{margin-top:10px;font-size:14px;color:var(--muted)}
+.note{text-align:center;color:var(--muted);font-size:14.5px;margin-top:22px}
+
+.bundles{display:grid;gap:20px;grid-template-columns:1fr}
+.bundle{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#1e2024,#16181b);padding:26px 22px;display:flex;flex-direction:column}
+.bundle.featured{border-color:var(--gold-bright);box-shadow:0 0 0 1px rgba(212,168,100,.35),0 18px 40px rgba(0,0,0,.35)}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#16120a;background:linear-gradient(180deg,#e6c48a,#c59c5a);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.bundle h3{font-size:24px;color:var(--gold-light)}
+.bundle .for{color:var(--cream);margin:0 0 14px}
+.bundle ul{margin:0 0 16px;padding:0;list-style:none}
+.bundle li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(197,156,90,.22);color:var(--cream);font-size:15.5px}
+.bundle li span:last-child{color:var(--gold-light);font-weight:700;text-align:right;white-space:nowrap}
+.totals{margin-top:auto;background:rgba(197,156,90,.08);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.totals div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:15.5px}
+.totals strong{color:var(--gold-light)}
+.bundle .btn{margin-top:16px}
+
+.contact{background:radial-gradient(ellipse at 50% 0%,rgba(197,156,90,.18),transparent 60%),var(--bg)}
+.contact-grid{display:grid;gap:24px;grid-template-columns:1fr}
+.channels{display:grid;gap:12px}
+.ch{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--white)}
+.ch .icon{margin:0;flex:0 0 48px}
+.ch small{display:block;color:var(--muted);font-size:13px}
+.ch strong{font-size:17px;color:var(--gold-light)}
+form.cb{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#1e2024,#16181b);padding:24px 20px}
+form.cb h3{font-size:22px;color:var(--gold-light)}
+form.cb p.sub2{margin:0 0 16px;color:var(--cream);font-size:15.5px}
+label{display:block;font-weight:700;font-size:14.5px;color:var(--cream);margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(197,156,90,.45);background:#0f1012;color:var(--white);font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-bright);outline-offset:1px}
+textarea{min-height:90px;resize:vertical}
+.formbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.formbtns .btn{flex:1 1 180px}
+.thanks{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);color:#d9f7e4;font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14.5px}
+footer img{width:84px;margin:0 auto 12px}
+footer a{color:var(--gold-light);text-decoration:none}
+
+.floatwa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.floatwa svg{width:30px;height:30px;fill:#fff}
+
+@media (min-width:720px){
+  nav.links{display:flex}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .retainers{grid-template-columns:repeat(2,1fr)}
+  .bundles{grid-template-columns:repeat(3,1fr)}
+  .contact-grid{grid-template-columns:1fr 1.15fr}
+  .hero img.logo{width:210px}
+}
+@media (min-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .retainers{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="capella-logo.png" alt="Capella Digital Marketing logo">
+      <span>CAPELLA<small>Digital Marketing</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#marketing">Marketing</a>
+      <a href="#websites">Websites and Apps</a>
+      <a href="#bundles">Bundles</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="tel:+27613639256">Call us</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="logo" src="capella-logo.png" alt="Capella Digital Marketing, The North Star For Growth">
+    <div class="eyebrow">Welcome, South African businesses</div>
+    <h1><span class="gold">Hello, and welcome.</span><br>Let us help your business grow.</h1>
+    <p class="lead">We are a friendly team based in Sandown, Sandton. We look after your branding, social media and ads, and we build the websites, apps and automations that turn interest into bookings. Whether you are just starting out or ready for your next step, you are in good hands here.</p>
+    <div class="callout">We would love to have a call</div>
+    <div class="cta-row">
+      <a class="btn primary" href="tel:+27613639256">Call 061 363 9256</a>
+      <a class="btn wa" href="https://wa.me/27613639256?text=Hi%20Capella%20team%2C%20I%20would%20love%20to%20have%20a%20quick%20call%20about%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn ghost" href="#callback">Request a callback</a>
+    </div>
+    <p class="loc">Sandown, Sandton, Johannesburg</p>
+  </div>
+</section>
+
+<section id="marketing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Marketing and Branding</div>
+      <h2><span class="gold">Look good, sound like you, and get noticed</span></h2>
+      <p>From a fresh logo to a full monthly social media plan, we help your brand show up warmly and consistently wherever your customers spend their time.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.2L20 9l-4 3.8L17 19l-5-3-5 3 1-6.2L4 9l5.8-.8z"/></svg></div>
+        <h3>Brand Identity Package</h3>
+        <p>Logo and slogan development.</p>
+        <div class="price">From R500</div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8z"/></svg></div>
+        <h3>Brand Brochure, 3 Pages</h3>
+        <p>Strategic layout and copywriting.</p>
+        <div class="price">From R300</div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Ad Creative, Single</h3>
+        <p>Conversion focused design.</p>
+        <div class="price">From R100 <small>per ad</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/></svg></div>
+        <h3>TikTok Video</h3>
+        <p>One optimised short form video.</p>
+        <div class="price">From R300</div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/></svg></div>
+        <h3>Starter Pack</h3>
+        <p>Logo, 3 ads and a brochure.</p>
+        <div class="price">From R1,000</div>
+      </div>
+    </div>
+
+    <div class="sub"><h3>MONTHLY RETAINERS</h3></div>
+    <div class="retainers">
+      <div class="ret">
+        <h4>Basic / Startup</h4>
+        <div class="range">R2,500 to R8,000/mo</div>
+        <ul><li>2 to 3 platforms</li><li>12 to 20 posts per month</li><li>Basic management</li></ul>
+        <div class="best">Best for small businesses and startups</div>
+      </div>
+      <div class="ret">
+        <h4>Standard / SME</h4>
+        <div class="range">R8,000 to R15,000/mo</div>
+        <ul><li>4 to 5 platforms</li><li>20 to 40 posts</li><li>SEO and ads management</li></ul>
+        <div class="best">Best for growing businesses</div>
+      </div>
+      <div class="ret">
+        <h4>Premium</h4>
+        <div class="range">R15,000 to R30,000/mo</div>
+        <ul><li>5 to 7 platforms</li><li>40 to 60+ posts</li><li>Full service and analytics</li></ul>
+        <div class="best">Best for established companies</div>
+      </div>
+      <div class="ret">
+        <h4>Enterprise</h4>
+        <div class="range">R30,000+/mo</div>
+        <ul><li>All platforms</li><li>60+ posts</li><li>Strategy, video and PR</li></ul>
+        <div class="best">Best for large companies and multi location businesses</div>
+      </div>
+    </div>
+    <p class="note">Monthly ranges depend on scope, deliverables and your goals. Advertising spend and extra production costs may be quoted separately.</p>
+  </div>
+</section>
+
+<section id="websites" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Websites, Apps and Business Automation</div>
+      <h2><span class="gold">Make it easy for customers to find you and book</span></h2>
+      <p>A clean website, a simple app, and friendly automations that answer, book and follow up, so no enquiry slips through the cracks.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+        <h3>Custom Website</h3>
+        <p>A website built around your brand and your customers. Larger businesses from R4,500 to R5,500.</p>
+        <div class="price">R3,500 <small>once off</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Basic Custom App</h3>
+        <p>A simple app made for how your business works.</p>
+        <div class="price">R5,000 <small>once off</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.2A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>WhatsApp Booking and Missed Call Text Back Bot</h3>
+        <p>Answers and books on WhatsApp, and texts back anyone whose call you missed.</p>
+        <div class="price">R4,500 <small>setup plus R1,200/mo</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg></div>
+        <h3>Automated Google Review Booster</h3>
+        <p>Politely asks happy customers for a Google review at the right moment.</p>
+        <div class="price">R2,500 <small>setup plus R950/mo</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></div>
+        <h3>Google Business Profile and Local SEO Setup</h3>
+        <p>Sets up and tidies your Google profile so local customers can find you.</p>
+        <div class="price">R3,500 <small>once off</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>Client Portal and Digital Intake Forms</h3>
+        <p>A tidy online space where clients fill in forms and find what they need.</p>
+        <div class="price">R5,500 <small>once off</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+        <h3>Automated Quote and Invoice Follow Up</h3>
+        <p>Friendly reminders go out for you, so quotes and invoices get answered.</p>
+        <div class="price">R4,500 <small>setup plus R1,200/mo</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+        <h3>Database Reactivation Automation</h3>
+        <p>Reaches out to past customers and invites them back.</p>
+        <div class="price">R3,500 <small>once off</small></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg></div>
+        <h3>Monthly Website Care</h3>
+        <p>Keeps your website updated, safe and working smoothly.</p>
+        <div class="price">R1,800 <small>per month</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bundles">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">3 Simple Joint Bundles</div>
+      <h2><span class="gold">Pick the starting point that suits you</span></h2>
+      <p>Marketing and the tech side together, so you only need one friendly team. Every bundle is built from our normal listed prices.</p>
+    </div>
+    <div class="bundles">
+      <div class="bundle">
+        <h3>Starter</h3>
+        <p class="for">Get online. For small businesses and startups with no website or one that needs love.</p>
+        <ul>
+          <li><span>Custom Website</span><span>R3,500 once off</span></li>
+          <li><span>Brand Identity Package, if you need a logo</span><span>from R500</span></li>
+          <li><span>Basic / Startup monthly retainer</span><span>R2,500 to R8,000/mo</span></li>
+        </ul>
+        <div class="totals">
+          <div><span>Once off</span><strong>from R3,500</strong></div>
+          <div><span>With the logo</span><strong>from R4,000</strong></div>
+          <div><span>Monthly</span><strong>R2,500 to R8,000/mo</strong></div>
+        </div>
+        <a class="btn ghost" href="https://wa.me/27613639256?text=Hi%20Capella%20team%2C%20I%20am%20interested%20in%20the%20Starter%20bundle%20and%20would%20love%20to%20have%20a%20call." target="_blank" rel="noopener">Ask about Starter</a>
+      </div>
+      <div class="bundle featured">
+        <h3>Growth</h3>
+        <p class="for">Get found and booked. For growing local businesses that want more enquiries and bookings.</p>
+        <ul>
+          <li><span>Custom Website</span><span>R3,500 once off</span></li>
+          <li><span>Google Business Profile and Local SEO Setup</span><span>R3,500 once off</span></li>
+          <li><span>WhatsApp Booking and Missed Call Text Back Bot</span><span>R4,500 setup</span></li>
+          <li><span>Automated Google Review Booster</span><span>R2,500 setup</span></li>
+          <li><span>Standard / SME monthly retainer</span><span>R8,000 to R15,000/mo</span></li>
+        </ul>
+        <div class="totals">
+          <div><span>Setup</span><strong>R14,000</strong></div>
+          <div><span>Monthly</span><strong>R2,150/mo</strong></div>
+          <div><span>Plus marketing retainer</span><strong>R8,000 to R15,000/mo</strong></div>
+        </div>
+        <a class="btn primary" href="https://wa.me/27613639256?text=Hi%20Capella%20team%2C%20I%20am%20interested%20in%20the%20Growth%20bundle%20and%20would%20love%20to%20have%20a%20call." target="_blank" rel="noopener">Ask about Growth</a>
+      </div>
+      <div class="bundle">
+        <h3>Full Stack</h3>
+        <p class="for">Your whole front office. For established businesses and practices that want everything looked after.</p>
+        <ul>
+          <li><span>Everything in Growth</span><span>included</span></li>
+          <li><span>Basic Custom App</span><span>R5,000 once off</span></li>
+          <li><span>Client Portal and Digital Intake Forms</span><span>R5,500 once off</span></li>
+          <li><span>Automated Quote and Invoice Follow Up</span><span>R4,500 setup</span></li>
+          <li><span>Monthly Website Care</span><span>R1,800/mo</span></li>
+          <li><span>Database Reactivation (optional)</span><span>R3,500 once off</span></li>
+        </ul>
+        <div class="totals">
+          <div><span>Setup</span><strong>R29,000</strong></div>
+          <div><span>With Database Reactivation</span><strong>R32,500</strong></div>
+          <div><span>Monthly</span><strong>R5,150/mo</strong></div>
+          <div><span>Plus Premium retainer</span><strong>R15,000 to R30,000/mo</strong></div>
+          <div><span>Or Enterprise</span><strong>R30,000+/mo</strong></div>
+        </div>
+        <a class="btn ghost" href="https://wa.me/27613639256?text=Hi%20Capella%20team%2C%20I%20am%20interested%20in%20the%20Full%20Stack%20bundle%20and%20would%20love%20to%20have%20a%20call." target="_blank" rel="noopener">Ask about Full Stack</a>
+      </div>
+    </div>
+    <p class="note">Not sure which one fits? That is what the call is for. We will listen first and suggest what makes sense for you.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Say hello</div>
+      <h2><span class="gold">We would love to have a call</span></h2>
+      <p>Tell us a little about your business and we will find a time that suits you. No pressure, just a friendly chat about where you are and where you would like to go.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="channels">
+        <a class="ch" href="tel:+27613639256">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <span><small>Call us</small><strong>061 363 9256</strong></span>
+        </a>
+        <a class="ch" href="https://wa.me/27613639256" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.2A8 8 0 1 1 21 12z"/></svg></span>
+          <span><small>WhatsApp</small><strong>061 363 9256</strong></span>
+        </a>
+        <a class="ch" href="mailto:capella.d.marketing@gmail.com">
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <span><small>Email</small><strong>capella.d.marketing@gmail.com</strong></span>
+        </a>
+        <a class="ch" href="https://www.instagram.com/capelladigital_m/" target="_blank" rel="noopener">
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+          <span><small>Instagram</small><strong>@capelladigital_m</strong></span>
+        </a>
+        <p class="loc" style="margin-top:6px">Capella Digital Marketing, Sandown, Sandton</p>
+      </div>
+
+      <form class="cb" id="callback" novalidate>
+        <h3>Request a friendly callback</h3>
+        <p class="sub2">Fill this in and send it to us on WhatsApp or by email. We will get back to you to set up a quick call.</p>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="For example, Thandi">
+        <label for="biz">Business name</label>
+        <input id="biz" name="biz" type="text" autocomplete="organization" placeholder="Your business">
+        <label for="phone">Phone or WhatsApp number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Your number">
+        <label for="interest">What can we help with?</label>
+        <select id="interest" name="interest">
+          <option>Not sure yet, let us chat</option>
+          <option>Branding and design</option>
+          <option>Social media and ads</option>
+          <option>A new website</option>
+          <option>Apps and automation</option>
+          <option>One of the joint bundles</option>
+        </select>
+        <label for="time">Best time to call</label>
+        <select id="time" name="time">
+          <option>Any time that suits you</option>
+          <option>Morning</option>
+          <option>Midday</option>
+          <option>Afternoon</option>
+        </select>
+        <label for="msg">Anything else you would like us to know?</label>
+        <textarea id="msg" name="msg" placeholder="Optional"></textarea>
+        <div class="formbtns">
+          <button class="btn wa" type="button" id="sendWa">Send on WhatsApp</button>
+          <button class="btn ghost" type="button" id="sendMail">Send by email</button>
+        </div>
+        <div class="thanks" id="thanks">Thank you! Your message is ready in the app that just opened. Press send there and we will be in touch soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="capella-logo.png" alt="Capella Digital Marketing logo">
+  <div>Capella Digital Marketing</div>
+  <div>The North Star For Growth</div>
+  <div style="margin-top:8px">Sandown, Sandton, Johannesburg</div>
+  <div style="margin-top:8px"><a href="tel:+27613639256">061 363 9256</a> · <a href="mailto:capella.d.marketing@gmail.com">capella.d.marketing@gmail.com</a> · <a href="https://www.instagram.com/capelladigital_m/" target="_blank" rel="noopener">@capelladigital_m</a></div>
+</footer>
+
+<a class="floatwa" href="https://wa.me/27613639256" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7a10 10 0 0 0 3.9 3.4c1.4.6 2 .6 2.7.5.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></a>
+
+<script>
+(function(){
+  function val(id){return (document.getElementById(id).value||"").trim();}
+  function build(){
+    var lines=["Hi Capella team, I would love to have a call."];
+    if(val("name")) lines.push("Name: "+val("name"));
+    if(val("biz")) lines.push("Business: "+val("biz"));
+    if(val("phone")) lines.push("Number: "+val("phone"));
+    lines.push("Help with: "+val("interest"));
+    lines.push("Best time: "+val("time"));
+    if(val("msg")) lines.push("Message: "+val("msg"));
+    return lines.join("\n");
+  }
+  function done(){document.getElementById("thanks").style.display="block";}
+  document.getElementById("sendWa").addEventListener("click",function(){
+    window.open("https://wa.me/27613639256?text="+encodeURIComponent(build()),"_blank");
+    done();
+  });
+  document.getElementById("sendMail").addEventListener("click",function(){
+    var subject="Callback request"+(val("biz")?" from "+val("biz"):"");
+    window.location.href="mailto:capella.d.marketing@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(build());
+    done();
+  });
+})();
+</script>
+</body>
+</html>
