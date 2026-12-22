@@ -146,6 +146,20 @@ footer a{color:var(--gold-light);text-decoration:none}
   .grid{grid-template-columns:repeat(3,1fr)}
   .retainers{grid-template-columns:repeat(4,1fr)}
 }
+
+.showcase-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+@media (min-width:720px){.showcase-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.showcase-grid{grid-template-columns:repeat(3,1fr)}}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.scard .stag{display:inline-block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-light);background:rgba(197,156,90,.12);border:1px solid rgba(197,156,90,.35);padding:4px 10px;border-radius:999px;align-self:flex-start}
+.scard h3{font-size:19px;margin:0;color:var(--white)}
+.scard .sloc{font-size:13.5px;color:var(--muted);margin:0}
+.scard .sdesc{font-size:14.5px;color:var(--cream);margin:0;line-height:1.5}
+.scard .btn{width:100%;padding:12px 16px;font-size:14.5px}
+.book-card{background:linear-gradient(135deg,#1d1a12,#141618);border:1.5px solid var(--gold);border-radius:20px;padding:28px 22px;text-align:center}
+.book-card h2{margin-bottom:10px}
+.book-card p{max-width:620px;margin:0 auto 20px;color:var(--cream)}
+
 </style>
 </head>
 <body>
@@ -160,9 +174,10 @@ footer a{color:var(--gold-light);text-decoration:none}
       <a href="#marketing">Marketing</a>
       <a href="#websites">Websites and Apps</a>
       <a href="#bundles">Bundles</a>
+      <a href="#showcase">Live Previews</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn primary" href="tel:+27613639256">Call us</a>
+    <a class="btn primary" href="https://calendly.com/zeyadshustle/website-chat" target="_blank" rel="noopener">Book a 15 Minute Call</a>
   </div>
 </header>
 
@@ -383,6 +398,76 @@ footer a{color:var(--gold-light);text-decoration:none}
       </div>
     </div>
     <p class="note">Not sure which one fits? That is what the call is for. We will listen first and suggest what makes sense for you.</p>
+  </div>
+</section>
+
+
+<section id="showcase">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Live Preview Showcase</div>
+      <h2><span class="gold">See real custom previews built by our team</span></h2>
+      <p>Every preview below is a live brand matched build tailored to its industry, complete with mobile layout, interactive booking, and clear contact options. Tap any card to explore it live.</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="scard">
+        <span class="stag">Architecture Studio</span>
+        <h3>Winteriors Decor</h3>
+        <p class="sloc">Abu Dhabi, UAE</p>
+        <p class="sdesc">Custom brand matched purple palette, editorial layout, project highlights, and mobile enquiry bar.</p>
+        <a class="btn ghost" href="../collab500/winteriors-decor/" target="_blank" rel="noopener">Open Live Preview</a>
+      </div>
+      <div class="scard">
+        <span class="stag">Boutique Hotel</span>
+        <h3>Alhambra Hotel</h3>
+        <p class="sloc">London, UK</p>
+        <p class="sdesc">Royal blue and warm gold hospitality layout with room overview, interactive FAQ, and direct booking form.</p>
+        <a class="btn ghost" href="../collab500/alhambra-hotel/" target="_blank" rel="noopener">Open Live Preview</a>
+      </div>
+      <div class="scard">
+        <span class="stag">Aesthetic Clinic</span>
+        <h3>Charme Day Surgery Centre</h3>
+        <p class="sloc">Dubai, UAE</p>
+        <p class="sdesc">Clinical prestige layout matched to their emerald and plum palette with patient journey steps and consultation booking.</p>
+        <a class="btn ghost" href="../collab500/charme-day-surgery-centre/" target="_blank" rel="noopener">Open Live Preview</a>
+      </div>
+      <div class="scard">
+        <span class="stag">Architects</span>
+        <h3>Cooper Architects</h3>
+        <p class="sloc">Sandton, South Africa</p>
+        <p class="sdesc">Clean modern craft website built for a Sandton architecture practice with instant call and WhatsApp enquiry.</p>
+        <a class="btn ghost" href="../web2/cooper-architects/" target="_blank" rel="noopener">Open Live Preview</a>
+      </div>
+      <div class="scard">
+        <span class="stag">Luxury Salon</span>
+        <h3>Adeva Hairdressing</h3>
+        <p class="sloc">Edinburgh, UK</p>
+        <p class="sdesc">Espresso and champagne editorial styling with signature service menu and quick appointment request.</p>
+        <a class="btn ghost" href="../intl500/adeva-hairdressing/" target="_blank" rel="noopener">Open Live Preview</a>
+      </div>
+      <div class="scard">
+        <span class="stag">WhatsApp Booking Bot</span>
+        <h3>Physio Dynamix</h3>
+        <p class="sloc">Bryanston, Sandton</p>
+        <p class="sdesc">Interactive WhatsApp booking and missed call text back demo showing how clinics capture enquiries automatically.</p>
+        <a class="btn ghost" href="../services2/physio-dynamix/" target="_blank" rel="noopener">Open Live Preview</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book-call">
+  <div class="wrap">
+    <div class="book-card">
+      <div class="eyebrow">15 Minute Intro Call</div>
+      <h2><span class="gold">Pick a quick time that suits you</span></h2>
+      <p>Book a free 15 minute video chat straight into our calendar. We will walk through your goals, share simple ideas, and show you clear next steps with zero obligation.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn primary" href="https://calendly.com/zeyadshustle/website-chat" target="_blank" rel="noopener">Book a 15 Minute Call</a>
+        <a class="btn wa" href="https://wa.me/27613639256?text=Hi%20Capella%20team%2C%20I%20would%20love%20to%20book%20a%20quick%2015%20minute%20call." target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn ghost" href="mailto:capella.d.marketing@gmail.com?subject=15%20Minute%20Call%20with%20Capella%20Digital">Email Our Team</a>
+      </div>
+    </div>
   </div>
 </section>
 

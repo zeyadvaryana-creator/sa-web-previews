@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Live Team Sync and Preview Open Tracker Setup | Capella Digital Marketing</title>
+<style>
+:root{--bg:#0f1012;--card:#17181c;--card2:#1e2025;--border:#2c2e35;--gold:#d4a864;--gold2:#b88a45;--text:#f4f1ea;--muted:#a8a49a;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);padding:16px 14px 64px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto}
+.home{display:inline-block;color:var(--gold);font-size:13.5px;margin-bottom:10px;text-decoration:none}
+h1{font-size:24px;margin:0 0 6px;color:var(--gold)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px;color:var(--text)}
+.steps{margin:0;padding-left:20px;color:#e6e1d5;font-size:14.5px}
+.steps li{margin-bottom:10px}
+.steps b{color:var(--gold)}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;width:100%;margin-top:8px}
+.btn.gold{background:var(--gold);color:#1a1408}
+.btn.ghost{background:var(--card2);color:var(--gold);border:1px solid var(--gold2)}
+pre{background:#090a0c;border:1px solid var(--border);border-radius:12px;padding:12px;overflow-x:auto;font-size:12px;line-height:1.45;color:#e2ddd0;max-height:360px;white-space:pre}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#1a1408;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="../hub-zeyad-all/">Back to Zeyad Outreach Hub</a>
+  <h1>Live Team Sync and Preview Open Tracker</h1>
+  <p class="sub">Connect your two phones and Azzy to one free Google Sheet so every Sent, Replied, Call Booked and Won tap stays synced live, and every business that opens their preview website shows up automatically.</p>
+
+  <div class="card">
+    <h2>4 Simple 60 Second Setup Steps</h2>
+    <ol class="steps">
+      <li>Open your ready made Google Sheet in your hustle Google Drive: <b>Capella Digital Live Outreach Sync</b> (tap the button below).</li>
+      <li>In the Google Sheet top menu, tap <b>Extensions</b>, then <b>Apps Script</b>. Delete any starter code in the editor, paste the full script copied below, and tap the Save icon.</li>
+      <li>Tap <b>Deploy</b>, then <b>New deployment</b>. Choose type <b>Web app</b>, set Execute as <b>Me</b>, and set Who has access to <b>Anyone</b>. Tap <b>Deploy</b> and approve the one time Google permission prompt.</li>
+      <li>Copy the <b>Web app URL</b> (starts with <code>https://script.google.com/macros/s/.../exec</code>). Paste that URL inside the <b>Team Sync and Views</b> button at the top of both hubs on your main phone, your second phone, and Azzy's phone. To turn on live preview open tracking across all 1,200 websites too, send that Web app URL back to your assistant so it can be added to <code>tracker-config.js</code> in one step.</li>
+    </ol>
+    <a class="btn gold" href="https://docs.google.com/spreadsheets/d/1AyMWkOVUs_FwWLvCrS2leTD-PI3utylffPtKi7tcATw/edit?usp=drivesdk" target="_blank" rel="noopener">Open Capella Digital Live Outreach Sync Sheet</a>
+    <a class="btn ghost" href="../hub-master-combined/">Back to All 1,700 Leads Hub</a>
+  </div>
+
+  <div class="card">
+    <h2>Google Apps Script Backend Code</h2>
+    <p class="sub" style="margin-bottom:10px">Tap the button below to copy the full script in one tap, then paste it into Extensions and Apps Script inside your Google Sheet.</p>
+    <button class="btn gold" id="copyBtn" style="margin-bottom:12px">Copy Apps Script Code</button>
+    <pre id="codeBlock">const PIPELINE_TAB = "Pipeline";
+const VIEWS_TAB = "Views";
+
+function getOrCreateSheet(ss, name, headers) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(headers);
+  } else if (sh.getLastRow() === 0) {
+    sh.appendRow(headers);
+  }
+  return sh;
+}
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const pSheet = getOrCreateSheet(ss, PIPELINE_TAB, ["uid", "status", "ts", "sentTs", "updated_by", "company", "list_key", "city", "category"]);
+  const vSheet = getOrCreateSheet(ss, VIEWS_TAB, ["ts", "slug", "company", "list"]);
+
+  const pRows = pSheet.getDataRange().getValues();
+  const statuses = {};
+  for (let i = 1; i &lt; pRows.length; i++) {
+    const r = pRows[i];
+    if (!r[0]) continue;
+    statuses[String(r[0])] = {
+      status: String(r[1] || ""),
+      ts: Number(r[2] || 0),
+      sentTs: Number(r[3] || r[2] || 0)
+    };
+  }
+
+  const vRows = vSheet.getDataRange().getValues();
+  const views = [];
+  const start = Math.max(1, vRows.length - 100);
+  for (let i = vRows.length - 1; i &gt;= start; i--) {
+    const r = vRows[i];
+    if (!r[1]) continue;
+    views.push({
+      ts: Number(r[0] || 0),
+      slug: String(r[1] || ""),
+      company: String(r[2] || ""),
+      list: String(r[3] || "")
+    });
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, statuses: statuses, views: views }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const body = JSON.parse((e.postData &amp;&amp; e.postData.contents) || "{}");
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    if (body.type === "view") {
+      const vSheet = getOrCreateSheet(ss, VIEWS_TAB, ["ts", "slug", "company", "list"]);
+      vSheet.appendRow([Number(body.ts || Date.now()), String(body.slug || ""), String(body.company || ""), String(body.list || "")]);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (body.type === "status" &amp;&amp; body.uid) {
+      const pSheet = getOrCreateSheet(ss, PIPELINE_TAB, ["uid", "status", "ts", "sentTs", "updated_by", "company", "list_key", "city", "category"]);
+      const rows = pSheet.getDataRange().getValues();
+      let foundRow = -1;
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (String(rows[i][0]) === String(body.uid)) { foundRow = i + 1; break; }
+      }
+      const vals = [
+        String(body.uid),
+        String(body.status || ""),
+        Number(body.ts || Date.now()),
+        Number(body.sentTs || body.ts || Date.now()),
+        String(body.updated_by || "team"),
+        String(body.company || ""),
+        String(body.list_key || ""),
+        String(body.city || ""),
+        String(body.category || "")
+      ];
+      if (foundRow &gt; 0) {
+        pSheet.getRange(foundRow, 1, 1, vals.length).setValues([vals]);
+      } else {
+        pSheet.appendRow(vals);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (body.type === "bulk" &amp;&amp; body.statuses) {
+      const pSheet = getOrCreateSheet(ss, PIPELINE_TAB, ["uid", "status", "ts", "sentTs", "updated_by", "company", "list_key", "city", "category"]);
+      const rows = pSheet.getDataRange().getValues();
+      const map = {};
+      for (let i = 1; i &lt; rows.length; i++) {
+        if (rows[i][0]) map[String(rows[i][0])] = i + 1;
+      }
+      const keys = Object.keys(body.statuses);
+      for (let k = 0; k &lt; keys.length; k++) {
+        const uid = keys[k];
+        const rec = body.statuses[uid];
+        if (!rec || !rec.status) continue;
+        const vals = [uid, String(rec.status), Number(rec.ts || Date.now()), Number(rec.sentTs || rec.ts || Date.now()), "sync", "", "", "", ""];
+        if (map[uid]) pSheet.getRange(map[uid], 1, 1, vals.length).setValues([vals]);
+        else pSheet.appendRow(vals);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "unknown_type" })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toastEl=document.getElementById("toast");let tt;
+function showToast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("show"),2200);}
+document.getElementById("copyBtn").addEventListener("click",function(){
+  const txt=document.getElementById("codeBlock").textContent;
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(()=>showToast("Apps Script code copied!")).catch(()=>fallback(txt));
+  } else fallback(txt);
+});
+function fallback(txt){
+  const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");showToast("Apps Script code copied!");}catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>

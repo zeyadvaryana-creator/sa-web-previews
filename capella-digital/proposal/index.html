@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Capella Digital Marketing | Proposal and Deposit Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1012;--card:#17181c;--card2:#1f2127;--border:#2d3038;--gold:#d4a864;--gold2:#a9824a;--text:#f4f1ea;--muted:#b2ada0;--wa:#1faa59}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px 14px 72px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto}
+.home{display:inline-block;color:var(--gold);font-size:13.5px;margin-bottom:10px;text-decoration:none}
+h1,h2,h3{font-family:"Cinzel",Georgia,serif;letter-spacing:.03em;margin:0 0 8px}
+h1{font-size:24px;color:var(--gold)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;color:var(--gold);margin-bottom:10px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0c0d10;color:var(--text);font-size:15px;font-family:inherit}
+textarea{min-height:84px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pill{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.pill.on{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+@media(max-width:520px){.presets{grid-template-columns:1fr}}
+.preset{text-align:left;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px 12px;cursor:pointer;font-family:inherit}
+.preset.on{border-color:var(--gold);background:#251f14}
+.preset b{display:block;font-size:14px;color:var(--text)}
+.preset span{display:block;font-size:12.5px;color:var(--gold);margin-top:2px;font-weight:700}
+.doc{background:#141519;border:1.5px solid var(--gold2);border-radius:16px;padding:22px;margin:16px 0}
+.doc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(212,168,100,.35);padding-bottom:14px;margin-bottom:16px;flex-wrap:wrap}
+.doc-brand{display:flex;align-items:center;gap:12px}
+.doc-brand img{width:50px;height:50px;border-radius:50%}
+.doc-brand .bn{font-family:"Cinzel",serif;font-size:17px;color:var(--gold);letter-spacing:.08em}
+.doc-brand .bs{font-size:12px;color:var(--muted)}
+.doc-meta{text-align:right;font-size:13px;color:var(--muted)}
+.doc-meta b{color:var(--text);display:block}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:520px){.totals{grid-template-columns:1fr}}
+.tbox{background:#0c0d10;border:1px solid var(--border);border-radius:12px;padding:12px}
+.tbox span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tbox b{display:block;font-size:20px;color:var(--gold);margin-top:3px}
+.tbox.hi{border-color:var(--gold);background:#211b10}
+.scope-list{margin:8px 0 12px;padding-left:18px;color:#e7e2d6;font-size:14.5px}
+.scope-list li{margin-bottom:5px}
+.pay-box{background:#0c0d10;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13.5px;color:#e7e2d6;white-space:pre-wrap}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:520px){.actions{grid-template-columns:1fr}}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:14px 12px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
+.btn.wa{background:var(--wa);color:#fff;grid-column:1 / -1}
+.btn.gold{background:var(--gold);color:#1a1408}
+.btn.mail{background:#6b2f4a;color:#ffe3ef}
+.btn.ghost{background:var(--card2);color:var(--gold);border:1px solid var(--gold2)}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#1a1408;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s}
+.toast.show{opacity:1}
+
+@media print {
+  body{background:#ffffff !important;color:#111111 !important;padding:0 !important}
+  .no-print{display:none !important}
+  .doc{background:#ffffff !important;color:#111111 !important;border:2px solid #b88a45 !important;box-shadow:none !important;margin:0 !important;padding:24px !important}
+  .doc-brand .bn,h2,h3,.tbox b{color:#8a6420 !important}
+  .doc-brand .bs,.doc-meta,.tbox span,.note{color:#4b5563 !important}
+  .doc-meta b,.scope-list,.pay-box{color:#111111 !important}
+  .tbox,.tbox.hi,.pay-box{background:#faf7f0 !important;border-color:#d4a864 !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="no-print">
+    <a class="home" href="../../hub-zeyad-all/">Back to Zeyad Outreach Hub</a>
+    <h1>Proposal and Deposit Kit</h1>
+    <p class="sub">Build a clean branded Capella Digital proposal and deposit message in under 60 seconds after a call. Payment details stay private on your phone only.</p>
+
+    <div class="card">
+      <h2>1. Client and Currency</h2>
+      <div class="row2">
+        <div>
+          <label for="bizName">Client Business Name</label>
+          <input id="bizName" type="text" placeholder="e.g. Sandton Dental Studio">
+        </div>
+        <div>
+          <label for="contactName">Contact Name (optional)</label>
+          <input id="contactName" type="text" placeholder="e.g. Sarah">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="clientEmail">Client Email (optional for email button)</label>
+          <input id="clientEmail" type="email" placeholder="name@company.com">
+        </div>
+        <div>
+          <label for="previewLink">Live Preview Link (optional)</label>
+          <input id="previewLink" type="url" placeholder="https://...">
+        </div>
+      </div>
+      <label>Currency</label>
+      <div class="pills" id="currPills">
+        <button type="button" class="pill on" data-curr="ZAR">ZAR (R)</button>
+        <button type="button" class="pill" data-curr="USD">USD ($)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Package Preset and Pricing</h2>
+      <div class="presets" id="presetGrid"></div>
+      <div class="row2" style="margin-top:10px">
+        <div>
+          <label for="pkgTitle">Package Title</label>
+          <input id="pkgTitle" type="text">
+        </div>
+        <div>
+          <label for="onceOff">Once Off Project Fee</label>
+          <input id="onceOff" type="number" min="0" step="50">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="monthlyFee">Optional Monthly Retainer (0 if none)</label>
+          <input id="monthlyFee" type="number" min="0" step="50" value="0">
+        </div>
+        <div>
+          <label for="turnaround">Estimated Delivery</label>
+          <input id="turnaround" type="text" value="5 to 7 business days">
+        </div>
+      </div>
+      <label>Deposit Percentage</label>
+      <div class="pills" id="depPills">
+        <button type="button" class="pill on" data-dep="50">50% Deposit (Default)</button>
+        <button type="button" class="pill" data-dep="100">100% Upfront</button>
+        <button type="button" class="pill" data-dep="custom">Custom %</button>
+      </div>
+      <div id="customDepWrap" style="display:none;margin-top:8px">
+        <label for="customDep">Custom Deposit %</label>
+        <input id="customDep" type="number" min="0" max="100" value="50">
+      </div>
+      <label for="scopeText">Included Deliverables (one per line)</label>
+      <textarea id="scopeText"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>3. Private Payment Details (Saved on Your Phone Only)</h2>
+      <p class="note" style="margin-top:0">Stored strictly in your own phone browser storage. Nothing entered here is ever uploaded to GitHub.</p>
+      <div class="row2">
+        <div>
+          <label for="eftBank">Bank Name</label>
+          <input id="eftBank" type="text" placeholder="e.g. FNB">
+        </div>
+        <div>
+          <label for="eftHolder">Account Holder</label>
+          <input id="eftHolder" type="text" placeholder="Account name">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="eftAcc">Account Number</label>
+          <input id="eftAcc" type="text" placeholder="Enter your account number">
+        </div>
+        <div>
+          <label for="eftBranch">Branch Code</label>
+          <input id="eftBranch" type="text" placeholder="e.g. 250655">
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="paystackUrl">Paystack Payment Link (optional)</label>
+          <input id="paystackUrl" type="url" placeholder="https://paystack.shop/pay/...">
+        </div>
+        <div>
+          <label for="paypalUrl">PayPal.me Link (optional)</label>
+          <input id="paypalUrl" type="url" placeholder="https://paypal.me/...">
+        </div>
+      </div>
+      <button type="button" class="btn ghost" id="savePayBtn" style="margin-top:10px">Save Payment Details on This Phone</button>
+    </div>
+  </div>
+
+  <div class="doc" id="proposalDoc">
+    <div class="doc-head">
+      <div class="doc-brand">
+        <img src="../capella-logo.png" alt="Capella Digital Marketing">
+        <div>
+          <div class="bn">CAPELLA DIGITAL</div>
+          <div class="bs">Sandown, Sandton | capella.d.marketing@gmail.com | +27 61 363 9256</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <b id="docDate"></b>
+        <span>Prepared for <span id="docClient">Your Business</span></span>
+      </div>
+    </div>
+
+    <h2 id="docPkgTitle">Custom Website</h2>
+    <p id="docGreeting" style="margin:6px 0 12px;font-size:14.5px"></p>
+
+    <div class="totals">
+      <div class="tbox">
+        <span>Project Investment</span>
+        <b id="docTotal">R3,500</b>
+      </div>
+      <div class="tbox hi">
+        <span id="docDepLabel">Deposit Due to Start (50%)</span>
+        <b id="docDeposit">R1,750</b>
+      </div>
+      <div class="tbox">
+        <span>Balance on Delivery</span>
+        <b id="docBalance">R1,750</b>
+      </div>
+    </div>
+    <p id="docMonthlyNote" style="display:none;font-size:14px;font-weight:700;color:var(--gold);margin:0 0 12px"></p>
+
+    <h3 style="font-size:15px;margin-top:14px">What Is Included</h3>
+    <ul class="scope-list" id="docScope"></ul>
+    <p style="font-size:14px;margin:8px 0 14px"><b>Estimated Turnaround:</b> <span id="docTurnaround">5 to 7 business days</span></p>
+
+    <h3 style="font-size:15px;margin-top:14px">Payment Options</h3>
+    <div class="pay-box" id="docPayBox"></div>
+
+    <p class="note" style="margin-top:14px">Referral bonus: once your project is live, refer another business that becomes a paying client and receive one free month of service or an equal credit off your next project.</p>
+  </div>
+
+  <div class="actions no-print">
+    <button type="button" class="btn wa" id="copyWaBtn">Copy WhatsApp Proposal and Deposit Message</button>
+    <button type="button" class="btn mail" id="emailBtn">Open Email Proposal</button>
+    <button type="button" class="btn gold" id="printBtn">Print or Save Branded PDF</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PAY_KEY = "capella_proposal_pay_v1";
+const PRESETS = {
+  ZAR: [
+    { id:"web3500", title:"Custom Business Website", once:3500, monthly:0, turn:"5 to 7 business days", scope:["Brand matched mobile responsive website","Click to call, WhatsApp and enquiry form setup","Google friendly structure and fast loading","Launch support on your domain"] },
+    { id:"web4500", title:"Custom Website Plus Growth Pages", once:4500, monthly:0, turn:"5 to 7 business days", scope:["Custom multi section brand matched website","Service pages, interactive FAQ and booking form","Click to call and WhatsApp chat integration","Launch support on your domain"] },
+    { id:"web5500", title:"Executive Custom Website", once:5500, monthly:0, turn:"7 business days", scope:["Bespoke multi page luxury website","Tailored copy polish and mobile conversion bar","Interactive booking, FAQ and lead capture","Full launch and speed check"] },
+    { id:"webapp", title:"Website and Custom App", once:9500, monthly:0, turn:"10 to 14 business days", scope:["Custom brand matched business website","Companion web or booking app for your clients","Mobile friendly dashboard and enquiry alerts","Launch and team walkthrough"] },
+    { id:"starter", title:"Capella Starter Bundle", once:6000, monthly:0, turn:"7 to 10 business days", scope:["Brand Identity Package (logo and slogan)","Brand Brochure and 3 ad creatives","Custom mobile responsive website","Launch walkthrough call"] },
+    { id:"growth", title:"Capella Growth Bundle", once:12500, monthly:0, turn:"10 to 14 business days", scope:["Custom brand matched website","WhatsApp Booking and Missed Call Text Back Bot","Google Business Profile and Local SEO setup","Social media starter content pack"] },
+    { id:"fullstack", title:"Capella Full Stack Bundle", once:22000, monthly:0, turn:"14 to 21 business days", scope:["Bespoke website and custom business app","Full branding, social media and ad creative kit","WhatsApp booking bot and Google review booster","Automated quote follow up and priority support"] },
+    { id:"wabot", title:"WhatsApp Booking Bot", once:4500, monthly:1200, turn:"5 business days", scope:["Automated 24/7 WhatsApp enquiry and booking flow","Missed call text back setup","Calendar or team alert routing","Ongoing monthly monitoring and tweaks"] },
+    { id:"reviews", title:"Automated Google Review Booster", once:2500, monthly:950, turn:"3 to 5 business days", scope:["Automated WhatsApp and email review requests","Direct Google review link routing","Private feedback catch for unhappy clients","Monthly review growth check in"] },
+    { id:"gbp", title:"Google Business Profile and Local SEO", once:3500, monthly:0, turn:"5 business days", scope:["Full Google Business Profile optimisation","Service categories, local keywords and photos","Citation cleanup and local ranking checklist","Handover guide"] },
+    { id:"portal", title:"Client Portal and Digital Intake Forms", once:5500, monthly:0, turn:"7 to 10 business days", scope:["Branded client portal with secure intake forms","Automatic team notifications on submission","Mobile friendly document and booking flow","Team onboarding call"] },
+    { id:"quote", title:"Automated Quote and Invoice Follow Up", once:4500, monthly:1200, turn:"5 to 7 business days", scope:["Branded quote request and automatic follow up sequence","Gentle WhatsApp and email reminders","Pipeline tracking sheet","Monthly maintenance"] },
+    { id:"react", title:"Database Reactivation Campaign", once:3500, monthly:0, turn:"5 business days", scope:["Warm outreach message sequence for past enquiries","WhatsApp and email reactivation templates","Booking link routing","Results summary"] },
+    { id:"care", title:"Monthly Website Care Retainer", once:0, monthly:1800, turn:"Starts immediately", scope:["Monthly updates, backups and uptime monitoring","Content and price edits included","Speed and mobile checks","Priority WhatsApp support"] }
+  ],
+  USD: [
+    { id:"uweb450", title:"Custom Business Website", once:450, monthly:0, turn:"5 to 7 business days", scope:["Brand matched mobile responsive website","Click to call, WhatsApp and enquiry form setup","Fast loading SEO friendly build","Launch support on your domain"] },
+    { id:"uweb550", title:"Executive Custom Website", once:550, monthly:0, turn:"5 to 7 business days", scope:["Bespoke luxury brand matched website","Interactive FAQ, booking and lead capture","Mobile sticky Call and Enquire bar","Full launch support on your domain"] },
+    { id:"uwebapp", title:"Website and Custom App", once:950, monthly:0, turn:"10 to 14 business days", scope:["Custom brand matched business website","Companion web or client booking app","Instant lead alerts","Full launch and walkthrough"] },
+    { id:"uwabot", title:"WhatsApp Booking Bot", once:450, monthly:120, turn:"5 business days", scope:["24/7 automated WhatsApp booking flow","Missed call text back setup","Team notification routing","Ongoing monthly monitoring"] },
+    { id:"ugrowth", title:"Capella International Growth Pack", once:1250, monthly:0, turn:"10 to 14 business days", scope:["Executive custom website","WhatsApp booking and review automation","Google Business Profile optimisation","Social media creative starter pack"] }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+let curr = "ZAR";
+let depMode = "50";
+let activePreset = "web3500";
+let toastT;
+
+function toast(m){ const el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),2200); }
+function fmt(n){
+  const num = Math.max(0, Math.round(Number(n)||0));
+  return (curr==="ZAR"?"R":"$") + num.toLocaleString("en-US");
+}
+function getDepPct(){
+  if(depMode==="50") return 50;
+  if(depMode==="100") return 100;
+  return Math.max(0, Math.min(100, Number($("customDep").value)||0));
+}
+
+function renderPresets(){
+  const list = PRESETS[curr];
+  let h = "";
+  list.forEach(p=>{
+    const priceTxt = (p.once>0 ? fmt(p.once) : "") + (p.monthly>0 ? (p.once>0?" + ":"") + fmt(p.monthly) + "/mo" : "");
+    h += '<button type="button" class="preset'+(p.id===activePreset?' on':'')+'" data-pid="'+p.id+'"><b>'+p.title+'</b><span>'+priceTxt+'</span></button>';
+  });
+  $("presetGrid").innerHTML = h;
+}
+
+function selectPreset(id){
+  const p = PRESETS[curr].find(x=>x.id===id) || PRESETS[curr][0];
+  activePreset = p.id;
+  $("pkgTitle").value = p.title;
+  $("onceOff").value = p.once;
+  $("monthlyFee").value = p.monthly;
+  $("turnaround").value = p.turn;
+  $("scopeText").value = p.scope.join("\n");
+  renderPresets();
+  updateDoc();
+}
+
+function loadPay(){
+  try{
+    const d = JSON.parse(localStorage.getItem(PAY_KEY)||"{}")||{};
+    ["eftBank","eftHolder","eftAcc","eftBranch","paystackUrl","paypalUrl"].forEach(k=>{ if(d[k]) $(k).value = d[k]; });
+  }catch(e){}
+}
+function savePay(){
+  const d = {};
+  ["eftBank","eftHolder","eftAcc","eftBranch","paystackUrl","paypalUrl"].forEach(k=>{ d[k] = $(k).value.trim(); });
+  try{ localStorage.setItem(PAY_KEY, JSON.stringify(d)); }catch(e){}
+  updateDoc();
+  toast("Payment details saved on this phone!");
+}
+
+function buildPayText(){
+  const lines = [];
+  const bank=$("eftBank").value.trim(), holder=$("eftHolder").value.trim(), acc=$("eftAcc").value.trim(), br=$("eftBranch").value.trim();
+  const ps=$("paystackUrl").value.trim(), pp=$("paypalUrl").value.trim();
+  if(bank||holder||acc){
+    lines.push("EFT Bank Transfer:");
+    if(bank) lines.push("Bank: " + bank);
+    if(holder) lines.push("Account Holder: " + holder);
+    if(acc) lines.push("Account Number: " + acc);
+    if(br) lines.push("Branch Code: " + br);
+    const biz = $("bizName").value.trim() || "Your Business";
+    lines.push("Reference: " + biz);
+  }
+  if(ps) lines.push((lines.length?"\n":"") + "Card Payment (Paystack): " + ps);
+  if(pp) lines.push((lines.length?"\n":"") + "International Payment (PayPal): " + pp);
+  if(!lines.length) lines.push("Enter your EFT, Paystack or PayPal details in Section 3 above so they appear here automatically.");
+  return lines.join("\n");
+}
+
+function updateDoc(){
+  const biz = $("bizName").value.trim() || "Your Business";
+  const contact = $("contactName").value.trim();
+  const title = $("pkgTitle").value.trim() || "Custom Digital Package";
+  const once = Math.max(0, Number($("onceOff").value)||0);
+  const monthly = Math.max(0, Number($("monthlyFee").value)||0);
+  const pct = getDepPct();
+  const baseForDep = once > 0 ? once : monthly;
+  const dep = Math.round(baseForDep * pct / 100);
+  const bal = Math.max(0, baseForDep - dep);
+
+  $("docDate").textContent = new Date().toLocaleDateString("en-ZA",{day:"numeric",month:"long",year:"numeric"});
+  $("docClient").textContent = biz;
+  $("docPkgTitle").textContent = title;
+  $("docGreeting").textContent = "Hi " + (contact || (biz + " team")) + ", thank you for taking the time to chat with us. Here is a clear summary of your " + title + " with Capella Digital Marketing.";
+  $("docTotal").textContent = once > 0 ? fmt(once) : (fmt(monthly) + "/mo");
+  $("docDepLabel").textContent = "Deposit Due to Start (" + pct + "%)";
+  $("docDeposit").textContent = fmt(dep);
+  $("docBalance").textContent = fmt(bal);
+
+  if(monthly > 0 && once > 0){
+    $("docMonthlyNote").style.display = "block";
+    $("docMonthlyNote").textContent = "Ongoing Monthly Retainer: " + fmt(monthly) + " per month (starts once live)";
+  } else {
+    $("docMonthlyNote").style.display = "none";
+  }
+
+  const lines = $("scopeText").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  $("docScope").innerHTML = lines.map(x=>"<li>"+x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c])+"</li>").join("");
+  $("docTurnaround").textContent = $("turnaround").value.trim() || "5 to 7 business days";
+  $("docPayBox").textContent = buildPayText();
+}
+
+function buildMessageText(){
+  const biz = $("bizName").value.trim() || "your team";
+  const contact = $("contactName").value.trim();
+  const title = $("pkgTitle").value.trim() || "Custom Digital Package";
+  const once = Math.max(0, Number($("onceOff").value)||0);
+  const monthly = Math.max(0, Number($("monthlyFee").value)||0);
+  const pct = getDepPct();
+  const baseForDep = once > 0 ? once : monthly;
+  const dep = Math.round(baseForDep * pct / 100);
+  const bal = Math.max(0, baseForDep - dep);
+  const pv = $("previewLink").value.trim();
+  const lines = $("scopeText").value.split("\n").map(x=>x.trim()).filter(Boolean);
+
+  const out = [];
+  out.push("Hi " + (contact || (biz + " team")) + ", great speaking with you! Here is your proposal from Capella Digital Marketing for " + biz + ":");
+  out.push("");
+  out.push("Package: " + title);
+  if(once > 0) out.push("Total Once Off: " + fmt(once));
+  if(monthly > 0) out.push("Monthly Retainer: " + fmt(monthly) + " per month");
+  out.push("Deposit to Get Started (" + pct + "%): " + fmt(dep));
+  if(bal > 0) out.push("Balance on Delivery: " + fmt(bal));
+  out.push("Turnaround: " + ($("turnaround").value.trim() || "5 to 7 business days"));
+  if(pv) out.push("Preview Link: " + pv);
+  out.push("");
+  out.push("What is included:");
+  lines.forEach(x=>out.push("* " + x));
+  out.push("");
+  out.push(buildPayText());
+  out.push("");
+  out.push("Once the deposit reflects, we kick off right away. Feel free to reply here or book a quick call anytime: https://calendly.com/zeyadshustle/website-chat");
+  return out.join("\n");
+}
+
+$("currPills").addEventListener("click",e=>{
+  const b=e.target.closest(".pill"); if(!b) return;
+  $("currPills").querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  curr = b.dataset.curr;
+  selectPreset(PRESETS[curr][0].id);
+});
+$("presetGrid").addEventListener("click",e=>{
+  const b=e.target.closest(".preset"); if(!b) return;
+  selectPreset(b.dataset.pid);
+});
+$("depPills").addEventListener("click",e=>{
+  const b=e.target.closest(".pill"); if(!b) return;
+  $("depPills").querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  depMode = b.dataset.dep;
+  $("customDepWrap").style.display = depMode==="custom" ? "block" : "none";
+  updateDoc();
+});
+["bizName","contactName","clientEmail","previewLink","pkgTitle","onceOff","monthlyFee","turnaround","customDep","scopeText","eftBank","eftHolder","eftAcc","eftBranch","paystackUrl","paypalUrl"].forEach(id=>{
+  $(id).addEventListener("input", updateDoc);
+});
+$("savePayBtn").addEventListener("click", savePay);
+$("copyWaBtn").addEventListener("click",()=>{
+  const txt = buildMessageText();
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(()=>toast("WhatsApp proposal copied!")).catch(()=>{});
+  } else {
+    const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("WhatsApp proposal copied!");}catch(e){}
+    document.body.removeChild(ta);
+  }
+});
+$("emailBtn").addEventListener("click",()=>{
+  const to = $("clientEmail").value.trim();
+  const biz = $("bizName").value.trim() || "your business";
+  const subj = "Proposal from Capella Digital Marketing for " + biz;
+  window.location.href = "mailto:" + encodeURIComponent(to) + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(buildMessageText());
+});
+$("printBtn").addEventListener("click",()=>window.print());
+
+loadPay();
+selectPreset("web3500");
+</script>
+</body>
+</html>
