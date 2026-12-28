@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>100 Agency Skills and Tools Hub</title>
+  <meta name="description" content="Zero cost interactive 100 business skills, playbooks, copy scripts, SOP checklists, and live agency calculators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a27;
+      --surface-2: #1a2334;
+      --border: #253147;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px 80px;
+    }
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #131c2e 0%, #0f172a 60%, #0d2422 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .badge-total {
+      background: var(--accent-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Calculators Drawer */
+    .calc-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .calc-toggle-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .calc-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .calc-pill-tag {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .calc-body {
+      border-top: 1px solid var(--border);
+      padding: 14px 14px 16px;
+      display: none;
+    }
+    .calc-body.open { display: block; }
+    .calc-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .calc-tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .calc-tab.active {
+      background: var(--accent);
+      color: #04130d;
+      border-color: var(--accent);
+    }
+    .calc-panel { display: none; }
+    .calc-panel.active { display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .form-grid.two-col { grid-template-columns: 1fr 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preset-btn:hover, .preset-btn:active {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 600px) {
+      .result-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+    }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+    .stat-val.green { color: #34d399; }
+    .preview-box {
+      margin-top: 12px;
+      background: #0a1220;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      color: #dbeafe;
+      white-space: pre-wrap;
+    }
+    .primary-btn {
+      margin-top: 10px;
+      width: 100%;
+      background: var(--accent);
+      color: #03150e;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .primary-btn:active { background: var(--accent-dark); }
+
+    /* Search & Filters */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 10px 0 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(37, 49, 71, 0.6);
+    }
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 42px 12px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--surface-2);
+      border: none;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: none;
+    }
+    .clear-search.show { display: block; }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #04130d;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .pill.type-pill.active {
+      background: var(--blue);
+      color: #04131d;
+      border-color: var(--blue);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 2px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--blue);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: inherit;
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .card.open { border-color: rgba(16, 185, 129, 0.55); }
+    .card-header {
+      padding: 13px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .num-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .type-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .t-playbook { background: var(--accent-soft); color: #34d399; }
+    .t-script { background: var(--blue-soft); color: var(--blue); }
+    .t-sop { background: var(--amber-soft); color: var(--amber); }
+    .t-tool { background: var(--purple-soft); color: var(--purple); }
+    .t-calc { background: var(--rose-soft); color: var(--rose); }
+    .cat-tag {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .chevron {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+      margin-top: 2px;
+    }
+    .card.open .chevron { transform: rotate(180deg); color: var(--accent); }
+    .card-when {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .card-actions-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .copy-mini-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .copy-mini-btn:active { background: var(--accent); color: #04130d; border-color: var(--accent); }
+    .card-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #0d1320;
+      padding: 14px;
+    }
+    .card.open .card-body { display: block; }
+    .card-content {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.58;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--accent);
+      color: #03150e;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>Agency Skills and Tools Hub</h1>
+          <p>Playbooks, copy scripts, SOP checklists, free stack guides, and instant quote calculators.</p>
+        </div>
+        <div class="badge-total" id="totalBadge">100 Skills &amp; Tools</div>
+      </div>
+    </header>
+
+    <!-- 3 Built-In Interactive Zero-Cost Agency Calculators -->
+    <section class="calc-drawer">
+      <button type="button" class="calc-toggle-btn" id="calcToggleBtn" aria-expanded="true">
+        <span class="calc-toggle-left">
+          <span>Interactive Agency Calculators</span>
+          <span class="calc-pill-tag">3 Live Tools</span>
+        </span>
+        <span id="calcChevron">▲</span>
+      </button>
+      <div class="calc-body open" id="calcBody">
+        <div class="calc-tabs">
+          <button type="button" class="calc-tab active" data-calc="quote">Quote and Deposit</button>
+          <button type="button" class="calc-tab" data-calc="revenue">Revenue Forecaster</button>
+          <button type="button" class="calc-tab" data-calc="roi">Client ROI Pitch</button>
+        </div>
+
+        <!-- Calculator 1: Quote and Deposit -->
+        <div class="calc-panel active" id="panel-quote">
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="qBizName">Client Business Name (optional)</label>
+              <input type="text" id="qBizName" placeholder="e.g. Sandton Smile Studio" />
+            </div>
+            <div class="field">
+              <label for="qCurrency">Currency</label>
+              <select id="qCurrency">
+                <option value="ZAR">ZAR (R) South Africa</option>
+                <option value="USD">USD ($) International</option>
+                <option value="GBP">GBP (£) United Kingdom</option>
+                <option value="AED">AED (AED) UAE</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qPackage">Website Package</label>
+              <select id="qPackage">
+                <option value="3500">Base Website (R3,500 once off)</option>
+                <option value="4500">Growth Website (R4,500 once off)</option>
+                <option value="5500">Flagship Website (R5,500 once off)</option>
+                <option value="0">No Website (App or Retainer only)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qRetainer">Monthly Retainer (optional)</label>
+              <select id="qRetainer">
+                <option value="0">None (Once off build only)</option>
+                <option value="750">Site Care Plan (R750 per month)</option>
+                <option value="1800">Local Maps and SEO (R1,800 per month)</option>
+                <option value="3500">Full Growth Retainer (R3,500 per month)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 10px;">
+            <label class="check-row">
+              <input type="checkbox" id="qApp" />
+              <span>Add Optional Basic Custom App (+R5,000 once off)</span>
+            </label>
+          </div>
+          <div class="result-grid three-col">
+            <div class="stat-box">
+              <div class="stat-label">Total Once Off</div>
+              <div class="stat-val" id="qTotalOut">R3,500</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">50% Deposit to Start</div>
+              <div class="stat-val green" id="qDepositOut">R1,750</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Balance on Launch</div>
+              <div class="stat-val" id="qBalanceOut">R1,750</div>
+            </div>
+          </div>
+          <div class="preview-box" id="qMsgPreview"></div>
+          <button type="button" class="primary-btn" id="copyQuoteBtn">Copy WhatsApp Quote Message</button>
+        </div>
+
+        <!-- Calculator 2: Outreach Revenue Forecaster -->
+        <div class="calc-panel" id="panel-revenue">
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="rEmails">Daily Cold Emails (8 inboxes max 200)</label>
+              <input type="number" id="rEmails" value="200" min="0" max="1000" />
+            </div>
+            <div class="field">
+              <label for="rWa">Daily WhatsApp or IG Touches</label>
+              <input type="number" id="rWa" value="25" min="0" max="500" />
+            </div>
+            <div class="field">
+              <label for="rReply">Positive Reply Rate (%)</label>
+              <input type="number" id="rReply" value="1.5" step="0.1" min="0.1" max="50" />
+            </div>
+            <div class="field">
+              <label for="rClose">Close Rate on Replies (%)</label>
+              <input type="number" id="rClose" value="25" step="1" min="1" max="100" />
+            </div>
+            <div class="field">
+              <label for="rDeal">Average Deal Size (ZAR)</label>
+              <input type="number" id="rDeal" value="3500" step="500" min="500" max="50000" />
+            </div>
+            <div class="field">
+              <label for="rDays">Sending Days per Week</label>
+              <input type="number" id="rDays" value="5" min="1" max="7" />
+            </div>
+          </div>
+          <div class="result-grid three-col">
+            <div class="stat-box">
+              <div class="stat-label">Weekly Deals</div>
+              <div class="stat-val" id="rWeekDeals">4.2</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Weekly Revenue</div>
+              <div class="stat-val green" id="rWeekRev">R14,766</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Monthly Deals (4 wks)</div>
+              <div class="stat-val" id="rMonthDeals">16.9</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Monthly Revenue</div>
+              <div class="stat-val green" id="rMonthRev">R59,063</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Weekly Touches</div>
+              <div class="stat-val" id="rWeekTouches">1,125</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Monthly Warm Replies</div>
+              <div class="stat-val" id="rMonthReplies">67.5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator 3: Client ROI Pitch Calculator -->
+        <div class="calc-panel" id="panel-roi">
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="roiVal">Prospect Average Customer Value (ZAR)</label>
+              <input type="number" id="roiVal" value="2500" min="100" step="100" />
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-roi="2500">Dental R2,500</button>
+                <button type="button" class="preset-btn" data-roi="4500">Detailing R4,500</button>
+                <button type="button" class="preset-btn" data-roi="15000">Aesthetics R15,000</button>
+                <button type="button" class="preset-btn" data-roi="45000">Solar R45,000</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="roiSite">Website Package Price (ZAR)</label>
+              <select id="roiSite">
+                <option value="3500">Base Website (R3,500)</option>
+                <option value="4500">Growth Website (R4,500)</option>
+                <option value="5500">Flagship Website (R5,500)</option>
+                <option value="8500">Website plus Basic App (R8,500)</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-grid">
+            <div class="stat-box">
+              <div class="stat-label">Clients Needed to Break Even</div>
+              <div class="stat-val green" id="roiClientsOut">2 new clients</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Value of 5 New Clients</div>
+              <div class="stat-val" id="roiFiveOut">R12,500</div>
+            </div>
+          </div>
+          <div class="preview-box" id="roiPitchPreview"></div>
+          <button type="button" class="primary-btn" id="copyRoiBtn">Copy Client ROI Pitch Line</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Search and Filters -->
+    <section class="controls">
+      <div class="search-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search 100 skills, scripts, SOPs, or tools..." autocomplete="off" />
+        <button type="button" id="clearSearch" class="clear-search" aria-label="Clear search">✕</button>
+      </div>
+      <div class="pill-row" id="typePills">
+        <button type="button" class="pill type-pill active" data-type="All">All Types</button>
+        <button type="button" class="pill type-pill" data-type="Playbooks">Playbooks</button>
+        <button type="button" class="pill type-pill" data-type="Scripts">Scripts</button>
+        <button type="button" class="pill type-pill" data-type="SOPs">SOPs</button>
+        <button type="button" class="pill type-pill" data-type="Tools">Tools</button>
+      </div>
+      <div class="pill-row" id="catPills"></div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="showingCount">Showing 100 of 100 items</span>
+      <button type="button" class="link-btn" id="toggleAllBtn">Expand All</button>
+    </div>
+
+    <main class="cards" id="cardsContainer"></main>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const ITEMS = [{"id":1,"category":"Lead Sourcing and Qualification","type":"Skill Playbook","title":"Affluent Suburb Google Maps Mining","when_to_use":"Use when building a fresh batch of local South African or international leads with strong budgets.","content":"1. Pick one wealthy suburb and one big ticket niche per session. Examples in South Africa: Sandton, Bryanston, Morningside, Hyde Park, Camps Bay, Constantia, Umhlanga, Ballito, Waterkloof, Stellenbosch. International options outside North America: Mayfair London, Dubai Marina, Jumeirah, Bondi Sydney, Toorak Melbourne, Orchard Singapore.\n2. Search Google Maps for the niche plus suburb, such as aesthetic clinic Sandton or cosmetic dentist Camps Bay.\n3. Open listings with 4.2 stars or higher and at least 15 reviews. This proves real customer flow and cash in the business.\n4. Click their website link on mobile view. Flag anyone whose site fails to load, shows Not Secure, takes more than 5 seconds, looks squashed on a phone, or links only to a Facebook page.\n5. Capture business name, owner or manager name if listed, email, WhatsApp mobile number, Instagram handle, and current website status into your master sheet before building previews."},{"id":2,"category":"Lead Sourcing and Qualification","type":"SOP Checklist","title":"Five Point Lead Qualification Scorecard","when_to_use":"Run through this quick filter before spending time building a custom preview site for any prospect.","content":"Score each business out of 5. Only build a custom preview for leads scoring 4 or 5.\n1. Ticket Size: Does one customer spend at least R2,000 or 200 GBP with them? (1 point)\n2. Active Demand: Do they have recent Google reviews from the last 90 days or recent Instagram posts? (1 point)\n3. Visible Website Gap: Is their current site broken, slow on mobile, missing WhatsApp booking, missing SSL, or nonexistent? (1 point)\n4. Direct Contact Path: Do you have a verified business email plus a mobile WhatsApp number or active Instagram handle? (1 point)\n5. Safe Region: Is the business in South Africa, UK, UAE, Australia, Singapore, or Europe? Never cold email prospects in the United States or Canada. (1 point)"},{"id":3,"category":"Lead Sourcing and Qualification","type":"Skill Playbook","title":"High Margin Niche Selection Matrix","when_to_use":"Use when choosing which industries to target next so R3,500 feels like an easy yes.","content":"Prioritise niches where a single new client pays for the entire website immediately:\n1. Aesthetic and Skin Clinics: Botox, laser, facials, body sculpting. Average client spend R3,500 to R18,000.\n2. Cosmetic Dentists and Orthodontists: Veneers, whitening, implants. Average client spend R5,000 to R40,000.\n3. Luxury Car Detailing and Ceramic Coating: Paint protection and wraps. Average job R4,500 to R25,000.\n4. Boutique Hotels, Guest Houses, and Safari Lodges: Direct bookings save them 15 to 20 percent in platform commission.\n5. Private Gyms, Pilates Studios, and Biokineticists: Monthly memberships compound fast.\n6. Solar Installers, Aircon Specialists, and Architectural Renovators: Single jobs run R35,000 to R300,000.\n7. Boutique Law Firms, Private Wealth Advisors, and Specialist Accountants: Trust and presentation win clients directly."},{"id":4,"category":"Lead Sourcing and Qualification","type":"Skill Playbook","title":"Instagram Bio and Link Tree Lead Hunt","when_to_use":"Use to find active businesses spending time on social media that still lack a proper website.","content":"1. Search Instagram location tags for affluent hubs like Sandton City, Melrose Arch, V and A Waterfront, Umhlanga Rocks, or Dubai Hills.\n2. Tap recent posts from local service providers rather than big chains.\n3. Check their bio link. Ideal prospects either have no link at all, a basic WhatsApp link with no info, or a messy link page that fails to explain pricing and trust signals.\n4. Note their brand colours directly from their feed highlights and logo so your preview site matches their visual identity straight away.\n5. Save their handle, WhatsApp number from the bio, and email from the Contact button so you can reach them on two channels."},{"id":5,"category":"Lead Sourcing and Qualification","type":"SOP Checklist","title":"Website Pain Audit in Sixty Seconds","when_to_use":"Use to spot the exact flaw you will mention in the first line of your cold email or WhatsApp message.","content":"Check these six points on a prospect website in under a minute:\n1. SSL Padlock: Does the browser say Not Secure? Huge trust killer.\n2. Mobile Tap Test: Are buttons too small, text cut off, or phone numbers unclickable on a phone screen?\n3. Speed Test: Does the hero section take over 4 seconds to appear on mobile data?\n4. Instant Booking Friction: Can a visitor message them on WhatsApp or request a quote in one tap without hunting for a contact page?\n5. Outdated Footer or Broken Images: Does the copyright say 2019 or show broken icons?\n6. Pick the single most obvious flaw and reference it plainly in your outreach so they know a real person looked at their site."},{"id":6,"category":"Lead Sourcing and Qualification","type":"Free Stack Tool","title":"Zero Cost Email Verification Routine","when_to_use":"Run before importing any new batch into your Gmail queue to protect sender reputation and stop bounces.","content":"Keep bounce rates under 2 percent without paying for bulk verifiers:\n1. Check syntax first: remove spaces, typos like gmial.com, or broken characters.\n2. Check domain MX records using free DNS lookup tools like MXToolbox or terminal dig MX queries. If a domain has no MX record, drop the email immediately.\n3. Prefer real business emails found directly on their website contact page, Facebook About section, or Instagram Contact button over guessed addresses.\n4. After every batch of 200 sends, search your Sent and Inbox folders for Mail Delivery Subsystem or Address not found, log every bounced address into a master do not email sheet, and strip them from future follow ups."},{"id":7,"category":"Lead Sourcing and Qualification","type":"Skill Playbook","title":"Duplicate Free Master Lead Hygiene","when_to_use":"Use every time you merge new leads into your Master Hub so you never accidentally email the same owner twice.","content":"1. Normalise every record before importing: lowercase all emails, strip spaces and leading zeros on phone numbers (convert 082 to 2782 for South Africa), and strip www or https from domains.\n2. Deduplicate across three keys: exact email address, root domain name, and normalised WhatsApp number.\n3. Cross check against four exclusion lists: already Sent, Replied, Opted Out, and Bounced.\n4. Tag every clean lead with city, niche, source date, and preview URL so your hub scoreboard shows which cities and industries convert best over time."},{"id":8,"category":"Lead Sourcing and Qualification","type":"Skill Playbook","title":"Finding Decision Maker Names for Free","when_to_use":"Use when a website only lists info@ and you want to address the actual founder or practice owner.","content":"1. Check the About Us, Meet the Team, or Practice page on their current site.\n2. Search Google for the business name plus founder, director, or owner in quotes.\n3. Check their Instagram highlights or pinned posts where owners introduce themselves.\n4. For South African registered companies, public directory listings and LinkedIn company pages often show the managing director name on the People tab without needing a paid account.\n5. If no name is clearly verified, use Hi [Business Name] team rather than guessing the wrong person."},{"id":9,"category":"Lead Sourcing and Qualification","type":"Skill Playbook","title":"Brand Colour and Asset Extraction Guide","when_to_use":"Use before generating a preview site so every demo feels custom built for that exact company.","content":"1. Open the prospect website or Instagram profile and grab their primary colour, secondary accent, and background tone.\n2. Use a free browser eyedropper or Coolors image picker on their logo to pull exact hex codes.\n3. If they have no logo yet, pick a clean niche palette: deep navy and warm gold for law or finance, sage green and cream for clinics and spas, charcoal and crisp white for detailing or architecture.\n4. Pull their real suburb, real services list, real phone number, and real Google rating into the preview so the owner recognises their own business in two seconds."},{"id":10,"category":"Lead Sourcing and Qualification","type":"Calculator / Tool","title":"Daily Territory Batch Planner","when_to_use":"Use at the start of each week to map out 200 emails a day across 8 inboxes without running dry.","content":"Formula for steady weekly pipeline with zero burnout:\n1. Daily capacity across 8 Gmail inboxes at 25 emails per inbox equals 200 fresh cold emails per day.\n2. Five sending days equals 1,000 fresh leads per week.\n3. Split the week by territory and niche: Monday Sandton and Bryanston clinics, Tuesday Cape Town hospitality and property, Wednesday Pretoria and Centurion dental and aesthetics, Thursday Umhlanga and Ballito luxury services, Friday UK and UAE affluent service firms.\n4. Keep 500 qualified leads staged ahead of schedule so daily sending never stalls waiting on research."},{"id":11,"category":"Cold Outreach and Follow Up","type":"Copy Script","title":"First Touch Cold Email With Live Preview","when_to_use":"Use as your primary Email 1 when sending a brand matched preview site to a local or international business.","content":"Subject A: Built a quick preview site for [Business Name]\nSubject B: [Business Name] new website preview\n\nHi [First Name or Business Name team],\n\nI put together a live preview website for [Business Name] matched to your brand colours so you can see how a faster mobile site with instant WhatsApp booking would look:\n\n[Preview Link]\n\nI noticed your current setup [one specific detail, such as takes a while to load on mobile or does not have one tap WhatsApp booking]. We build and launch the full live version for R3,500 once off with no monthly lock in.\n\nTake a quick look on your phone and let me know if you want us to finish it for you.\n\nBest,\nZeyad"},{"id":12,"category":"Cold Outreach and Follow Up","type":"Copy Script","title":"Five Day Follow Up Email in Same Thread","when_to_use":"Send once, 5 or more days after Email 1 in the same thread to non responders only. Never send a second follow up.","content":"Hi [First Name or Business Name team],\n\nJust bubbling this up in case my first note got buried. Your live preview for [Business Name] is still up here:\n\n[Preview Link]\n\nIf you want to launch it on your domain for R3,500 once off, just reply yes and I will send over the quick next steps. If the timing is off, no stress at all.\n\nBest,\nZeyad"},{"id":13,"category":"Cold Outreach and Follow Up","type":"Copy Script","title":"WhatsApp Two Channel Follow Up Touch","when_to_use":"Tap the WhatsApp button on your Master Hub two days after sending Email 1 to double reply rates.","content":"Hi [First Name or Business Name team], Zeyad here. I sent a quick email two days ago with a custom preview website we built for [Business Name] in your brand colours. Dropping the link right here so it is easy to open on your phone: [Preview Link]. Let me know what you think!"},{"id":14,"category":"Cold Outreach and Follow Up","type":"Copy Script","title":"Instagram Direct Message Preview Opener","when_to_use":"Use when tapping the Instagram button on your hub for businesses with active feeds and weak websites.","content":"Hey [Business Name] team, love your work on here. We noticed your bio link could convert way more bookings on mobile, so we mocked up a live preview site in your exact brand colours: [Preview Link]. Worth a 10 second look on your phone. Want us to polish it up and connect it to your domain?"},{"id":15,"category":"Cold Outreach and Follow Up","type":"Copy Script","title":"No Website Yet Cold WhatsApp Pitch","when_to_use":"Use for profitable local businesses on Google Maps that have great reviews but zero website.","content":"Hi [First Name or Business Name team], saw your great reviews on Google for [Business Name] in [Suburb] and noticed you do not have a website linked yet. We built a quick live preview for you so new clients can see your services and message you on WhatsApp in one tap: [Preview Link]. We launch the full site for R3,500 once off. Keen to take a look?"},{"id":16,"category":"Cold Outreach and Follow Up","type":"Skill Playbook","title":"Eight Inbox Deliverability Shield","when_to_use":"Follow daily across all 8 Gmail accounts so outreach stays in primary inboxes and out of spam.","content":"1. Cap every single Gmail account at 25 emails per day maximum, including 5 day follow ups.\n2. Send in plain text only. Avoid heavy HTML banners, tracking pixels, or attachments on cold Email 1.\n3. Use a clean, real sender display name on every Gmail account (your name or studio name, never old handles).\n4. Include only one link per email: the live preview website link.\n5. Space batches out naturally during business hours in the prospect time zone (8:30 AM to 4:30 PM).\n6. Stop immediately on any opt out and never email bounced addresses again."},{"id":17,"category":"Cold Outreach and Follow Up","type":"Skill Playbook","title":"Subject Line A and B Split Testing Loop","when_to_use":"Run across every 200 email batch to systematically lift open and reply rates.","content":"1. Send Subject A to the first 100 leads in the batch and Subject B to the next 100 leads.\n2. Keep the email body identical so the subject line is the only variable tested.\n3. Log replies by subject line in your hub tracker after 72 hours.\n4. Keep the winning subject line as your control for the next batch and test one new challenger against it.\n5. Good short patterns to test: Built a quick preview for [Business Name], [Business Name] new mobile site, Quick mockup for [Business Name] in [Suburb]."},{"id":18,"category":"Cold Outreach and Follow Up","type":"SOP Checklist","title":"Daily Fifteen Minute Inbox Triage Routine","when_to_use":"Run every afternoon across all 8 side inboxes so warm leads never go cold.","content":"1. Open all 8 Gmail accounts one by one at 2:00 PM and 5:00 PM SAST.\n2. Flag positive or curious replies immediately and respond within 10 minutes while the prospect still has your preview fresh in mind.\n3. Move any opt outs to your suppression list straight away.\n4. Log every bounce (Delivery Status Notification) so those addresses are removed from follow ups.\n5. Move warm replies straight into your WhatsApp close flow so conversations move faster than slow email chains."},{"id":19,"category":"Cold Outreach and Follow Up","type":"Copy Script","title":"International Affluent Client Email Script","when_to_use":"Use for prospects in the UK, UAE, Australia, Singapore, or Europe where pricing is shown in GBP, USD, or AED.","content":"Subject: Quick website preview for [Business Name]\n\nHi [First Name or Business Name team],\n\nWe put together a live mobile preview website for [Business Name] matched to your brand colours so you can see how a cleaner layout with direct enquiry booking would feel:\n\n[Preview Link]\n\nWe build and launch the full custom site for [250 GBP / 300 USD / 1,100 AED] once off, delivered in 5 to 7 days with no ongoing lock in.\n\nHave a quick tap through on your phone and let me know if you would like us to customise it for your live domain.\n\nBest,\nZeyad"},{"id":20,"category":"Cold Outreach and Follow Up","type":"Copy Script","title":"Polite Opt Out and Bridge Reply","when_to_use":"Use whenever a prospect replies saying not interested or wrong timing so you leave a sharp impression.","content":"Thanks for letting me know [First Name]. I have taken you off my list and will not follow up again. Wishing you a strong quarter ahead with [Business Name].\n\nBest,\nZeyad"},{"id":21,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Ten Minute Speed Reply to Interested Lead","when_to_use":"Send within 10 minutes whenever a prospect asks about price, timeline, or next steps.","content":"Thanks for getting back to me [First Name]! Glad you liked the preview for [Business Name].\n\nHere is how simple it is:\n1. Price is R3,500 once off for the full mobile site (R4,500 to R5,500 if you want extra pages, booking calendars, or a custom quote calculator).\n2. Turnaround is 5 to 7 days from start to launch.\n3. We take a 50 percent deposit to kick off and the final 50 percent only once you love the live site.\n\nWant to jump on a quick 10 minute WhatsApp call or have me send a short voice note walking through how we set it up?"},{"id":22,"category":"Sales Calls and Objection Handling","type":"Skill Playbook","title":"Ten Minute WhatsApp Walkthrough Call Structure","when_to_use":"Follow this 4 step structure on every quick discovery or walkthrough call so you close without rambling.","content":"1. Rapport and Preview Reaction (2 mins): Ask what they liked most on the preview and what they wish their current site did better.\n2. Pinpoint the Money Leak (3 mins): Ask what one new customer is worth to them and how people currently book. Show how one tap WhatsApp booking plus mobile speed stops leads from bouncing to competitors.\n3. Present the Exact Scope (3 mins): Confirm pages, domain connection, WhatsApp button, Google Maps embed, and 5 to 7 day delivery. Quote the clean package price (R3,500 base, R4,500 growth, R5,500 flagship, optional R5,000 basic app).\n4. Close on the Deposit (2 mins): Ask if they want to get started this week. Send the 50 percent deposit invoice or Paystack link right on WhatsApp while they are still enthusiastic."},{"id":23,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Objection Handler: We Already Have a Website","when_to_use":"Use when a prospect says they already have a site even though it is slow, dated, or hard to use on mobile.","content":"Totally hear you [First Name]. Most of our clients already had a site too. The reason they upgraded is that over 80 percent of local customers check you on their phone first, and your current site [mention specific flaw like loads slowly or makes people hunt for your WhatsApp number]. Our preview keeps your brand feel while turning those mobile visitors into actual enquiries. If it brings in just one extra client, it pays for itself straight away."},{"id":24,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Objection Handler: I Need to Think About It","when_to_use":"Use when a warm prospect stalls so you uncover the real hesitation without being pushy.","content":"Of course, take your time [First Name]. Just so I give you the right info while you think it over, is it the budget timing right now, or is there something specific on the preview you wanted changed before going live?"},{"id":25,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Objection Handler: Can You Do It Cheaper","when_to_use":"Use when a prospect asks for a discount so you hold your standard pricing and protect margins.","content":"I keep our base rate at R3,500 once off across all clients because it already includes custom brand matching, mobile speed setup, WhatsApp booking, SSL, and domain launch with no monthly trap. If you want to spread it out cleanly, we just do 50 percent (R1,750) to start and the other R1,750 only once the finished site is ready for launch."},{"id":26,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Objection Handler: Send Me More Info First","when_to_use":"Use when a prospect asks for more details so you answer concisely and drop your 45 second walkthrough video.","content":"Sure thing [First Name]. Here is the quick breakdown of what is included in the R3,500 once off launch:\n1. Custom mobile first design matched to your brand colours and logo.\n2. Direct WhatsApp booking and tap to call buttons.\n3. Google Maps integration, SSL security padlock, and fast mobile loading.\n4. Full launch on your domain within 5 to 7 days.\n\nI am also dropping a quick 45 second walkthrough clip below so you can see how clean the finished build feels. Let me know if you want to lock in a slot for this week!"},{"id":27,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Unified Full Team Marketing and Tech Pitch","when_to_use":"Use on larger prospects who need both a website build and ongoing marketing to bring in customers.","content":"What makes our team different is that we handle both sides under one roof. On the technical side we build fast custom websites, booking apps, and WhatsApp automations. On the marketing side we handle local SEO, Google Maps ranking, and social media content that actually drives enquiries to that site. You deal with one unified team instead of juggling a developer and a separate marketer."},{"id":28,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Forty Five Second WhatsApp Voice Note Script","when_to_use":"Record this natural voice note on WhatsApp when a prospect replies with interest so they hear a real human voice.","content":"Hey [First Name], Zeyad here. Thanks for checking out the preview we built for [Business Name]. Just wanted to send a quick voice note because it is faster than typing a long essay. That preview is live right now, and if you like the direction, we swap in your exact photos, wording, services, and domain within about five days. It is R3,500 once off, half to start and half when you are happy with the finished site. Let me know what changes you would want and we can get cracking this week."},{"id":29,"category":"Sales Calls and Objection Handling","type":"Skill Playbook","title":"Closing With the Client ROI Math Anchor","when_to_use":"Use whenever a business owner hesitates on R3,500, R4,500, or R5,500 by framing cost against one customer.","content":"1. Ask: Roughly what is one average new customer worth to your business over a visit or project?\n2. Divide your website fee by their customer value. Example: if a cosmetic dentist earns R7,000 from one whitening and veneer consult, a R3,500 site costs half of a single patient.\n3. Say plainly: So if this new site brings you just one extra client in the next twelve months, it has already paid for itself twice over, and every client after that is pure profit.\n4. Pause and let them agree before sending the deposit link."},{"id":30,"category":"Sales Calls and Objection Handling","type":"Copy Script","title":"Deposit Close and Slot Reservation Script","when_to_use":"Send immediately after a prospect says yes on WhatsApp or email to turn verbal interest into cash in the bank.","content":"Awesome [First Name], excited to get [Business Name] live!\n\nTo lock in your build slot this week, here are the quick details for the 50 percent deposit (R[Deposit Amount]):\nPayment link or EFT details: [Paystack Link or FNB EFT Details]\nReference: [Business Name]\n\nAs soon as that comes through, send over your logo, any favourite photos, and the exact services or prices you want featured, and we will have your updated live draft ready within 72 hours."},{"id":31,"category":"Pricing, Quotes and Proposals","type":"Skill Playbook","title":"Three Tier Website Package Menu","when_to_use":"Present these clean fixed tiers so prospects pick which package rather than whether to buy.","content":"Tier 1: Base Website (R3,500 once off)\nBest for local service businesses needing a sharp, fast mobile presence. Includes bespoke brand matched landing site, services showcase, trust badges, Google Maps embed, one tap WhatsApp booking, SSL, and domain launch.\n\nTier 2: Growth Website (R4,500 once off)\nBest for clinics, salons, and hospitality. Includes everything in Base plus up to 5 dedicated service pages, photo gallery, lead capture form, online booking calendar embed, and on page local SEO setup.\n\nTier 3: Flagship Website (R5,500 once off)\nBest for multi service firms, estates, and established brands. Includes everything in Growth plus up to 10 pages, interactive quote calculator or catalogue, Google Search Console setup, speed optimisation, and priority 5 day launch."},{"id":32,"category":"Pricing, Quotes and Proposals","type":"Skill Playbook","title":"Optional R5,000 Basic Custom App Add On","when_to_use":"Offer when a client needs interactive functionality beyond a brochure website.","content":"Scope for the R5,000 once off Basic Custom App:\n1. Choose one focused workflow: client booking portal, instant interactive price estimator, digital intake form with dashboard, loyalty stamp web app, or internal job tracker.\n2. Build as a fast mobile web app (PWA) that clients can save straight to their phone home screen without app store fees or approval delays.\n3. Host on free tier infrastructure (GitHub Pages, Cloudflare Pages, or Supabase free tier) so the client has zero surprise server bills.\n4. Always charge 50 percent deposit (R2,500) upfront and define the exact screens in writing before coding."},{"id":33,"category":"Pricing, Quotes and Proposals","type":"Copy Script","title":"One Page WhatsApp Quote Message Template","when_to_use":"Send directly in WhatsApp when a prospect wants a clean written quote without waiting for a formal PDF.","content":"Website Quote for [Business Name]\n\nPackage: [Base R3,500 / Growth R4,500 / Flagship R5,500]\nOptional Add On: [None / Basic Custom App R5,000 / Monthly Care R750 per month]\nTotal Once Off: R[Total]\nDeposit to Start (50 percent): R[Deposit]\nBalance on Launch (50 percent): R[Balance]\nTurnaround: 5 to 7 working days\n\nIncludes: Custom brand matched mobile design, WhatsApp click to chat booking, SSL security, Google Maps embed, and full domain launch.\n\nReply CONFIRM to lock in this week's build slot and I will send the deposit invoice."},{"id":34,"category":"Pricing, Quotes and Proposals","type":"Skill Playbook","title":"Monthly Retainer Menu After Website Launch","when_to_use":"Present at website handover so one off R3,500 clients become recurring monthly revenue.","content":"Offer three simple monthly plans once their site goes live:\n1. Site Care Plan (R750 per month): Hosting management, SSL monitoring, monthly backups, and up to 4 text or photo updates every month.\n2. Local Maps and SEO Plan (R1,800 per month): Weekly Google Business Profile posts, review reply management, local keyword updates, and monthly ranking report.\n3. Full Growth Retainer (R3,500 per month): Site care, Google Maps growth, WhatsApp enquiry bot updates, and 8 branded social posts per month handled by our team."},{"id":35,"category":"Pricing, Quotes and Proposals","type":"SOP Checklist","title":"Scope Creep Protection Checklist","when_to_use":"Review before starting any build so fixed price projects stay profitable and finish on time.","content":"1. State exact page count and section list in the quote message before taking the deposit.\n2. Include two clean rounds of text and photo revisions inside the fixed price.\n3. State clearly that extra pages, new features, or custom integrations added mid build are quoted separately at R500 per extra page or R1,500 per custom widget.\n4. Collect all logos, photos, and service prices upfront before day 1 of the 5 day clock starts.\n5. Never hand over final admin credentials or push to the live domain until the remaining 50 percent balance reflects."},{"id":36,"category":"Pricing, Quotes and Proposals","type":"Calculator / Tool","title":"International Currency Pricing Conversion Guide","when_to_use":"Use when quoting clients in the UK, UAE, Australia, Singapore, or Europe so pricing stays clean and round.","content":"Keep international numbers crisp and easy to approve (rounded cleanly rather than messy decimals):\n1. Base Website (R3,500 SA): 250 GBP UK, 300 USD International, 1,100 AED UAE, 450 AUD Australia.\n2. Growth Website (R4,500 SA): 350 GBP UK, 420 USD International, 1,500 AED UAE, 620 AUD Australia.\n3. Flagship Website (R5,500 SA): 450 GBP UK, 550 USD International, 2,000 AED UAE, 800 AUD Australia.\n4. Basic Custom App (R5,000 SA): 400 GBP UK, 500 USD International, 1,800 AED UAE, 750 AUD Australia.\nNote: International rates reflect market value in those currencies and still feel remarkably affordable to affluent overseas owners."},{"id":37,"category":"Pricing, Quotes and Proposals","type":"Free Stack Tool","title":"Zero Cost Invoicing and Payment Collection Stack","when_to_use":"Use to issue clean branded invoices and collect 50 percent deposits smoothly in South Africa and abroad.","content":"1. South African Clients: Use Paystack payment links (card, instant EFT, Apple Pay) or direct FNB EFT with business name as reference. Paystack has no monthly fee and charges only a small per transaction fee when you get paid.\n2. International Clients: Send PayPal invoices or Paystack international card links so overseas buyers pay in seconds with zero friction.\n3. Invoice Generation: Use Wave free invoicing or a clean HTML to PDF invoice template stored on your hustle Google Drive so every client receives a numbered PDF receipt automatically."},{"id":38,"category":"Pricing, Quotes and Proposals","type":"Copy Script","title":"Deposit Payment Follow Up Nudge","when_to_use":"Send 24 to 48 hours after a client says yes and requests an invoice but has not paid the deposit yet.","content":"Hey [First Name], quick check in! I have kept your build slot open for [Business Name] this week. Just send through proof of payment for the 50 percent deposit whenever you get a gap today so we can kick off your edits straight away."},{"id":39,"category":"Pricing, Quotes and Proposals","type":"Copy Script","title":"Final Balance Request Before Live Launch","when_to_use":"Send once the client approves the completed staging site so you collect the remaining 50 percent before connecting their live domain.","content":"Thrilled you love the finished site for [Business Name], [First Name]!\n\nEverything is tested on mobile and ready to push live to [domain.co.za]. As soon as the final 50 percent balance (R[Balance Amount]) clears using the same details below, we will switch your live domain over and send your handover guide.\n\n[Payment Link or FNB EFT Details]\nReference: [Business Name] Final"},{"id":40,"category":"Pricing, Quotes and Proposals","type":"Skill Playbook","title":"Bundle Pricing Strategy for Higher Ticket Deals","when_to_use":"Use when a client wants multiple services so you turn a R3,500 site into a R8,500 to R12,000 deal.","content":"1. Never discount your core R3,500 website price. Instead, bundle high value deliverables together.\n2. Example Launch Bundle (R7,500 once off): Growth Website (R4,500) plus Full Google Business Profile Optimisation (R1,500) plus Custom WhatsApp Auto Responder Setup (R1,500).\n3. Example Full Digital Suite (R10,000 once off): Flagship Website (R5,500) plus Basic Booking Web App (R5,000) with complimentary first month of Site Care included.\n4. Present the bundle beside the base option so the client sees the full growth path immediately."},{"id":41,"category":"Website and App Delivery SOPs","type":"SOP Checklist","title":"Five Day Website Delivery Timeline","when_to_use":"Follow this day by day schedule on every paid website build so clients rave about your speed.","content":"Day 1: Collect 50 percent deposit, logo, photos, service list, contact details, and domain registrar access.\nDay 2: Build full customised site from the approved preview with real copy, compressed images, brand typography, and WhatsApp links.\nDay 3: Send private staging link on WhatsApp for Round 1 review.\nDay 4: Apply client edits, run mobile speed and broken link checks, add meta tags, favicon, and Open Graph share image.\nDay 5: Collect final 50 percent balance, connect custom domain and SSL certificate, test live forms and WhatsApp buttons, and send launch handover pack."},{"id":42,"category":"Website and App Delivery SOPs","type":"SOP Checklist","title":"Pre Launch Quality Assurance Fifteen Point Check","when_to_use":"Run on every single website before sending the final staging link to the client.","content":"1. Every phone number uses a clickable tel link.\n2. Every WhatsApp button opens directly into the client number with a prefilled enquiry message.\n3. Zero spelling mistakes, placeholder text, or broken images.\n4. Brand colours match the client logo cleanly with strong text contrast.\n5. Tested on phone width (375px), tablet, and desktop with zero horizontal scrolling.\n6. All images compressed under 200 KB in WebP or optimised JPEG format.\n7. Page title, meta description, and favicon set properly.\n8. Open Graph title, description, and preview image configured so WhatsApp shares look sharp.\n9. Google Maps embed shows the exact verified business pin.\n10. SSL padlock active on both root domain and www redirect.\n11. Contact form tested end to end so submissions arrive in the client inbox.\n12. Privacy note and POPIA friendly contact wording included for South African sites.\n13. Footer shows current year and clean business details.\n14. Google PageSpeed Insights mobile score verified at 85 or above.\n15. Backup zip of the finished site saved in the client folder on hustle Google Drive."},{"id":43,"category":"Website and App Delivery SOPs","type":"Free Stack Tool","title":"Zero Cost Static Hosting on GitHub Pages and Cloudflare","when_to_use":"Use to host fast, secure client websites with free SSL and zero monthly server bills.","content":"1. Push the clean HTML, CSS, and JS build to a dedicated repository or folder.\n2. Connect Cloudflare Pages (free unlimited bandwidth and instant global CDN) or GitHub Pages.\n3. Point the client custom domain DNS records (A records or CNAME) through Cloudflare free DNS for automatic HTTPS SSL and instant caching.\n4. Advantage for clients: zero WordPress plugin hacks, instant mobile load times, and reliable uptime without paying R300 a month for slow shared hosting."},{"id":44,"category":"Website and App Delivery SOPs","type":"SOP Checklist","title":"South African Domain DNS Connection Guide","when_to_use":"Use when connecting a client .co.za domain hosted on Afrihost, Domains.co.za, Xneelo, or GoDaddy.","content":"1. Ask the client for DNS access or walk them through adding Cloudflare nameservers on a 5 minute call.\n2. Before changing any DNS records, screenshot or copy their existing MX and TXT email records so you NEVER break their business email!\n3. Update only the A record (root @) and CNAME record (www) to point to Cloudflare Pages or GitHub Pages.\n4. Wait 10 to 30 minutes for propagation, verify the SSL padlock loads cleanly, and test sending a quick email to their inbox to confirm mail delivery stayed 100 percent untouched."},{"id":45,"category":"Website and App Delivery SOPs","type":"Skill Playbook","title":"Custom Agency Design Elevation System","when_to_use":"Apply to every preview and paid site so builds look like R25,000 agency work rather than basic templates.","content":"1. Typography Pairing: Pair one editorial serif or bold display heading font with a crisp sans serif body font from Google Fonts (for example Playfair Display plus Inter, or Plus Jakarta Sans plus DM Sans).\n2. Generous Whitespace: Give sections 72px to 96px vertical breathing room on desktop and clean 48px padding on mobile.\n3. Real Visual Hierarchy: Lead with a clear outcome headline, one subheadline naming their suburb, one primary WhatsApp CTA button, and a trust strip (Google rating, years open, verified badge).\n4. Subtle Polish: Use soft layered shadows, crisp 1px borders, subtle hover transitions, and a sticky mobile bottom bar with Call and WhatsApp buttons.\n5. Never use cheesy stock clip art or cramped walls of text."},{"id":46,"category":"Website and App Delivery SOPs","type":"Free Stack Tool","title":"Free Image Sourcing and Compression Workflow","when_to_use":"Use when a client lacks professional photos or sends huge 8 MB phone pictures that slow down mobile loading.","content":"1. First choice: use the client real photos from their phone, Instagram, or Google Business Profile. Real photos build more trust than stock.\n2. Second choice: pull clean niche photography from Unsplash or Pexels (free commercial licence, zero attribution required).\n3. Compress every image through Squoosh or TinyPNG down to WebP format under 150 KB before adding it to the site.\n4. Set explicit width and height attributes plus loading lazy on below the fold images so the hero loads instantaneously on 4G."},{"id":47,"category":"Website and App Delivery SOPs","type":"Skill Playbook","title":"Mobile Web App PWA Build Blueprint","when_to_use":"Use when delivering the R5,000 Basic Custom App add on so it installs smoothly on iOS and Android.","content":"1. Build a responsive single page web app using clean HTML, CSS, and vanilla JS or lightweight React.\n2. Add a valid manifest.json file with app name, short name, theme colour, background colour, and 192px plus 512px PNG icons.\n3. Register a basic service worker for fast repeat loading and offline shell support.\n4. Connect a free backend database (Supabase free tier or Google Sheets via Apps Script webhook) for saving bookings or customer entries.\n5. Show the client how to tap Add to Home Screen on Safari and Chrome so it sits on their phone just like a native app."},{"id":48,"category":"Website and App Delivery SOPs","type":"Free Stack Tool","title":"Zero Cost Contact Forms Without a Backend Server","when_to_use":"Use to make quote and booking forms on static client sites deliver straight to the client email or WhatsApp.","content":"1. Option A (WhatsApp Direct Form): Collect name, service needed, and preferred date in a clean form, then on submit open wa.me with all answers prefilled in one tidy WhatsApp message. Zero server cost and instant reply speed.\n2. Option B (Email Delivery): Use Web3Forms or Formspree free tier so form submissions arrive neatly in the client email inbox with spam protection included.\n3. Option C (Google Sheets Logger): Post form submissions to a free Google Apps Script web app that logs every lead into a shared Google Sheet and emails the owner immediately."},{"id":49,"category":"Website and App Delivery SOPs","type":"SOP Checklist","title":"Mobile Page Speed Ninety Plus Checklist","when_to_use":"Run after building any client site to guarantee lightning fast mobile performance on South African mobile networks.","content":"1. Test the live URL on pagespeed.web.dev under Mobile tab.\n2. Convert hero and gallery images to WebP and resize to maximum 1200px wide.\n3. Load maximum two Google Font families with display swap enabled.\n4. Inline critical CSS or keep one lean stylesheet with zero unused frameworks.\n5. Defer non critical JavaScript and remove heavy video backgrounds on mobile.\n6. Screenshot the green 90+ speed score and send it to the client at handover as proof of craft."},{"id":50,"category":"Website and App Delivery SOPs","type":"Copy Script","title":"Client Launch Handover Message","when_to_use":"Send on WhatsApp right after pushing a finished website live so the client feels supported and ready to share it.","content":"Congratulations [First Name], your new website for [Business Name] is officially LIVE!\n\nLive Link: [https://clientdomain.co.za]\n\nEverything has been tested on mobile:\n1. SSL security padlock is active.\n2. WhatsApp booking and call buttons route straight to your phone.\n3. Google Maps pin and search tags are live.\n\nDrop the new link into your Instagram bio, WhatsApp Business profile, and Google Maps listing today so new customers see it right away. Let us know if you need any tweaks over the next 7 days, they are on the house!"},{"id":51,"category":"WhatsApp, AI Bots and Automation Builds","type":"Skill Playbook","title":"WhatsApp Business App Free Setup Blueprint","when_to_use":"Use to set up any local South African business with instant replies, catalogues, and labels at zero cost.","content":"1. Switch the client to the free WhatsApp Business app on their phone.\n2. Complete the full business profile: logo, Sandton or local address, opening hours, website link, and concise description.\n3. Turn on Greeting Message for first time enquirers and Away Message for after hours leads so nobody waits silently.\n4. Build a Services Catalogue right inside WhatsApp with clear pricing and photos so prospects browse before asking.\n5. Create 5 Quick Replies (/price, /location, /booking, /deposit, /reviews) and colour coded chat labels (New Lead, Quoted, Deposit Paid, Completed)."},{"id":52,"category":"WhatsApp, AI Bots and Automation Builds","type":"Skill Playbook","title":"Prefilled WhatsApp Click to Chat Link Builder","when_to_use":"Use on every website button, Instagram bio, and QR code so prospects land in chat with their enquiry pretyped.","content":"1. Format the phone number with country code and zero spaces or plus signs (for South Africa, 082 123 4567 becomes 27821234567).\n2. Build the link as https://wa.me/27821234567?text= followed by URL encoded text.\n3. Example prefilled message: Hi [Business Name], I saw your website and would like to book or ask about pricing.\n4. Put different prefilled text on each service card (for example I want a quote for ceramic coating) so the business owner immediately knows which service the lead wants."},{"id":53,"category":"WhatsApp, AI Bots and Automation Builds","type":"Free Stack Tool","title":"Zero Cost Missed Lead Auto Reply Workflow","when_to_use":"Use to connect website enquiry forms to instant email notifications, Google Sheets logging, and calendar links.","content":"1. Create a free Tally or web form capturing Name, WhatsApp Number, Service Needed, and Suburb.\n2. Connect the form to Make.com free tier (1,000 operations per month) or self hosted n8n.\n3. Step 1 of workflow: Append the lead row into a live Google Sheet CRM.\n4. Step 2: Send an instant email or Telegram alert to the business owner with a one tap wa.me link to message that exact lead back.\n5. Step 3: Send an automatic confirmation email to the customer with a Cal.com booking link so hot leads book immediately."},{"id":54,"category":"WhatsApp, AI Bots and Automation Builds","type":"Skill Playbook","title":"AI Website FAQ and Lead Qualifier Widget","when_to_use":"Pitch as a R1,500 add on or retainer perk for clinics, salons, and property agencies drowning in repetitive questions.","content":"1. Gather the client top 15 repetitive customer questions (pricing, parking, medical aid, hours, turnaround, location).\n2. Build a lightweight floating chat drawer right inside their static site with instant guided buttons for those top questions.\n3. After answering the question, present a single button: Book on WhatsApp Now, which opens WhatsApp with the question and customer name already filled in.\n4. Zero monthly AI API fees required for guided button flows, making it 100 percent reliable and fast on mobile."},{"id":55,"category":"WhatsApp, AI Bots and Automation Builds","type":"Copy Script","title":"WhatsApp Booking Confirmation and Reminder Flow","when_to_use":"Give this 3 message template pack to clinics, salons, and studios to slash no shows by half.","content":"Message 1 (Instant Confirmation):\nHi [Client Name], your booking at [Business Name] is confirmed for [Day, Date] at [Time]. Location pin: [Google Maps Link]. Reply YES to confirm or let us know if you need to move it.\n\nMessage 2 (24 Hour Reminder):\nQuick reminder [Client Name]! We are looking forward to seeing you tomorrow at [Time] at [Business Name]. Please arrive 5 minutes early.\n\nMessage 3 (2 Hour After Visit Review Ask):\nThanks so much for visiting [Business Name] today [Client Name]! If you loved your experience, a quick 20 second Google review helps our small business heaps: [Direct Google Review Link]"},{"id":56,"category":"WhatsApp, AI Bots and Automation Builds","type":"Free Stack Tool","title":"Cal.com Free Appointment Booking Setup","when_to_use":"Use when a client wants automatic calendar booking without paying for Calendly subscriptions.","content":"1. Create a free Cal.com account and connect the client Google Calendar so double bookings become impossible.\n2. Set working hours, 15 minute buffers between appointments, and minimum 4 hour notice periods.\n3. Embed the clean Cal.com booking widget directly onto the client Growth or Flagship website.\n4. Enable automatic email reminders 24 hours and 1 hour before each appointment at zero monthly cost."},{"id":57,"category":"WhatsApp, AI Bots and Automation Builds","type":"Skill Playbook","title":"Google Sheets to WhatsApp One Tap Follow Up Hub","when_to_use":"Build this lightweight zero cost CRM for local service clients who hate complex software.","content":"1. Create a clean Google Sheet with columns: Date, Client Name, Service, Quote Amount, Status, Phone (27 format), and Follow Up Link.\n2. Add a formula in the Follow Up Link column that automatically builds a clickable wa.me URL with a personalised follow up message using the client name and service.\n3. Show the business owner how to open the sheet on their phone every Friday morning and tap 5 links in 2 minutes to close pending quotes.\n4. Clients love this because it directly recovers R10,000+ in forgotten quotes without learning new tools."},{"id":58,"category":"WhatsApp, AI Bots and Automation Builds","type":"SOP Checklist","title":"Automation Testing and Failsafe Checklist","when_to_use":"Run before handing over any form, webhook, or WhatsApp workflow to a paying client.","content":"1. Submit three test leads with normal text, special characters, and blank optional fields.\n2. Verify every test lead appears in the Google Sheet or inbox within 30 seconds.\n3. Test the WhatsApp link on both Android Chrome and iPhone Safari to confirm it opens the app cleanly.\n4. Confirm error alerts route to your agency email so you spot any broken webhook before the client notices.\n5. Document the workflow steps on a one page Google Doc stored in the client folder."},{"id":59,"category":"WhatsApp, AI Bots and Automation Builds","type":"Skill Playbook","title":"Automated Post Job Google Review Engine","when_to_use":"Offer to local clients on retainer to rapidly grow their 5 star Google Maps reviews.","content":"1. Generate the client direct Google Review short link from their Google Business Profile dashboard.\n2. Create a printed counter QR code using Canva plus a saved WhatsApp Quick Reply (/review).\n3. Train reception or the owner to send the review link within 2 hours of a happy appointment while excitement is highest.\n4. Every Friday, check new reviews and post a warm, keyword rich owner reply mentioning the suburb and service so Google Maps boosts their local ranking."},{"id":60,"category":"WhatsApp, AI Bots and Automation Builds","type":"Copy Script","title":"WhatsApp Bot and Automation Upsell Pitch","when_to_use":"Send 2 weeks after launching a client website to sell an extra R1,500 setup or monthly automation retainer.","content":"Hey [First Name], hope the new site for [Business Name] is treating you well! Now that enquiries are coming through cleanly, a quick idea: we can set up an automatic WhatsApp welcome flow, instant booking reminders, and a one tap Google review system so no enquiry slips through the cracks when you are busy with clients. It is R1,500 once off to set up and saves hours every week. Want me to map out how it would work for your team?"},{"id":61,"category":"Local SEO and Google Maps Ranking","type":"SOP Checklist","title":"Google Business Profile Complete Optimisation Audit","when_to_use":"Use when onboarding a Local Maps retainer client or delivering a R1,500 GBP overhaul.","content":"1. Verify exact primary category matches their highest value service (for example Cosmetic Dentist instead of generic Doctor).\n2. Add 3 to 5 accurate secondary categories.\n3. Write a natural 750 character business description naming their main services and top 3 affluent suburbs.\n4. Fill out every single Services item with plain descriptions and starting prices where appropriate.\n5. Upload at least 15 real photos: exterior signage, reception, team at work, finished results, and logo.\n6. Link the new website URL, exact WhatsApp booking link, and accurate public holiday hours.\n7. Seed 5 real Questions and Answers in the Q and A section covering parking, booking, and pricing."},{"id":62,"category":"Local SEO and Google Maps Ranking","type":"Skill Playbook","title":"Suburb Plus Service Landing Page Blueprint","when_to_use":"Use on Growth and Flagship websites to rank in the top 3 Google results for local buyer searches.","content":"1. Create dedicated service pages targeting buyer intent phrases like Laser Hair Removal Sandton or Emergency Plumber Bryanston.\n2. Put the exact service plus suburb cleanly in the page title tag, H1 headline, first paragraph, and URL slug.\n3. Include 3 real FAQs specific to that service, a Google Maps embed, client reviews mentioning that service, and a WhatsApp booking CTA.\n4. Avoid stuffing keywords unnaturally; write helpful, specific local detail (landmarks, parking notes, nearby suburbs served)."},{"id":63,"category":"Local SEO and Google Maps Ranking","type":"Skill Playbook","title":"Local Citation and Directory Consistency Plan","when_to_use":"Use to strengthen Google Maps trust signals for South African and international local businesses.","content":"1. Lock in one exact NAP format: Business Name, Street Address, and Phone Number spelled identically everywhere.\n2. Claim and update free high trust local directories: for South Africa use Brabys, Hotfrog ZA, Yalwa ZA, Snupit, Cylex ZA, Facebook Page, and Apple Business Connect. For UK use Yell, Scoot, FreeIndex, and Apple Business Connect.\n3. Link every directory profile back to the exact live website URL (https version).\n4. Record all logins and live profile links in a shared tracker sheet for the client monthly report."},{"id":64,"category":"Local SEO and Google Maps Ranking","type":"Free Stack Tool","title":"Google Search Console Indexing Setup","when_to_use":"Run on launch day for every paid website so Google indexes the new pages within days instead of weeks.","content":"1. Open Google Search Console and add the client domain using Cloudflare DNS TXT verification.\n2. Generate and upload a clean sitemap.xml and robots.txt file in the site root folder.\n3. Submit sitemap.xml inside Search Console and run URL Inspection plus Request Indexing on the homepage and main service pages.\n4. Check the Performance tab 30 days later to show the client real search clicks and impressions in their monthly check in."},{"id":65,"category":"Local SEO and Google Maps Ranking","type":"Skill Playbook","title":"Weekly Google Maps Posting Cadence","when_to_use":"Execute weekly for Local SEO retainer clients to signal active business momentum to Google.","content":"1. Post one fresh update every Tuesday on the client Google Business Profile.\n2. Rotate across four themes: Week 1 Featured Service Spotlight, Week 2 Customer Review Showcase, Week 3 Quick Tip or FAQ Answer, Week 4 Seasonal Offer or Availability Notice.\n3. Attach one crisp real photo (1200 x 900 px) and always include the Book Now or Call Now action button.\n4. Mention the service and suburb naturally in the first two sentences."},{"id":66,"category":"Local SEO and Google Maps Ranking","type":"Copy Script","title":"Keyword Rich Google Review Reply Templates","when_to_use":"Use when replying to client Google reviews so every response builds trust and reinforces local SEO keywords.","content":"Five Star Positive Reply:\nThank you so much [Reviewer Name]! We loved welcoming you to our [Suburb] studio for your [Service]. Feedback like yours means the world to our team. See you next time!\n\nPolite Negative Review De escalation Reply:\nHi [Reviewer Name], thank you for flagging this. We hold our [Suburb] team to high standards and want to make this right straight away. Please message us directly on [WhatsApp or Email] with your booking details so our manager can resolve this for you personally."},{"id":67,"category":"Local SEO and Google Maps Ranking","type":"SOP Checklist","title":"On Page Technical SEO Launch Checklist","when_to_use":"Verify on every website build before handover so search engines read the site effortlessly.","content":"1. Unique title tag under 60 characters containing Primary Service, Suburb, and Brand Name.\n2. Compelling meta description under 155 characters with a clear call to action.\n3. Exactly one H1 tag per page, followed by clean H2 and H3 hierarchy.\n4. Descriptive alt text on every image describing what is shown.\n5. LocalBusiness JSON LD schema script embedded in the head with name, address, phone, opening hours, and price range.\n6. Clean canonical URL tag pointing to the live https address."},{"id":68,"category":"Local SEO and Google Maps Ranking","type":"Free Stack Tool","title":"Zero Cost Local Keyword Research Method","when_to_use":"Use before writing website copy to find exact phrases local buyers type into Google.","content":"1. Open an incognito Chrome window and type the client main service plus their suburb into Google.\n2. Write down every Google Autocomplete suggestion that pops up as you type.\n3. Scroll to the People Also Ask box and Related Searches at the bottom of page 1; copy the top 8 buyer questions.\n4. Turn those exact questions into the FAQ section on the client website so the page naturally captures long tail local searches."},{"id":69,"category":"Local SEO and Google Maps Ranking","type":"Skill Playbook","title":"Competitor Map Pack Gap Analysis","when_to_use":"Use to show a prospect or retainer client exactly why a rival ranks above them on Google Maps.","content":"1. Search their top money keyword (such as aesthetic clinic Sandton) on Google Maps and note the top 3 results.\n2. Compare four numbers side by side: total Google reviews, average star rating, number of photos, and primary category.\n3. Check if the top 3 link to fast mobile pages mentioning that exact suburb.\n4. Present a simple 3 bullet action plan to close the gap in 90 days. Owners gladly pay R1,800 per month when they see the exact math behind beating their rival."},{"id":70,"category":"Local SEO and Google Maps Ranking","type":"Copy Script","title":"Monthly Local SEO Win Summary Report","when_to_use":"Send on WhatsApp at the end of every month to retainer clients so they clearly see ROI and stay subscribed.","content":"Monthly Google Maps Update for [Business Name]\n\nHere is what moved this month:\n1. Google Profile Views: [Number] local searches found your listing.\n2. Direct Actions: [Number] website clicks, [Number] direction taps, and [Number] direct phone calls.\n3. Reviews: Added [Number] new 5 star reviews (now at [Total] reviews, [Rating] stars).\n4. Completed: Published 4 weekly Google updates, replied to all reviews, and updated service keywords.\n\nNext month focus: [One clear goal, such as pushing into top 3 for Suburb keyword]. Let me know if you have any new promos to feature!"},{"id":71,"category":"Social Media and Content Growth","type":"Skill Playbook","title":"Four Pillar Monthly Content Engine","when_to_use":"Use for agency marketing or client social media retainers so content stays varied and generates enquiries.","content":"Build every month around 4 repeating pillars (2 posts per week equals 8 clean posts per month):\n1. Proof and Results (2 posts): Before and after transformations, live website mockups, or real client wins.\n2. Authority and Education (2 posts): Short myth busters, 3 quick tips, or answering one common buyer question.\n3. Behind the Scenes Trust (2 posts): Real team moments, workspace clips, or walking through how a service is done properly.\n4. Direct Offer CTA (2 posts): Clear service breakdown, availability notice, and direct instruction to tap the bio link or WhatsApp to book."},{"id":72,"category":"Social Media and Content Growth","type":"Skill Playbook","title":"Forty Five Second Preview Walkthrough Video Script","when_to_use":"Record on your phone or OBS to send in WhatsApp replies and post as Reels or TikToks.","content":"Seconds 0 to 5 (Hook): Here is what a R3,500 custom mobile website looks like when it is built around your exact brand colours.\nSeconds 5 to 20 (Scroll Demo): Show the hero headline, instant trust strip, and smooth scroll through the services section on a phone screen.\nSeconds 20 to 35 (Money Feature): Tap the WhatsApp button to show how a customer lands straight in chat ready to book in two seconds, with zero slow forms.\nSeconds 35 to 45 (Close): We build and launch this on your domain in 5 to 7 days with no monthly lock in. Drop me a message if you want a free live preview for your business."},{"id":73,"category":"Social Media and Content Growth","type":"SOP Checklist","title":"Instagram Profile Bio Conversion Overhaul","when_to_use":"Use to turn any client Instagram page (or your own agency page) into a booking funnel in 10 minutes.","content":"1. Name Field: Include Business Name plus Primary Service and City so Instagram search finds them.\n2. Line 1: Clear outcome statement showing who they help and how.\n3. Line 2: Proof point (4.9 stars on Google, Sandton studio, 5 day turnaround).\n4. Line 3: Direct action cue pointing down to the link (Tap below for instant WhatsApp booking).\n5. Highlights: Keep 4 neat brand matched story highlights: Services, Reviews, Results, and Location.\n6. Link: Point straight to the new mobile website rather than a cluttered third party link page."},{"id":74,"category":"Social Media and Content Growth","type":"Free Stack Tool","title":"Zero Cost Content Design and Scheduling Stack","when_to_use":"Use to batch, edit, and schedule a full month of posts in 2 hours without paying for software.","content":"1. Graphics and Carousels: Canva free tier using a locked brand kit of 2 colours and 2 fonts for consistent agency polish.\n2. Short Form Video Editing: CapCut free version for crisp auto captions, clean cuts, and smooth screen recordings.\n3. Screen Walkthroughs: OBS Studio (completely free, no watermark) or native phone screen recorder.\n4. Free Scheduling: Meta Business Suite (completely free for Instagram and Facebook posts, Reels, and Stories) plus Buffer free tier for LinkedIn or X."},{"id":75,"category":"Social Media and Content Growth","type":"Copy Script","title":"Before and After Website Makeover Post Caption","when_to_use":"Post on Instagram, LinkedIn, and Facebook every time you finish a preview or client launch to attract inbound leads.","content":"Most local businesses lose half their enquiries before a customer even reads their prices, simply because their site takes too long to load on a phone.\n\nSwipe to see the mobile redesign we built for a [Niche] business in [City]:\n1. Matched cleanly to their exact brand colours.\n2. Instant one tap WhatsApp booking right at the top.\n3. Loads in under 2 seconds on mobile data.\n\nFull custom sites start at R3,500 once off, launched in 5 to 7 days. Comment PREVIEW or send us a DM with your business name and we will send you a live sample."},{"id":76,"category":"Social Media and Content Growth","type":"Skill Playbook","title":"Short Form Hook Library for Local Service Businesses","when_to_use":"Use these proven opening lines for the first 3 seconds of Reels, TikToks, and YouTube Shorts.","content":"1. If you run a [Niche] in [City], stop making this one website mistake.\n2. Here is how a R3,500 mobile redesign turned a slow site into a WhatsApp booking machine.\n3. Three things every customer checks on your phone site in the first 5 seconds.\n4. Watch us turn a basic Google Maps listing into a custom branded website in 45 seconds.\n5. Why paying R1,500 a month forever for a slow template site makes zero sense in 2026."},{"id":77,"category":"Social Media and Content Growth","type":"Skill Playbook","title":"LinkedIn Local Founder Authority Playbook","when_to_use":"Use to attract bigger ticket corporate, legal, property, and international agency clients organically.","content":"1. Post twice a week sharing real lessons from building websites, apps, and automations for local businesses.\n2. Share concrete numbers and visuals: a mobile speed score jump from 38 to 96, a clean before and after screenshot, or a quick breakdown of how one tap WhatsApp booking lifts enquiries.\n3. End with a low pressure conversation starter instead of a hard sales pitch.\n4. Spend 10 minutes after posting leaving genuine, thoughtful comments on posts from South African and UK founders in your target niches."},{"id":78,"category":"Social Media and Content Growth","type":"SOP Checklist","title":"Two Hour Monthly Content Batching SOP","when_to_use":"Follow once a month per retainer client so social management takes minimal time and stays highly profitable.","content":"1. Minutes 0 to 20: Collect 10 raw phone photos or short clips from the client via a shared WhatsApp album or Google Drive folder.\n2. Minutes 20 to 60: Drop photos into 4 reusable Canva brand templates (Tip Card, Review Card, Service Spotlight, Before and After).\n3. Minutes 60 to 90: Write 8 natural human voice captions with local suburb hashtags (5 to 8 relevant local tags, never spammy lists).\n4. Minutes 90 to 105: Send the batch on WhatsApp for one tap client approval.\n5. Minutes 105 to 120: Schedule all 8 posts inside Meta Business Suite for the entire month ahead."},{"id":79,"category":"Social Media and Content Growth","type":"Copy Script","title":"Social Comment to WhatsApp DM Conversion Script","when_to_use":"Use when someone comments PREVIEW, PRICE, or INTERESTED on one of your showcase posts.","content":"Public Comment Reply:\nSent you a quick DM right now [First Name]!\n\nDirect Message:\nHey [First Name], thanks for commenting! Drop me your business name and current website (or Google Maps name) and I will put together a free live mobile preview matched to your brand colours so you can see how it looks on your phone."},{"id":80,"category":"Social Media and Content Growth","type":"Skill Playbook","title":"Story Engagement Loop for Daily Inbound Leads","when_to_use":"Post 3 quick Instagram or WhatsApp Status frames twice a week to stay top of mind with warm prospects.","content":"Frame 1 (Work in Progress): Quick screenshot of a fresh brand matched preview site you just finished with text: Just wrapped up this mobile build for a [City] [Niche].\nFrame 2 (Interactive Poll): Quick poll sticker: Does your current website let clients book on WhatsApp in one tap? Options: Yes sorted / Needs an upgrade.\nFrame 3 (Direct Call): Tap reply with your business name if you want us to build you a free live preview this week.\nFollow up directly with every person who taps Needs an upgrade."},{"id":81,"category":"Client Onboarding, Retainers and Referrals","type":"SOP Checklist","title":"New Paying Client Onboarding Checklist","when_to_use":"Run immediately after a client pays their 50 percent deposit so the project starts smoothly and feels pro.","content":"1. Confirm deposit receipt on WhatsApp within 15 minutes and thank them warmly.\n2. Create a clean client folder on your hustle Google Drive (zeyadshustle@gmail.com) named [Client Name] Website Build.\n3. Send the short 5 question WhatsApp intake checklist (logo, photos, exact services and prices, WhatsApp booking number, domain login).\n4. Add the client build milestones (Day 3 Staging, Day 5 Launch) to your calendar.\n5. Share the exact expected staging preview date so the client never has to wonder what is happening."},{"id":82,"category":"Client Onboarding, Retainers and Referrals","type":"Copy Script","title":"Five Question WhatsApp Client Intake Message","when_to_use":"Send right after deposit clears so clients give you everything needed in 3 minutes flat without annoying forms.","content":"Deposit received, thank you [First Name]! We are locked in for [Business Name].\n\nJust reply right here on WhatsApp with these 5 quick things so we can start building today:\n1. Your logo file (or let us know if we should pull it from your current page).\n2. Any 5 to 10 favourite photos of your work, team, or space.\n3. Your exact list of services (and any prices you want shown).\n4. The exact WhatsApp number, email, and address for customer bookings.\n5. Your domain name and where it is registered (for example Afrihost, Domains.co.za, or GoDaddy).\n\nOnce you drop those here, we will have your updated staging link ready within 72 hours!"},{"id":83,"category":"Client Onboarding, Retainers and Referrals","type":"Copy Script","title":"Happy Client Referral Offer Message","when_to_use":"Include in every handover message and happy client reply to turn one paying client into two or three.","content":"So glad you are loving the new site [First Name]! Quick favour: if you know another business owner who could use a fast custom website or Google Maps boost, send them my way. For every referral that becomes a paying client, you get one full free month on your monthly plan or an equal R750 credit off your next upgrade or project with us."},{"id":84,"category":"Client Onboarding, Retainers and Referrals","type":"Copy Script","title":"Seven Day Post Launch Check In and Retainer Bridge","when_to_use":"Send 7 days after launch to confirm everything is running smoothly and naturally introduce your monthly care plan.","content":"Hey [First Name], checking in 7 days after launch! How is the new site feeling for [Business Name], and have customers started tapping through to WhatsApp cleanly?\n\nAlso, if you want us to keep handling monthly updates, backups, and Google Maps posts so you never have to touch tech stuff again, our Site Care plan is R750 per month (or R1,800 with weekly Google Maps ranking updates), cancel anytime. No pressure at all, just let me know if you want that switched on!"},{"id":85,"category":"Client Onboarding, Retainers and Referrals","type":"Copy Script","title":"Five Star Testimonial and Case Study Request","when_to_use":"Send right after a client praises their launched site so you build unstoppable social proof.","content":"Thank you so much for the kind words [First Name], that honestly made our day! Would you mind if I quoted that on our portfolio, or dropped a quick 2 line Google review for our team? It helps other business owners trust us straight away."},{"id":86,"category":"Client Onboarding, Retainers and Referrals","type":"Skill Playbook","title":"Thirty Day Retainer Retention Rhythm","when_to_use":"Follow every month for retainer clients so churn stays near zero and clients feel looked after.","content":"1. Week 1: Run site speed check, broken link check, and publish Google Maps update 1.\n2. Week 2: Publish Google Maps update 2 and reply to any new customer reviews.\n3. Week 3: Check in with a 1 line WhatsApp message asking if they have any new promos, price updates, or photos to swap onto the site.\n4. Week 4: Publish Google Maps updates 3 and 4, send the crisp 4 bullet Monthly Win Summary on WhatsApp, and issue the next month invoice cleanly on the 25th."},{"id":87,"category":"Client Onboarding, Retainers and Referrals","type":"Skill Playbook","title":"Cross Sell Ladder From R3,500 Site to R15,000 Lifetime Value","when_to_use":"Map every paying website client along this natural upgrade path over 6 months.","content":"Month 1: Base, Growth, or Flagship Website (R3,500 to R5,500 once off).\nMonth 1 Handover: Site Care or Local Google Maps Retainer (R750 to R1,800 per month).\nMonth 2: WhatsApp Auto Responder and Review Engine Setup (R1,500 once off).\nMonth 3: Social Media Content Batching Retainer (R2,500 to R3,500 per month).\nMonth 4 to 6: Optional Basic Custom Web App for bookings, quotes, or loyalty (R5,000 once off).\nSelling to an existing happy client who already trusts you converts 5 times easier than cold outreach."},{"id":88,"category":"Client Onboarding, Retainers and Referrals","type":"Copy Script","title":"Reactivation Message for Past Cold Leads Who Went Quiet","when_to_use":"Send 60 days later to warm prospects who replied positively once and then disappeared.","content":"Hey [First Name], hope business has been busy at [Business Name]! Just doing a quick tidy up of our preview links before archiving old demos. Your custom preview is still live here if you want to take another look: [Preview Link]. Let me know if you want to keep it open or put it live this month."},{"id":89,"category":"Client Onboarding, Retainers and Referrals","type":"SOP Checklist","title":"Client Offboarding and Clean Asset Handover","when_to_use":"Use if a client pauses a retainer or requests full files so you leave every relationship on great terms.","content":"1. Confirm all outstanding invoices are settled.\n2. Package a neat ZIP of all final HTML, CSS, JS, images, and logo assets into their hustle Google Drive folder.\n3. Share DNS notes and clear instructions for whoever maintains the site next.\n4. Send a warm closing message thanking them and leaving the door wide open for future upgrades or referrals."},{"id":90,"category":"Client Onboarding, Retainers and Referrals","type":"Skill Playbook","title":"Client Referral Partner Swap for Local B2B","when_to_use":"Partner with non competing local service pros (photographers, print shops, bookkeepers) for steady warm leads.","content":"1. Reach out to 10 local commercial photographers, graphic designers, or small business accountants in Sandton and Cape Town who do not build websites.\n2. Offer a simple two way arrangement: when their clients need a fast R3,500 to R5,500 website, they introduce you and earn a 15 percent referral thank you fee (or R500 cash per closed site), and you recommend them whenever your web clients need brand photos or accounting.\n3. Send them 2 of your sharpest live preview links so they feel proud introducing you."},{"id":91,"category":"Free Agency Tools, Finance and Operations","type":"Free Stack Tool","title":"Complete Zero Rand Monthly Agency Tech Stack","when_to_use":"Reference this stack whenever you need a tool so monthly software overhead stays at R0.","content":"1. Website Hosting and SSL: GitHub Pages and Cloudflare Pages (R0).\n2. Domain DNS and Speed CDN: Cloudflare Free Plan (R0).\n3. Email Outreach: 8 Gmail business accounts capped at 25 per day each (R0).\n4. Client Storage and Sharing: Hustle Google Drive on zeyadshustle@gmail.com (R0).\n5. Payments: Paystack payment links, PayPal invoices, and FNB EFT (R0 monthly).\n6. Design and Video: Canva Free, CapCut Free, OBS Studio (R0).\n7. Booking and Forms: Cal.com Free, Tally.so Free, Web3Forms Free (R0).\n8. Analytics: Google Search Console and Cloudflare Web Analytics (R0).\n9. CRM and Operations: Master Hub plus Google Sheets (R0)."},{"id":92,"category":"Free Agency Tools, Finance and Operations","type":"Skill Playbook","title":"Agency Cashflow and Profit Allocation Rule","when_to_use":"Apply every time a deposit or final balance hits your bank account so cash stays organised.","content":"Split every R1,000 of agency revenue cleanly the same day it clears:\n1. 50 percent Owner Pay and Operations: Personal income and core living support.\n2. 25 percent Tax and Reserve Buffer: Park in a separate FNB savings pocket so provisional tax and quiet weeks never catch you off guard.\n3. 15 percent Growth and Delivery Reserve: Domain renewals, occasional paid client asset needs if approved, or equipment upgrades.\n4. 10 percent Emergency Safety Cushion: Untouched cash reserve.\nTrack every incoming deposit and final balance in one simple monthly Google Sheet."},{"id":93,"category":"Free Agency Tools, Finance and Operations","type":"SOP Checklist","title":"Daily Two Hour Agency Power Block","when_to_use":"Follow this focused daily schedule so outreach, replies, and client builds all move forward without overwhelm.","content":"1. First 30 Mins (Replies First): Check all 8 Gmail accounts and WhatsApp. Reply to every warm prospect within 10 minutes and send deposit links.\n2. Next 45 Mins (Outreach Volume): Send your daily email batch across the 8 inboxes and tap 15 to 25 WhatsApp or Instagram follow ups from your Master Hub Not Sent list.\n3. Next 30 Mins (Client Delivery): Move active paid website builds forward toward their 5 day launch deadline.\n4. Last 15 Mins (Hygiene and Scoreboard): Log any bounces, mark Sent leads, and note which city and niche got replies today."},{"id":94,"category":"Free Agency Tools, Finance and Operations","type":"SOP Checklist","title":"Weekly Friday Agency Scoreboard Review","when_to_use":"Run every Friday afternoon for 15 minutes to see what actually produced cash and double down on it.","content":"Record these 7 numbers every Friday:\n1. Total cold emails sent this week (target 1,000 across 8 inboxes).\n2. Total WhatsApp and Instagram touches sent this week.\n3. Total positive replies received and reply rate percentage.\n4. Top 3 replying niches and top 3 replying cities.\n5. Total quotes sent and deposits collected in Rands.\n6. Total websites launched and monthly retainers active.\n7. One bottleneck to fix next week (for example subject line test, faster reply speed, or new niche batch)."},{"id":95,"category":"Free Agency Tools, Finance and Operations","type":"Free Stack Tool","title":"Hustle Google Drive Client Folder Architecture","when_to_use":"Use on zeyadshustle@gmail.com for every client file so you never mix personal Drive files with agency work.","content":"Keep one clean top level folder named Agency Operations with 5 subfolders:\n1. 01 Active Clients (inside each client folder: Assets, Staging Links, Invoices, Launch Backup).\n2. 02 Completed Projects (archived finished sites and handover docs).\n3. 03 Proposals and Invoices (numbered PDF invoices and receipts).\n4. 04 Brand and Media Kit (walkthrough videos, portfolio screenshots, agency logo).\n5. 05 Lead Lists and Trackers (cleaned batches and bounce suppression log)."},{"id":96,"category":"Free Agency Tools, Finance and Operations","type":"Free Stack Tool","title":"Free Website Speed, Uptime and Broken Link Monitors","when_to_use":"Use to monitor launched client websites and prove ongoing value on Site Care retainers.","content":"1. UptimeRobot Free Plan: Monitors up to 50 client websites every 5 minutes and emails you instantly if any domain or SSL certificate goes down.\n2. Google PageSpeed Insights: Free mobile and desktop speed audit with exact Core Web Vitals scores.\n3. W3C Link Checker or Dr Link Check Free: Scans any site for broken links or missing images in seconds.\n4. SSL Labs Server Test: Verifies A grade HTTPS security after connecting a custom domain."},{"id":97,"category":"Free Agency Tools, Finance and Operations","type":"SOP Checklist","title":"South African POPIA and Cold Outreach Compliance Check","when_to_use":"Keep your agency legally clean and respected across South Africa and international markets.","content":"1. Never cold email prospects in the United States or Canada. Focus on South Africa, UK, UAE, Australia, Singapore, and Europe.\n2. Contact only publicly listed business emails and business WhatsApp numbers for relevant B2B services.\n3. Include a plain, respectful way to opt out in follow ups (if the timing is off, just say so and I will not reach out again).\n4. Honour every opt out immediately and permanently across all 8 inboxes.\n5. Add a simple privacy statement on client websites explaining how contact form details are used solely to answer enquiries."},{"id":98,"category":"Free Agency Tools, Finance and Operations","type":"Calculator / Tool","title":"Outreach to Revenue Math Formula","when_to_use":"Use to calculate exact daily sending targets needed to hit R35,000, R70,000, or R100,000 per month.","content":"Work backwards from your monthly cash target:\n1. Target: R35,000 per month at R3,500 average deal size equals 10 closed websites per month (2.5 per week).\n2. At a 25 percent close rate on interested replies, you need 40 warm replies per month.\n3. At a 1 percent positive reply rate across email plus WhatsApp follow up, you need 4,000 total outreach touches per month (200 per weekday for 20 days).\n4. Every extra retainer (R1,800 per month) or app upsell (R5,000) reduces how many new websites you need to close next month."},{"id":99,"category":"Free Agency Tools, Finance and Operations","type":"Skill Playbook","title":"Unified Team Delivery Split Between Marketing and Tech","when_to_use":"Use internally so every client project flows smoothly from first pitch to launch and growth.","content":"1. Lead Sourcing and Previews: Technical side generates clean, brand matched mobile previews and keeps Master Hub updated.\n2. Outreach and Sales Calls: Both sides handle fast replies; pair the technical live demo walkthrough with the marketing growth pitch on larger calls so clients see full end to end capability.\n3. Website and App Build: Technical side delivers the 5 day build, domain DNS, SSL, and WhatsApp automations.\n4. Growth Retainers: Marketing side leads Google Maps posting, social content calendars, and client campaign strategy so recurring retainers scale smoothly."},{"id":100,"category":"Free Agency Tools, Finance and Operations","type":"SOP Checklist","title":"Pre Send Quality Control Gate","when_to_use":"Run before every outreach batch, quote, or client handover so your agency reputation stays spotless.","content":"1. Real verified businesses only, zero duplicates against prior sends.\n2. Tap and open sample preview links on a phone to confirm 200 OK loading and matched brand colours.\n3. Double check every price, currency symbol, and deposit amount (50 percent).\n4. Read scripts aloud once to verify plain human voice, zero spelling errors, and zero awkward phrasing.\n5. Fix every tiny issue before anything goes out, never after."}];
+
+    const CATEGORIES = [
+      "All",
+      "Lead Sourcing and Qualification",
+      "Cold Outreach and Follow Up",
+      "Sales Calls and Objection Handling",
+      "Pricing, Quotes and Proposals",
+      "Website and App Delivery SOPs",
+      "WhatsApp, AI Bots and Automation Builds",
+      "Local SEO and Google Maps Ranking",
+      "Social Media and Content Growth",
+      "Client Onboarding, Retainers and Referrals",
+      "Free Agency Tools, Finance and Operations"
+    ];
+
+    let activeCat = "All";
+    let activeType = "All";
+    let searchTerm = "";
+    let allExpanded = false;
+    const openIds = new Set();
+
+    // Clipboard helper with mobile fallback
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(label || "Copied!");
+        }).catch(function () {
+          fallbackCopy(text, label);
+        });
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(label || "Copied!");
+      } catch (e) {
+        showToast("Copy failed, please select text");
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 1800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Calculators Drawer Toggle
+    const calcToggleBtn = document.getElementById("calcToggleBtn");
+    const calcBody = document.getElementById("calcBody");
+    const calcChevron = document.getElementById("calcChevron");
+    calcToggleBtn.addEventListener("click", function () {
+      const isOpen = calcBody.classList.toggle("open");
+      calcToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      calcChevron.textContent = isOpen ? "▲" : "▼";
+    });
+
+    // Calculator Tabs
+    document.querySelectorAll(".calc-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const target = btn.getAttribute("data-calc");
+        document.querySelectorAll(".calc-tab").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".calc-panel").forEach(function (p) { p.classList.remove("active"); });
+        btn.classList.add("active");
+        document.getElementById("panel-" + target).classList.add("active");
+      });
+    });
+
+    // Calculator 1: Quote and Deposit
+    const FX = {
+      ZAR: { symbol: "R", rate: 1, suffix: "" },
+      USD: { symbol: "$", rate: 0.086, suffix: " USD" },
+      GBP: { symbol: "£", rate: 0.0715, suffix: " GBP" },
+      AED: { symbol: "AED ", rate: 0.315, suffix: "" }
+    };
+
+    function formatMoney(zarAmount, cur) {
+      const info = FX[cur] || FX.ZAR;
+      let val = zarAmount * info.rate;
+      if (cur !== "ZAR") {
+        val = Math.round(val / 10) * 10;
+      } else {
+        val = Math.round(val);
+      }
+      return info.symbol + val.toLocaleString("en-ZA") + info.suffix;
+    }
+
+    function updateQuoteCalc() {
+      const biz = (document.getElementById("qBizName").value || "").trim() || "[Business Name]";
+      const cur = document.getElementById("qCurrency").value;
+      const pkg = Number(document.getElementById("qPackage").value) || 0;
+      const app = document.getElementById("qApp").checked ? 5000 : 0;
+      const ret = Number(document.getElementById("qRetainer").value) || 0;
+
+      const total = pkg + app;
+      const dep = total / 2;
+      const bal = total - dep;
+
+      document.getElementById("qTotalOut").textContent = formatMoney(total, cur);
+      document.getElementById("qDepositOut").textContent = formatMoney(dep, cur);
+      document.getElementById("qBalanceOut").textContent = formatMoney(bal, cur);
+
+      const pkgNames = {
+        3500: "Base Custom Mobile Website",
+        4500: "Growth Custom Website",
+        5500: "Flagship Multi Page Website",
+        0: "Custom Build"
+      };
+      const retNames = {
+        0: "",
+        750: "Site Care Plan",
+        1800: "Local Google Maps and SEO Plan",
+        3500: "Full Growth Retainer"
+      };
+
+      const lines = [
+        "Hi " + biz + " team, here is your clean project quote:",
+        "",
+        "Package: " + (pkgNames[pkg] || "Custom Website") + (pkg > 0 ? " (" + formatMoney(pkg, cur) + " once off)" : "")
+      ];
+      if (app > 0) {
+        lines.push("Add On: Basic Custom Web App (" + formatMoney(app, cur) + " once off)");
+      }
+      if (total > 0) {
+        lines.push("Total Once Off: " + formatMoney(total, cur));
+        lines.push("50 percent Deposit to Start: " + formatMoney(dep, cur));
+        lines.push("50 percent Balance on Launch: " + formatMoney(bal, cur));
+      }
+      if (ret > 0) {
+        lines.push("Optional Monthly Retainer: " + retNames[ret] + " (" + formatMoney(ret, cur) + " per month, cancel anytime)");
+      }
+      lines.push("Turnaround: 5 to 7 working days with full mobile optimisation, WhatsApp click to chat booking, SSL security, and live domain launch.");
+      lines.push("");
+      lines.push("Reply YES to lock in this week's build slot and I will send over the deposit link straight away.");
+
+      document.getElementById("qMsgPreview").textContent = lines.join("\n");
+    }
+
+    ["qBizName", "qCurrency", "qPackage", "qRetainer", "qApp"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateQuoteCalc);
+      document.getElementById(id).addEventListener("change", updateQuoteCalc);
+    });
+    document.getElementById("copyQuoteBtn").addEventListener("click", function () {
+      copyText(document.getElementById("qMsgPreview").textContent, "Quote Copied!");
+    });
+
+    // Calculator 2: Revenue Forecaster
+    function updateRevenueCalc() {
+      const emails = Number(document.getElementById("rEmails").value) || 0;
+      const wa = Number(document.getElementById("rWa").value) || 0;
+      const replyRate = (Number(document.getElementById("rReply").value) || 0) / 100;
+      const closeRate = (Number(document.getElementById("rClose").value) || 0) / 100;
+      const deal = Number(document.getElementById("rDeal").value) || 0;
+      const days = Number(document.getElementById("rDays").value) || 5;
+
+      const weekTouches = (emails + wa) * days;
+      const monthTouches = weekTouches * 4;
+      const weekReplies = weekTouches * replyRate;
+      const monthReplies = monthTouches * replyRate;
+      const weekDeals = weekReplies * closeRate;
+      const monthDeals = monthReplies * closeRate;
+      const weekRev = weekDeals * deal;
+      const monthRev = monthDeals * deal;
+
+      document.getElementById("rWeekDeals").textContent = weekDeals.toFixed(1);
+      document.getElementById("rMonthDeals").textContent = monthDeals.toFixed(1);
+      document.getElementById("rWeekRev").textContent = "R" + Math.round(weekRev).toLocaleString("en-ZA");
+      document.getElementById("rMonthRev").textContent = "R" + Math.round(monthRev).toLocaleString("en-ZA");
+      document.getElementById("rWeekTouches").textContent = Math.round(weekTouches).toLocaleString("en-ZA");
+      document.getElementById("rMonthReplies").textContent = monthReplies.toFixed(1);
+    }
+
+    ["rEmails", "rWa", "rReply", "rClose", "rDeal", "rDays"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateRevenueCalc);
+    });
+
+    // Calculator 3: Client ROI Pitch
+    function updateRoiCalc() {
+      const custVal = Math.max(1, Number(document.getElementById("roiVal").value) || 2500);
+      const sitePrice = Number(document.getElementById("roiSite").value) || 3500;
+      const clientsNeeded = Math.ceil(sitePrice / custVal);
+      const ratio = custVal / sitePrice;
+      const fiveClients = custVal * 5;
+
+      document.getElementById("roiClientsOut").textContent = clientsNeeded === 1 ? "Just 1 new client" : clientsNeeded + " new clients";
+      document.getElementById("roiFiveOut").textContent = "R" + fiveClients.toLocaleString("en-ZA");
+
+      let pitch = "";
+      if (ratio >= 1.5) {
+        const times = Number.isInteger(ratio) ? String(ratio) : ratio.toFixed(1);
+        pitch = "At R" + custVal.toLocaleString("en-ZA") + " per customer, just 1 new client from your new R" + sitePrice.toLocaleString("en-ZA") + " website pays for the entire site " + times + " times over, and every enquiry after that is pure profit.";
+      } else if (clientsNeeded === 1) {
+        pitch = "At R" + custVal.toLocaleString("en-ZA") + " per customer, just 1 single new client from your R" + sitePrice.toLocaleString("en-ZA") + " website pays for the entire build straight away, with zero monthly lock in.";
+      } else {
+        pitch = "At R" + custVal.toLocaleString("en-ZA") + " per customer, just " + clientsNeeded + " new clients pay for your entire R" + sitePrice.toLocaleString("en-ZA") + " website, and 5 new clients bring in R" + fiveClients.toLocaleString("en-ZA") + " in fresh revenue.";
+      }
+      document.getElementById("roiPitchPreview").textContent = pitch;
+    }
+
+    ["roiVal", "roiSite"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", updateRoiCalc);
+      document.getElementById(id).addEventListener("change", updateRoiCalc);
+    });
+    document.querySelectorAll(".preset-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.getElementById("roiVal").value = btn.getAttribute("data-roi");
+        updateRoiCalc();
+      });
+    });
+    document.getElementById("copyRoiBtn").addEventListener("click", function () {
+      copyText(document.getElementById("roiPitchPreview").textContent, "ROI Pitch Copied!");
+    });
+
+    // Category Pills
+    function renderCatPills() {
+      const wrap = document.getElementById("catPills");
+      wrap.innerHTML = CATEGORIES.map(function (cat) {
+        const label = cat === "All" ? "All Categories (100)" : cat + " (10)";
+        const cls = cat === activeCat ? "pill active" : "pill";
+        return '<button type="button" class="' + cls + '" data-cat="' + escapeHtml(cat) + '">' + escapeHtml(label) + "</button>";
+      }).join("");
+      wrap.querySelectorAll(".pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCat = btn.getAttribute("data-cat");
+          renderCatPills();
+          renderCards();
+        });
+      });
+    }
+
+    // Type Pills
+    document.querySelectorAll(".type-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeType = btn.getAttribute("data-type");
+        document.querySelectorAll(".type-pill").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderCards();
+      });
+    });
+
+    function matchesType(itemType, filter) {
+      if (filter === "All") return true;
+      if (filter === "Playbooks") return itemType === "Skill Playbook";
+      if (filter === "Scripts") return itemType === "Copy Script";
+      if (filter === "SOPs") return itemType === "SOP Checklist";
+      if (filter === "Tools") return itemType === "Free Stack Tool" || itemType === "Calculator / Tool";
+      return true;
+    }
+
+    function typeBadgeClass(itemType) {
+      if (itemType === "Skill Playbook") return "t-playbook";
+      if (itemType === "Copy Script") return "t-script";
+      if (itemType === "SOP Checklist") return "t-sop";
+      if (itemType === "Calculator / Tool") return "t-calc";
+      return "t-tool";
+    }
+
+    // Search
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    searchInput.addEventListener("input", function () {
+      searchTerm = searchInput.value.trim().toLowerCase();
+      clearSearch.classList.toggle("show", searchTerm.length > 0);
+      renderCards();
+    });
+    clearSearch.addEventListener("click", function () {
+      searchInput.value = "";
+      searchTerm = "";
+      clearSearch.classList.remove("show");
+      renderCards();
+      searchInput.focus();
+    });
+
+    // Expand / Collapse All
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    toggleAllBtn.addEventListener("click", function () {
+      allExpanded = !allExpanded;
+      openIds.clear();
+      if (allExpanded) {
+        ITEMS.forEach(function (it) { openIds.add(it.id); });
+        toggleAllBtn.textContent = "Collapse All";
+      } else {
+        toggleAllBtn.textContent = "Expand All";
+      }
+      renderCards();
+    });
+
+    function renderCards() {
+      const filtered = ITEMS.filter(function (item) {
+        if (activeCat !== "All" && item.category !== activeCat) return false;
+        if (!matchesType(item.type, activeType)) return false;
+        if (searchTerm) {
+          const hay = (
+            "#" + item.id + " " + item.title + " " + item.category + " " + item.type + " " + item.when_to_use + " " + item.content
+          ).toLowerCase();
+          if (hay.indexOf(searchTerm) === -1) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("showingCount").textContent = "Showing " + filtered.length + " of " + ITEMS.length + " items";
+      const container = document.getElementById("cardsContainer");
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">No skills or tools match that filter. Try clearing your search.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function (item) {
+        const isOpen = openIds.has(item.id);
+        return (
+          '<article class="card' + (isOpen ? " open" : "") + '" data-id="' + item.id + '">' +
+            '<div class="card-header" data-toggle="' + item.id + '">' +
+              '<div class="card-top-meta">' +
+                '<div class="card-badges">' +
+                  '<span class="num-badge">#' + item.id + "</span>" +
+                  '<span class="type-badge ' + typeBadgeClass(item.type) + '">' + escapeHtml(item.type) + "</span>" +
+                "</div>" +
+                '<span class="cat-tag">' + escapeHtml(item.category) + "</span>" +
+              "</div>" +
+              '<div class="card-title-row">' +
+                '<h2 class="card-title">' + escapeHtml(item.title) + "</h2>" +
+                '<span class="chevron">▼</span>' +
+              "</div>" +
+              '<p class="card-when">' + escapeHtml(item.when_to_use) + "</p>" +
+              '<div class="card-actions-inline">' +
+                '<button type="button" class="copy-mini-btn" data-copy="' + item.id + '">Copy ' + (item.type === "Copy Script" ? "Script" : "Content") + "</button>" +
+              "</div>" +
+            "</div>" +
+            '<div class="card-body">' +
+              '<div class="card-content">' + escapeHtml(item.content) + "</div>" +
+              '<button type="button" class="primary-btn" data-copy="' + item.id + '">Copy Full ' + escapeHtml(item.type) + "</button>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    // Event delegation for cards
+    document.getElementById("cardsContainer").addEventListener("click", function (e) {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        e.stopPropagation();
+        const id = Number(copyBtn.getAttribute("data-copy"));
+        const found = ITEMS.find(function (x) { return x.id === id; });
+        if (found) copyText(found.content, "Copied #" + found.id + "!");
+        return;
+      }
+      const header = e.target.closest("[data-toggle]");
+      if (header) {
+        const id = Number(header.getAttribute("data-toggle"));
+        const card = header.closest(".card");
+        if (openIds.has(id)) {
+          openIds.delete(id);
+          card.classList.remove("open");
+        } else {
+          openIds.add(id);
+          card.classList.add("open");
+        }
+      }
+    });
+
+    // Init
+    updateQuoteCalc();
+    updateRevenueCalc();
+    updateRoiCalc();
+    renderCatPills();
+    renderCards();
+  </script>
+</body>
+</html>
