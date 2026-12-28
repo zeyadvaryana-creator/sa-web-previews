@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>WhatsApp Booking Bot Live Demo</title>
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    .phone-shell {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #0b141a;
+      border: 2px solid #233138;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    .wa-header {
+      background: #202c33;
+      color: #e9edef;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wa-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #00a884; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .wa-chat {
+      min-height: 360px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #0b141a;
+    }
+    .bubble {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    .bubble.bot {
+      align-self: flex-start;
+      background: #202c33;
+      color: #e9edef;
+      border-top-left-radius: 4px;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: #005c4b;
+      color: #e9edef;
+      border-top-right-radius: 4px;
+    }
+    .wa-actions {
+      background: #111b21;
+      border-top: 1px solid #233138;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-btn {
+      background: #202c33;
+      color: #e9edef;
+      border: 1px solid #00a884;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: #00a884; color: #ffffff; }
+    .wa-input-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-btn" href="index.html">Home</a>
+      <div class="brand-title">WhatsApp Booking Bot Demo</div>
+    </div>
+    <button id="themeBtn" class="theme-btn" onclick="toggleSuiteTheme()">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Interactive Mobile Demo</span>
+      <h1 style="margin-top:8px;">Test Our Automated WhatsApp Booking Bot</h1>
+      <p>Pick a business type below and tap through a live booking on your phone. Send this page to any clinic, salon, dentist, restaurant, or detailing studio to upsell monthly retainers.</p>
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm" onclick="copyText('https://zeyadvaryana-creator.github.io/sa-web-previews/agency-suite/bot-demo.html', 'Bot demo link copied')">Copy Demo Link</button>
+        <button class="btn btn-success btn-sm" onclick="openWa('+27716380714', 'Hi, I just tested the WhatsApp Booking Bot demo and want to add this to my business.')">Order This Bot on WhatsApp</button>
+      </div>
+    </section>
+
+    <div class="tabs" id="nicheTabs"></div>
+
+    <div class="phone-shell">
+      <div class="wa-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="wa-avatar" id="botAvatar">SB</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;" id="botName">Sandton Aesthetic Clinic</div>
+            <div style="font-size:11px;color:#8696a0;">Automated Booking Assistant | Online</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" style="padding:6px 10px;font-size:12px;" onclick="restartChat()">Restart</button>
+      </div>
+      <div class="wa-chat" id="waChat"></div>
+      <div class="wa-actions" id="waActions"></div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3>Want This Live on Your Business WhatsApp?</h3>
+      <p class="muted">Our Sandton team builds and connects automated WhatsApp booking flows alongside your custom website (from R3,500 once off, delivered in 5 to 7 days, with optional monthly support and automation retainers).</p>
+      <div class="btn-row">
+        <button class="btn btn-success" onclick="openWa('+27716380714', 'Hi Sandton team, I tested the WhatsApp Booking Bot demo and want to set this up for my business.')">Chat on WhatsApp (071 638 0714)</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="suite.js"></script>
+  <script>
+    const NICHES = [
+      {
+        id: "clinic",
+        label: "Aesthetic Clinic",
+        biz: "Sandton Skin and Laser Clinic",
+        avatar: "SC",
+        services: ["Skin Consultation (R650)", "HydraFacial Session (R1,450)", "Laser Treatment (R2,200)"]
+      },
+      {
+        id: "dentist",
+        label: "Dentist",
+        biz: "Parkview Private Dental",
+        avatar: "PD",
+        services: ["Scale and Polish (R950)", "Teeth Whitening (R3,200)", "Dental Checkup (R800)"]
+      },
+      {
+        id: "salon",
+        label: "Hair and Beauty Salon",
+        biz: "Luxe Hair and Beauty Studio",
+        avatar: "LH",
+        services: ["Cut and Blow Dry (R550)", "Full Colour and Style (R1,400)", "Gel Nails and Pedicure (R680)"]
+      },
+      {
+        id: "detailing",
+        label: "Car Detailing",
+        biz: "Apex Luxury Auto Detailing",
+        avatar: "AA",
+        services: ["Full Valet and Interior (R1,200)", "Paint Correction (R4,500)", "Ceramic Coating (R7,500)"]
+      },
+      {
+        id: "restaurant",
+        label: "Fine Dining",
+        biz: "The Terrace Bistro Sandton",
+        avatar: "TB",
+        services: ["Table for 2 Guests", "Table for 4 Guests", "Private Dining Table (6 to 10)"]
+      }
+    ];
+
+    const DAYS = ["Tomorrow", "Thursday", "Friday", "Saturday"];
+    const TIMES = ["09:00", "11:30", "14:00", "16:30"];
+
+    let currentNiche = NICHES[0];
+    let state = { step: 0, service: "", day: "", time: "", guest: "" };
+
+    function renderNicheTabs() {
+      document.getElementById("nicheTabs").innerHTML = NICHES.map(function (n) {
+        const cls = n.id === currentNiche.id ? "tab-btn active" : "tab-btn";
+        return '<button class="' + cls + '" onclick="pickNiche(\'' + n.id + '\')">' + n.label + '</button>';
+      }).join("");
+    }
+
+    function pickNiche(id) {
+      currentNiche = NICHES.find(function (n) { return n.id === id; }) || NICHES[0];
+      renderNicheTabs();
+      restartChat();
+    }
+
+    function addBubble(text, who) {
+      const chat = document.getElementById("waChat");
+      const div = document.createElement("div");
+      div.className = "bubble " + who;
+      div.textContent = text;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function restartChat() {
+      state = { step: 0, service: "", day: "", time: "", guest: "" };
+      document.getElementById("botName").textContent = currentNiche.biz;
+      document.getElementById("botAvatar").textContent = currentNiche.avatar;
+      document.getElementById("waChat").innerHTML = "";
+      addBubble("Hi there! Welcome to " + currentNiche.biz + ". Tap a service below to book your slot in seconds.", "bot");
+      renderActions();
+    }
+
+    function renderActions() {
+      const box = document.getElementById("waActions");
+      if (state.step === 0) {
+        box.innerHTML = currentNiche.services.map(function (s, i) {
+          return '<button class="chip-btn" onclick="chooseService(' + i + ')">' + s + '</button>';
+        }).join("");
+      } else if (state.step === 1) {
+        box.innerHTML = DAYS.map(function (d, i) {
+          return '<button class="chip-btn" onclick="chooseDay(' + i + ')">' + d + '</button>';
+        }).join("");
+      } else if (state.step === 2) {
+        box.innerHTML = TIMES.map(function (t, i) {
+          return '<button class="chip-btn" onclick="chooseTime(' + i + ')">' + t + '</button>';
+        }).join("");
+      } else if (state.step === 3) {
+        box.innerHTML = '<div class="wa-input-row">' +
+          '<input id="guestInput" class="input" placeholder="Type your name" style="background:#202c33;color:#e9edef;border-color:#2a3942;" />' +
+          '<button class="btn btn-success btn-sm" onclick="submitName()">Confirm</button>' +
+        '</div>';
+      } else {
+        box.innerHTML = '<button class="btn btn-success btn-sm" onclick="orderBotWa()">Get This Bot for My Business</button>' +
+          '<button class="btn btn-secondary btn-sm" onclick="restartChat()">Run Demo Again</button>';
+      }
+    }
+
+    function chooseService(i) {
+      state.service = currentNiche.services[i];
+      addBubble(state.service, "user");
+      state.step = 1;
+      addBubble("Great choice. Which day works best for you?", "bot");
+      renderActions();
+    }
+
+    function chooseDay(i) {
+      state.day = DAYS[i];
+      addBubble(state.day, "user");
+      state.step = 2;
+      addBubble("We have open slots on " + state.day + ". Pick a time:", "bot");
+      renderActions();
+    }
+
+    function chooseTime(i) {
+      state.time = TIMES[i];
+      addBubble(state.time, "user");
+      state.step = 3;
+      addBubble("Almost done. Please type your name so we can lock in your booking.", "bot");
+      renderActions();
+    }
+
+    function submitName() {
+      const val = document.getElementById("guestInput").value.trim() || "Alex";
+      state.guest = val;
+      addBubble(val, "user");
+      state.step = 4;
+      addBubble("Booking Confirmed!\n\nClient: " + state.guest + "\nBusiness: " + currentNiche.biz + "\nService: " + state.service + "\nWhen: " + state.day + " at " + state.time + "\n\nWe will send an automatic WhatsApp reminder 2 hours before your visit.", "bot");
+      renderActions();
+    }
+
+    function orderBotWa() {
+      openWa("+27716380714", "Hi, I tested the " + currentNiche.label + " WhatsApp Booking Bot demo and would like to add this to my business.");
+    }
+
+    renderNicheTabs();
+    restartChat();
+  </script>
+</body>
+</html>

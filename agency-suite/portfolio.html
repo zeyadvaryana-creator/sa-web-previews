@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Live Portfolio Showcase</title>
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.9);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .frame-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+    .device-frame {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+    .device-frame.phone {
+      width: 390px;
+      max-width: 100%;
+      height: 780px;
+      max-height: 82vh;
+      border: 10px solid #1e293b;
+      border-radius: 34px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .device-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-btn" href="index.html">Home</a>
+      <div class="brand-title">Live Portfolio Showcase</div>
+    </div>
+    <button id="themeBtn" class="theme-btn" onclick="toggleSuiteTheme()">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">12 Verified Bespoke Previews</span>
+      <h1 style="margin-top:8px;">Live Portfolio Showcase</h1>
+      <p>Send this portfolio link to warm prospects or preview any site in a real Phone or Desktop Frame right here.</p>
+      <div class="btn-row">
+        <button class="btn" onclick="copyPortfolioUrl()">Copy Portfolio Link</button>
+        <button class="btn btn-success" onclick="openWa('+27716380714', 'Hi, I saw your portfolio showcase and would like a custom website for my business.')">WhatsApp Our Sandton Team</button>
+      </div>
+    </section>
+
+    <div class="tabs" id="nicheTabs"></div>
+    <div class="grid grid-2" id="siteGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-bar">
+      <strong id="modalTitle" style="color:#ffffff;font-size:15px;">Preview</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="btnPhone" onclick="setFrameMode('phone')">Phone Frame</button>
+        <button class="btn btn-secondary btn-sm" id="btnDesktop" onclick="setFrameMode('desktop')">Desktop Frame</button>
+        <a class="btn btn-secondary btn-sm" id="btnOpenDirect" href="#" target="_blank" rel="noopener">Open Full Tab</a>
+        <button class="btn btn-danger btn-sm" onclick="closePreview()">Close</button>
+      </div>
+    </div>
+    <div class="frame-stage">
+      <div class="device-frame phone" id="deviceFrame">
+        <iframe id="previewIframe" title="Site Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="suite.js"></script>
+  <script>
+    const SITES = [
+  {
+    "name": "Drs. Nicolas and Asp Dental Centers Marina Walk",
+    "niche": "Private Dental and Orthodontics",
+    "city": "Dubai",
+    "path": "../collab500/drs-nicolas-and-asp-dental-centers-marina-walk/",
+    "note": "Clean clinical authority layout with instant appointment booking."
+  },
+  {
+    "name": "Laser Skin Care Clinic Dubai",
+    "niche": "Aesthetic and Skin Clinic",
+    "city": "Dubai",
+    "path": "../collab500/laser-skin-care-clinic-dubai/",
+    "note": "Luxury medical aesthetic branding with treatment showcase."
+  },
+  {
+    "name": "Dourado Luxury Car",
+    "niche": "Prestige Automotive",
+    "city": "Dubai",
+    "path": "../collab500/dourado-luxury-car/",
+    "note": "Bold showroom visual hierarchy built for luxury vehicle enquiries."
+  },
+  {
+    "name": "Avani Auckland Metropolis Residences",
+    "niche": "Boutique Hotel",
+    "city": "Auckland",
+    "path": "../collab500/avani-auckland-metropolis-residences/",
+    "note": "Hospitality showcase with direct suite booking flow."
+  },
+  {
+    "name": "Luxury Homevy Vacation Homes Rental",
+    "niche": "Luxury Real Estate",
+    "city": "Dubai",
+    "path": "../collab500/luxury-homevy-vacation-homes-rental/",
+    "note": "Property showcase crafted for direct owner and guest enquiries."
+  },
+  {
+    "name": "Dirks Ernstzen Attorneys",
+    "niche": "Boutique Law Firm",
+    "city": "Cape Town",
+    "path": "../collab500/dirks-ernstzen-attorneys/",
+    "note": "Trust focused legal practice site with clear consultation CTA."
+  },
+  {
+    "name": "I E Sacks Accounting and Taxation Services",
+    "niche": "Accounting and Tax Advisory",
+    "city": "Sandton",
+    "path": "../collab500/i-e-sacks-accounting-and-taxation-services/",
+    "note": "Corporate advisory layout tailored for Sandton business owners."
+  },
+  {
+    "name": "Cuisine Bon Vivant",
+    "niche": "Catering and Fine Dining",
+    "city": "Midrand, Gauteng",
+    "path": "../cuisine-bon-vivant/",
+    "note": "Editorial hospitality and event catering showcase."
+  },
+  {
+    "name": "Signature Hair Nails and Beauty",
+    "niche": "Hair and Beauty Salon",
+    "city": "Umhlanga Ridge",
+    "path": "../web2/signature-hair-nails-and-beauty/",
+    "note": "Warm salon aesthetic built for quick WhatsApp bookings."
+  },
+  {
+    "name": "Hugo Hamity Architects",
+    "niche": "Architecture Studio",
+    "city": "Johannesburg",
+    "path": "../collab500/hugo-hamity-architects/",
+    "note": "Minimal studio portfolio putting architectural projects front and centre."
+  },
+  {
+    "name": "Debbie Cohen Physiotherapist",
+    "niche": "Physiotherapy and Wellness",
+    "city": "Sandton",
+    "path": "../collab500/debbie-cohen-physiotherapist/",
+    "note": "Calm patient friendly wellness design with fast booking."
+  },
+  {
+    "name": "Shield Labour Solutions",
+    "niche": "Labour Law and Corporate Retainers",
+    "city": "Gauteng",
+    "path": "../shield-labour/",
+    "note": "B2B retainer landing page built to convert employer enquiries."
+  }
+];
+    const BASE_URL = "https://zeyadvaryana-creator.github.io/sa-web-previews/";
+    let activeNiche = "All";
+
+    function renderTabs() {
+      const niches = ["All"].concat(SITES.map(function (s) { return s.niche; }));
+      const unique = niches.filter(function (v, i, a) { return a.indexOf(v) === i; });
+      document.getElementById("nicheTabs").innerHTML = unique.map(function (n) {
+        const cls = n === activeNiche ? "tab-btn active" : "tab-btn";
+        return '<button class="' + cls + '" onclick="selectNiche(' + JSON.stringify(n).replace(/"/g, "&quot;") + ')">' + n + '</button>';
+      }).join("");
+    }
+
+    function selectNiche(n) {
+      activeNiche = n;
+      renderTabs();
+      renderGrid();
+    }
+
+    function fullUrl(relPath) {
+      return BASE_URL + relPath.replace(/^\.\.\//, "");
+    }
+
+    function renderGrid() {
+      const list = activeNiche === "All" ? SITES : SITES.filter(function (s) { return s.niche === activeNiche; });
+      document.getElementById("siteGrid").innerHTML = list.map(function (s, idx) {
+        const live = fullUrl(s.path);
+        return '<div class="site-card">' +
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px;">' +
+              '<span class="pill">' + s.niche + '</span>' +
+              '<span class="muted">' + s.city + '</span>' +
+            '</div>' +
+            '<h3 style="margin:0 0 6px;font-size:16px;">' + s.name + '</h3>' +
+            '<p class="muted" style="margin:0;">' + s.note + '</p>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button class="btn btn-sm" onclick="openPreview(' + SITES.indexOf(s) + ', \'phone\')">Phone Preview</button>' +
+            '<button class="btn btn-secondary btn-sm" onclick="openPreview(' + SITES.indexOf(s) + ', \'desktop\')">Desktop</button>' +
+            '<a class="btn btn-secondary btn-sm" href="' + s.path + '" target="_blank" rel="noopener">Open</a>' +
+            '<button class="btn btn-secondary btn-sm" onclick="copyText(' + JSON.stringify(live).replace(/"/g, "&quot;") + ', \'Preview link copied\')">Copy Link</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function openPreview(index, mode) {
+      const s = SITES[index];
+      document.getElementById("modalTitle").textContent = s.name + " (" + s.niche + ")";
+      document.getElementById("previewIframe").src = s.path;
+      document.getElementById("btnOpenDirect").href = s.path;
+      setFrameMode(mode || "phone");
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function setFrameMode(mode) {
+      const f = document.getElementById("deviceFrame");
+      const bp = document.getElementById("btnPhone");
+      const bd = document.getElementById("btnDesktop");
+      if (mode === "phone") {
+        f.classList.add("phone");
+        bp.className = "btn btn-sm";
+        bd.className = "btn btn-secondary btn-sm";
+      } else {
+        f.classList.remove("phone");
+        bp.className = "btn btn-secondary btn-sm";
+        bd.className = "btn btn-sm";
+      }
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("previewIframe").src = "about:blank";
+    }
+
+    function copyPortfolioUrl() {
+      copyText(BASE_URL + "agency-suite/portfolio.html", "Portfolio link copied");
+    }
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>

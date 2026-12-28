@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sales Weapons, Battle Cards, and Domain Check</title>
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    .obj-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-btn" href="index.html">Home</a>
+      <div class="brand-title">Sales Weapons</div>
+    </div>
+    <button id="themeBtn" class="theme-btn" onclick="toggleSuiteTheme()">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Phone Ready Sales Arsenal</span>
+      <h1 style="margin-top:8px;">Battle Cards, Objections, Scripts, and Domain Check</h1>
+      <p>Everything you need to answer objections in 2 seconds, pitch top 10 niches, record crisp voice notes, and check domains live on calls.</p>
+    </section>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>5 Second Domain Availability Check</h2>
+      <p class="muted">Type any business name or domain (without https) and check .co.za and .com availability in one tap.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <input id="domInput" class="input" style="flex:1;min-width:200px;" placeholder="Example: sandtonsmile" />
+        <button class="btn btn-sm" onclick="checkDomain('coza')">Check .co.za</button>
+        <button class="btn btn-secondary btn-sm" onclick="checkDomain('com')">Check .com</button>
+        <button class="btn btn-secondary btn-sm" onclick="checkDomain('whois')">WHOIS Check</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <h2>Instant Objection Switcher</h2>
+      <p class="muted">Tap the objection they gave you and copy a calm 2 line reply.</p>
+      <div class="btn-row" id="objButtons"></div>
+      <div class="obj-box" id="objAnswer"></div>
+      <div class="btn-row">
+        <button class="btn btn-sm" onclick="copyCurrentObj()">Copy This Reply</button>
+      </div>
+    </div>
+
+    <div class="section-label">Top 10 Niche Battle Cards</div>
+    <div class="grid grid-2" id="battleGrid"></div>
+
+    <div class="section-label">Ready to Copy Scripts</div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>20 Second WhatsApp Voice Note Script</h3>
+        <div class="code-box" id="voiceScript">Hey [Name], thanks for getting back to us. We already built a live custom preview for [Business] in your brand colours so you can see exactly how it looks on a phone. Base sites are R3,500 once off, Growth R4,500, Flagship R5,500, 50 percent deposit to start and live in 5 to 7 days. Let me know if you want any tweaks to the preview and we can get started this week.</div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="copyText(document.getElementById('voiceScript').textContent, 'Voice note script copied')">Copy Script</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Google Review and Testimonial Request (3 Days Post Launch)</h3>
+        <div class="code-box" id="reviewScript">Hi [Name], hope the new website for [Business] is already bringing in clean enquiries. If you are happy with how smooth the 5 to 7 day launch went, would you mind sending a quick 2 line testimonial or Google review? Also, if you know another business owner who needs a fresh site, we give you one free month of support or credit off your next upgrade for every referral who signs up.</div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="copyText(document.getElementById('reviewScript').textContent, 'Review request copied')">Copy Message</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Before and After Case Study Template</h3>
+        <div class="code-box" id="caseScript">Client: [Business Name] ([City])
+Before: Slow mobile layout, unclear services, no direct WhatsApp booking button.
+After: Custom brand matched website delivered in 5 to 7 days with one tap WhatsApp enquiry buttons and clear service showcase.
+Investment: R3,500 to R5,500 once off.
+Want to see a free custom preview for your business? Message us on WhatsApp at 071 638 0714.</div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="copyText(document.getElementById('caseScript').textContent, 'Case study template copied')">Copy Template</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3 Message LinkedIn DM Sequence</h3>
+        <div class="code-box" id="liScript">Message 1 (Connection or Opener):
+Hi [Name], I came across [Business] in [City] and our Sandton digital team mocked up a quick modern website preview in your brand colours. Happy to send the link over if you would like a look.
+
+Message 2 (Day 3 Follow Up):
+Hi [Name], dropping the live preview link here so it is easy to view on your phone: [Preview URL]. Zero obligation, just wanted to show what a faster mobile booking flow could look like for [Business].
+
+Message 3 (Day 7 Close):
+Hi [Name], quick final note before we archive the [Business] preview. If you ever want to upgrade your site in 5 to 7 days (from R3,500 once off), just reply here or WhatsApp us on 071 638 0714.</div>
+        <div class="btn-row">
+          <button class="btn btn-sm" onclick="copyText(document.getElementById('liScript').textContent, 'LinkedIn sequence copied')">Copy Sequence</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="suite.js"></script>
+  <script>
+    const BATTLE_CARDS = [
+  {
+    "niche": "Dentists",
+    "value": "R15,000 to R60,000 per implant or ortho patient",
+    "pain": "Outdated sites with no mobile WhatsApp booking lose high value patients to newer clinics.",
+    "pitch": "One new dental implant or whitening patient pays for your entire R3,500 website five times over."
+  },
+  {
+    "niche": "Aesthetic Clinics",
+    "value": "R4,000 to R25,000 per treatment plan",
+    "pain": "Luxury clients judge clinical trust in 3 seconds on mobile before booking.",
+    "pitch": "We match your brand look and add instant WhatsApp consultation booking in 5 to 7 days."
+  },
+  {
+    "niche": "Luxury Car Detailing",
+    "value": "R4,500 to R18,000 per ceramic or PPF job",
+    "pain": "Great Instagram photos but no clean booking site where owners see packages clearly.",
+    "pitch": "Turn car owners browsing on their phone into booked ceramic coating deposits."
+  },
+  {
+    "niche": "Boutique Hotels",
+    "value": "R3,500 to R20,000 per stay",
+    "pain": "Paying 15 to 20 percent commission to booking platforms on every room.",
+    "pitch": "A fast direct booking site saves commission on just two weekend bookings."
+  },
+  {
+    "niche": "Private Gyms",
+    "value": "R1,500 to R4,000 monthly per member",
+    "pain": "Confusing class schedules and slow contact forms kill trial signups.",
+    "pitch": "One tap WhatsApp trial booking fills empty coaching slots every week."
+  },
+  {
+    "niche": "Property Agencies",
+    "value": "R50,000 to R250,000 per sale commission",
+    "pain": "Generic templates make independent agencies look small next to big franchises.",
+    "pitch": "Look like the top luxury agency in your suburb and capture direct seller valuations."
+  },
+  {
+    "niche": "Law Firms",
+    "value": "R15,000 to R100,000+ per retainer or matter",
+    "pain": "Slow desktop only sites with broken SSL hurt credibility before a client calls.",
+    "pitch": "A crisp authoritative site with clear practice areas and instant consultation requests."
+  },
+  {
+    "niche": "Accounting Firms",
+    "value": "R3,500 to R15,000 monthly per business client",
+    "pain": "No clear package breakdown for business owners switching accountants.",
+    "pitch": "Show monthly business packages clearly and win recurring retainers from local founders."
+  },
+  {
+    "niche": "Fine Dining",
+    "value": "R1,500 to R10,000 per table or private event",
+    "pain": "PDF menus that are impossible to read on phones and clunky table booking.",
+    "pitch": "Mobile menu, private dining enquiries, and one tap table reservations in 5 to 7 days."
+  },
+  {
+    "niche": "Hair and Beauty Salons",
+    "value": "R800 to R3,500 per visit, high repeat rate",
+    "pain": "Stylists miss calls while with clients and lose bookings to faster salons.",
+    "pitch": "Let clients see services and tap WhatsApp to book while you stay with your clients."
+  }
+];
+    const OBJECTIONS = [
+  {
+    "key": "expensive",
+    "label": "Too expensive",
+    "answer": "Totally fair. Base websites start at R3,500 once off with 50 percent upfront and 50 percent only when you are happy on launch, so one new client usually covers the whole build."
+  },
+  {
+    "key": "already",
+    "label": "Already have a website",
+    "answer": "Glad you already have one up. We noticed a few quick wins on mobile speed and WhatsApp booking, which is why we mocked up a fresh preview so you can compare side by side with zero obligation."
+  },
+  {
+    "key": "proposal",
+    "label": "Send me a proposal",
+    "answer": "Happy to send a clean one page breakdown right now. Do you prefer the R3,500 Base website, the R4,500 Growth option, or the R5,500 Flagship build so I price the exact fit?"
+  },
+  {
+    "key": "partner",
+    "label": "Need to talk to my partner",
+    "answer": "Of course, that makes total sense. Forward them the live preview link and I can jump on a quick 5 minute WhatsApp call with both of you tomorrow if any questions pop up."
+  },
+  {
+    "key": "later",
+    "label": "Not right now",
+    "answer": "No rush at all. I will keep your custom preview link live for the next two weeks so it is ready whenever timing opens up for your team."
+  }
+];
+    let activeObj = OBJECTIONS[0];
+
+    function renderObjections() {
+      document.getElementById("objButtons").innerHTML = OBJECTIONS.map(function (o) {
+        const cls = o.key === activeObj.key ? "btn btn-sm" : "btn btn-secondary btn-sm";
+        return '<button class="' + cls + '" onclick="pickObj(\'' + o.key + '\')">' + o.label + '</button>';
+      }).join("");
+      document.getElementById("objAnswer").textContent = activeObj.answer;
+    }
+
+    function pickObj(k) {
+      activeObj = OBJECTIONS.find(function (o) { return o.key === k; }) || OBJECTIONS[0];
+      renderObjections();
+    }
+
+    function copyCurrentObj() {
+      copyText(activeObj.answer, "Objection reply copied");
+    }
+
+    function renderBattleCards() {
+      document.getElementById("battleGrid").innerHTML = BATTLE_CARDS.map(function (b, idx) {
+        return '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+            '<h3 style="margin:0;">' + b.niche + '</h3>' +
+            '<span class="pill">Top 10 Niche</span>' +
+          '</div>' +
+          '<p style="margin:4px 0;font-size:13px;"><strong>Customer Value:</strong> ' + b.value + '</p>' +
+          '<p class="muted" style="margin:4px 0;"><strong>Pain Point:</strong> ' + b.pain + '</p>' +
+          '<div class="code-box" style="margin-top:8px;">' + b.pitch + '</div>' +
+          '<div class="btn-row">' +
+            '<button class="btn btn-secondary btn-sm" onclick="copyText(BATTLE_CARDS[' + idx + '].pitch, \'Niche pitch copied\')">Copy Pitch</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function checkDomain(kind) {
+      let raw = document.getElementById("domInput").value.trim().toLowerCase();
+      if (!raw) { showToast("Type a domain name first"); return; }
+      raw = raw.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].replace(/\.(co\.za|com|net|org)$/, "").replace(/[^a-z0-9-]/g, "");
+      if (!raw) { showToast("Enter letters or numbers for the domain"); return; }
+      let url = "";
+      if (kind === "coza") {
+        url = "https://www.domains.co.za/domain-registration?domain=" + encodeURIComponent(raw + ".co.za");
+      } else if (kind === "com") {
+        url = "https://www.domains.co.za/domain-registration?domain=" + encodeURIComponent(raw + ".com");
+      } else {
+        url = "https://www.whois.com/whois/" + encodeURIComponent(raw + ".co.za");
+      }
+      window.open(url, "_blank", "noopener");
+    }
+
+    renderObjections();
+    renderBattleCards();
+  </script>
+</body>
+</html>

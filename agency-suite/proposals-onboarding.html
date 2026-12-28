@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Proposals, Onboarding, and 5 to 7 Day Launch</title>
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .prop-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      margin-top: 16px;
+    }
+    .prop-banner {
+      padding: 24px 20px;
+      color: #ffffff;
+    }
+    .prop-body { padding: 20px; font-size: 14px; }
+    .prop-body h3 { margin: 14px 0 6px; font-size: 15px; color: #0f172a; }
+    .prop-body ul { margin: 6px 0 12px; padding-left: 18px; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; }
+    .check-row.done { opacity: 0.65; text-decoration: line-through; }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .prop-sheet { border: none !important; margin: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <a class="back-btn" href="index.html">Home</a>
+      <div class="brand-title">Proposals and Launch</div>
+    </div>
+    <button id="themeBtn" class="theme-btn" onclick="toggleSuiteTheme()">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <span class="pill">Close to Launch System</span>
+      <h1 style="margin-top:8px;">Proposals, Onboarding, and Launch Checklist</h1>
+      <p>Generate a 60 second branded proposal, send the client onboarding message, and track every step from 50 percent deposit to live launch in 5 to 7 days.</p>
+    </section>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('proposal', this)">60 Second Proposal</button>
+      <button class="tab-btn" onclick="switchTab('onboarding', this)">Client Onboarding</button>
+      <button class="tab-btn" onclick="switchTab('launch', this)">5 to 7 Day Launch</button>
+    </div>
+
+    <section id="tab-proposal" class="panel active">
+      <div class="card no-print">
+        <div class="row-2">
+          <div class="field">
+            <label>Client Contact Name</label>
+            <input id="pContact" class="input" placeholder="Example: Dr Sarah Ndlovu" oninput="renderProposal()" />
+          </div>
+          <div class="field">
+            <label>Business Name</label>
+            <input id="pBiz" class="input" placeholder="Example: Sandton Smile Studio" oninput="renderProposal()" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Brand Colour Hex</label>
+            <input id="pColor" class="input" value="#1d4ed8" oninput="renderProposal()" />
+          </div>
+          <div class="field">
+            <label>Package and Price</label>
+            <select id="pPrice" onchange="renderProposal()">
+              <option value="R3,500 once off (Base Website)">Base Website: R3,500 once off</option>
+              <option value="R4,500 once off (Growth Website)">Growth Website: R4,500 once off</option>
+              <option value="R5,500 once off (Flagship Website)">Flagship Website: R5,500 once off</option>
+              <option value="R8,500 once off (Base Website and Basic Custom App)">Website and Custom App: R8,500 once off</option>
+              <option value="R10,500 once off (Flagship Website and Basic Custom App)">Flagship and Custom App: R10,500 once off</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Custom Preview Link</label>
+          <input id="pLink" class="input" placeholder="https://zeyadvaryana-creator.github.io/sa-web-previews/..." oninput="renderProposal()" />
+        </div>
+        <div class="field">
+          <label>Project Scope Highlights</label>
+          <textarea id="pScope" oninput="renderProposal()">Custom brand matched website design tailored for mobile and desktop
+Direct WhatsApp enquiry and booking buttons across every section
+Fast loading pages with SSL security and clean local SEO structure
+Full handover, domain connection, and 5 to 7 day turnaround</textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="window.print()">Save Proposal as PDF</button>
+          <button class="btn btn-success" onclick="copyProposalWa()">Copy WhatsApp Summary</button>
+        </div>
+      </div>
+
+      <div class="prop-sheet">
+        <div class="prop-banner" id="outBanner" style="background:#1d4ed8;">
+          <div style="font-size:12px;opacity:0.9;font-weight:700;letter-spacing:0.06em;">PERSONALISED PROJECT PROPOSAL</div>
+          <h2 id="outPropBiz" style="margin:6px 0 4px;font-size:24px;">Client Business</h2>
+          <div id="outPropSub" style="font-size:13px;opacity:0.9;">Prepared for Client Name by our Sandton Digital Team</div>
+        </div>
+        <div class="prop-body">
+          <h3>Investment and Terms</h3>
+          <p id="outPropPrice" style="font-weight:700;font-size:16px;margin:0 0 6px;">R3,500 once off (Base Website)</p>
+          <p style="margin:0 0 12px;color:#475569;">50 percent deposit upfront to start and 50 percent balance on launch. Complete delivery in 5 to 7 days.</p>
+
+          <h3>What Is Included</h3>
+          <ul id="outPropScope"></ul>
+
+          <h3>Your Live Preview</h3>
+          <p id="outPropLink" style="color:#1d4ed8;word-break:break-all;">Add preview link above</p>
+
+          <h3>Next Step</h3>
+          <p style="margin:0;color:#334155;">Reply on WhatsApp at 071 638 0714 to approve your preview and lock in your 5 to 7 day build slot.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-onboarding" class="panel">
+      <div class="card">
+        <h2>Client Onboarding Message</h2>
+        <p class="muted">Send this right after the client pays their 50 percent deposit so you get every asset in one WhatsApp message.</p>
+        <div class="code-box" id="onboardMsg">Thank you for the deposit! We are excited to get your new website live within 5 to 7 days.
+
+Please reply here on WhatsApp with these 5 items when ready:
+1. Your logo (PNG or clear photo)
+2. 5 to 10 photos of your team, space, or work
+3. Your full list of services and any prices you want shown
+4. The WhatsApp number, email, and address you want on the site
+5. Your current domain name (or the new .co.za / .com domain you want us to connect)
+
+Once you send these through, we start your build immediately.</div>
+        <div class="btn-row">
+          <button class="btn" onclick="copyText(document.getElementById('onboardMsg').textContent, 'Onboarding message copied')">Copy Onboarding Message</button>
+          <button class="btn btn-success" onclick="openWa('+27716380714', document.getElementById('onboardMsg').textContent)">Open in WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <h2>Interactive Onboarding Checklist</h2>
+        <div id="onboardChecks"></div>
+      </div>
+    </section>
+
+    <section id="tab-launch" class="panel">
+      <div class="card">
+        <h2>5 to 7 Day Launch Tracker</h2>
+        <p class="muted">Type a client name to load or save their dedicated launch checklist on your phone.</p>
+        <div class="row-2" style="margin-bottom:12px;">
+          <input id="launchClient" class="input" placeholder="Client business name" value="Current Client" oninput="loadLaunchClient()" />
+          <button class="btn btn-secondary" onclick="resetLaunchClient()">Reset Client Progress</button>
+        </div>
+        <div class="progress-track" style="margin-bottom:14px;"><div class="progress-fill" id="launchBar"></div></div>
+        <div id="launchChecks"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="suite.js"></script>
+  <script>
+    const ONBOARD_ITEMS = [
+      "50 percent deposit received and confirmed",
+      "Client logo received in clean format",
+      "Photos of business, team, or services received",
+      "Final service list, pricing, and trading hours confirmed",
+      "WhatsApp number, email, and Google Maps link confirmed",
+      "Domain access or new domain choice confirmed"
+    ];
+
+    const LAUNCH_STEPS = [
+      "Day 1: Confirm 50 percent deposit and collect logo, photos, and copy",
+      "Day 2: Apply exact brand colours, typography, and real business details",
+      "Day 3: Build all pages, service cards, and direct WhatsApp booking buttons",
+      "Day 4: Mobile QA on phone screen (speed, spacing, tap targets, forms)",
+      "Day 5: Send staging link to client for one round of fast revisions",
+      "Day 6: Connect custom domain, verify SSL HTTPS certificate, and test links",
+      "Day 7: Collect final 50 percent balance, go live, and pitch monthly care retainer"
+    ];
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("active"); });
+      document.getElementById("tab-" + name).classList.add("active");
+      document.querySelectorAll(".tabs .tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+    }
+
+    function renderProposal() {
+      const contact = document.getElementById("pContact").value.trim() || "Client Name";
+      const biz = document.getElementById("pBiz").value.trim() || "Client Business";
+      const color = document.getElementById("pColor").value.trim() || "#1d4ed8";
+      const price = document.getElementById("pPrice").value;
+      const link = document.getElementById("pLink").value.trim() || "Preview link ready on request";
+      const lines = document.getElementById("pScope").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+
+      document.getElementById("outBanner").style.background = color;
+      document.getElementById("outPropBiz").textContent = biz;
+      document.getElementById("outPropSub").textContent = "Prepared for " + contact + " by our Sandton Digital Team";
+      document.getElementById("outPropPrice").textContent = price;
+      document.getElementById("outPropLink").textContent = link;
+      document.getElementById("outPropScope").innerHTML = lines.map(function (l) {
+        return "<li>" + l.replace(/</g, "&lt;") + "</li>";
+      }).join("");
+    }
+
+    function copyProposalWa() {
+      const contact = document.getElementById("pContact").value.trim() || "there";
+      const biz = document.getElementById("pBiz").value.trim() || "your business";
+      const price = document.getElementById("pPrice").value;
+      const link = document.getElementById("pLink").value.trim();
+      const msg = "Hi " + contact + ", here is the quick proposal for " + biz + ":\n\n" +
+        "Package: " + price + "\n" +
+        "Terms: 50 percent deposit upfront and 50 percent on launch\n" +
+        "Timeline: 5 to 7 days to go live\n" +
+        (link ? "Your preview: " + link + "\n\n" : "\n") +
+        "Reply YES if you want us to lock in your build slot this week.";
+      copyText(msg, "Proposal WhatsApp summary copied");
+    }
+
+    function renderOnboarding() {
+      const key = "agency_suite_onboard_v1";
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+      document.getElementById("onboardChecks").innerHTML = ONBOARD_ITEMS.map(function (txt, i) {
+        const checked = !!saved[i];
+        return '<label class="check-row ' + (checked ? 'done' : '') + '">' +
+          '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleOnboard(' + i + ')" />' +
+          '<span>' + txt + '</span>' +
+        '</label>';
+      }).join("");
+    }
+
+    function toggleOnboard(i) {
+      const key = "agency_suite_onboard_v1";
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+      saved[i] = !saved[i];
+      localStorage.setItem(key, JSON.stringify(saved));
+      renderOnboarding();
+    }
+
+    function launchStorageKey() {
+      const c = (document.getElementById("launchClient").value.trim() || "default").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      return "agency_suite_launch_" + c;
+    }
+
+    function loadLaunchClient() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(launchStorageKey()) || "{}"); } catch (e) {}
+      let doneCount = 0;
+      document.getElementById("launchChecks").innerHTML = LAUNCH_STEPS.map(function (txt, i) {
+        const checked = !!saved[i];
+        if (checked) doneCount++;
+        return '<label class="check-row ' + (checked ? 'done' : '') + '">' +
+          '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleLaunch(' + i + ')" />' +
+          '<span>' + txt + '</span>' +
+        '</label>';
+      }).join("");
+      const pct = Math.round((doneCount / LAUNCH_STEPS.length) * 100);
+      document.getElementById("launchBar").style.width = pct + "%";
+    }
+
+    function toggleLaunch(i) {
+      const key = launchStorageKey();
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+      saved[i] = !saved[i];
+      localStorage.setItem(key, JSON.stringify(saved));
+      loadLaunchClient();
+    }
+
+    function resetLaunchClient() {
+      localStorage.removeItem(launchStorageKey());
+      loadLaunchClient();
+      showToast("Launch checklist reset");
+    }
+
+    renderProposal();
+    renderOnboarding();
+    loadLaunchClient();
+  </script>
+</body>
+</html>

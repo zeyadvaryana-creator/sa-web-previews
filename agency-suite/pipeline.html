@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Client Pipeline and Weekly Cash Tracker</title>
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    .deal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .deal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .deal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .stage-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      white-space: nowrap;
+    }
+    .stage-badge.paid { background: rgba(16,185,129,0.16); color: #34d399; }
+    .stage-badge.retainer { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .deal-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 8px 0 12px;
+      cursor: pointer;
+    }
+    .check-inline input { width: 18px; height: 18px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-btn" href="index.html">Home</a>
+      <div class="brand-title">Pipeline and Cash Tracker</div>
+    </div>
+    <button id="themeBtn" class="theme-btn" onclick="toggleSuiteTheme()">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Weekly Cash and Shared Deal Sheet</span>
+      <h1 style="margin-top:8px;">Client Pipeline and Cash Tracker</h1>
+      <p>Track every warm prospect, deposit collected, balance owed, active monthly retainer, and shared Capella team marketing pitch.</p>
+    </section>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-label">Deposits Collected</div>
+        <div class="stat-val" id="statDeposits">R0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Balances Owed</div>
+        <div class="stat-val" id="statOwed">R0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Monthly Retainers</div>
+        <div class="stat-val" id="statRetainers">R0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Pipeline Value</div>
+        <div class="stat-val" id="statPipeline">R0</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:14px;">Monthly Cash Target</strong>
+          <div class="muted" id="targetSummary">R0 collected of R35,000 target (0 percent)</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input id="targetInput" class="input" type="number" style="width:120px;padding:7px 10px;" value="35000" />
+          <button class="btn btn-sm btn-secondary" onclick="saveTarget()">Set</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="targetBar"></div></div>
+      <div class="btn-row">
+        <button class="btn btn-success btn-sm" onclick="copySharedSummary()">Copy Shared Deal Summary for WhatsApp</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportBackup()">Backup JSON</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('restoreFile').click()">Restore JSON</button>
+        <input id="restoreFile" type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h2 id="formHeading">Add Warm Lead or Deal</h2>
+      <input type="hidden" id="editId" value="" />
+      <div class="row-2">
+        <div class="field">
+          <label>Business Name</label>
+          <input id="fBiz" class="input" placeholder="Example: Sandton Smile Studio" />
+        </div>
+        <div class="field">
+          <label>Contact Person</label>
+          <input id="fContact" class="input" placeholder="Example: Dr Sarah Ndlovu" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Phone or WhatsApp</label>
+          <input id="fPhone" class="input" placeholder="Example: +27 82 555 0192" />
+        </div>
+        <div class="field">
+          <label>Stage</label>
+          <select id="fStage">
+            <option value="Warm">Warm</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Deposit Paid">Deposit Paid</option>
+            <option value="Building">Building</option>
+            <option value="Launched">Launched</option>
+            <option value="Retainer">Retainer</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Currency</label>
+          <select id="fCurrency">
+            <option value="ZAR">ZAR (R)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quoted Amount</label>
+          <input id="fAmount" class="input" type="number" value="3500" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Launch Date</label>
+          <input id="fLaunch" class="input" type="date" />
+        </div>
+        <div class="field">
+          <label>Monthly Retainer Amount (Optional)</label>
+          <input id="fRetainerAmt" class="input" type="number" value="0" />
+        </div>
+      </div>
+      <label class="check-inline">
+        <input id="fMarketing" type="checkbox" />
+        Needs Marketing Pitch (Unified Capella Team View)
+      </label>
+      <div class="field">
+        <label>Notes and Next Action</label>
+        <textarea id="fNotes" placeholder="Reply details, requested edits, or deposit status"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="saveDeal()">Save Deal</button>
+        <button class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="stageTabs">
+      <button class="tab-btn active" onclick="setFilter('All', this)">All Deals</button>
+      <button class="tab-btn" onclick="setFilter('Warm', this)">Warm</button>
+      <button class="tab-btn" onclick="setFilter('Proposal Sent', this)">Proposal Sent</button>
+      <button class="tab-btn" onclick="setFilter('Deposit Paid', this)">Deposit Paid</button>
+      <button class="tab-btn" onclick="setFilter('Building', this)">Building</button>
+      <button class="tab-btn" onclick="setFilter('Launched', this)">Launched</button>
+      <button class="tab-btn" onclick="setFilter('Retainer', this)">Retainer</button>
+      <button class="tab-btn" onclick="setFilter('Marketing', this)">Needs Marketing Pitch</button>
+    </div>
+
+    <div id="dealList"></div>
+  </main>
+
+  <script src="suite.js"></script>
+  <script>
+    const STORE_KEY = "agency_suite_pipeline_v1";
+    const TARGET_KEY = "agency_suite_cash_target_v1";
+    let deals = [];
+    let currentFilter = "All";
+
+    function sym(c) {
+      if (c === "USD") return "$";
+      if (c === "GBP") return "£";
+      if (c === "AED") return "AED ";
+      return "R";
+    }
+
+    function fmtMoney(val, cur) {
+      const n = Math.round(Number(val) || 0);
+      return sym(cur || "ZAR") + n.toLocaleString("en-ZA");
+    }
+
+    function toZarApprox(val, cur) {
+      const n = Number(val) || 0;
+      if (cur === "USD") return n * 18.5;
+      if (cur === "GBP") return n * 23.5;
+      if (cur === "AED") return n * 5.0;
+      return n;
+    }
+
+    function loadState() {
+      try {
+        deals = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+      } catch (e) { deals = []; }
+      const t = Number(localStorage.getItem(TARGET_KEY) || "35000");
+      document.getElementById("targetInput").value = t;
+      render();
+    }
+
+    function persist() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(deals));
+      render();
+    }
+
+    function saveTarget() {
+      const v = Math.max(1000, Number(document.getElementById("targetInput").value) || 35000);
+      localStorage.setItem(TARGET_KEY, String(v));
+      showToast("Monthly target updated");
+      render();
+    }
+
+    function saveDeal() {
+      const biz = document.getElementById("fBiz").value.trim();
+      if (!biz) { showToast("Enter a business name first"); return; }
+      const id = document.getElementById("editId").value || ("deal_" + Date.now());
+      const item = {
+        id: id,
+        biz: biz,
+        contact: document.getElementById("fContact").value.trim(),
+        phone: document.getElementById("fPhone").value.trim(),
+        stage: document.getElementById("fStage").value,
+        currency: document.getElementById("fCurrency").value,
+        amount: Number(document.getElementById("fAmount").value) || 0,
+        retainerAmt: Number(document.getElementById("fRetainerAmt").value) || 0,
+        launchDate: document.getElementById("fLaunch").value,
+        needsMarketing: document.getElementById("fMarketing").checked,
+        notes: document.getElementById("fNotes").value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      const idx = deals.findIndex(function (d) { return d.id === id; });
+      if (idx >= 0) deals[idx] = item;
+      else deals.unshift(item);
+      resetForm();
+      persist();
+      showToast("Deal saved");
+    }
+
+    function editDeal(id) {
+      const d = deals.find(function (x) { return x.id === id; });
+      if (!d) return;
+      document.getElementById("editId").value = d.id;
+      document.getElementById("fBiz").value = d.biz;
+      document.getElementById("fContact").value = d.contact || "";
+      document.getElementById("fPhone").value = d.phone || "";
+      document.getElementById("fStage").value = d.stage || "Warm";
+      document.getElementById("fCurrency").value = d.currency || "ZAR";
+      document.getElementById("fAmount").value = d.amount || 0;
+      document.getElementById("fRetainerAmt").value = d.retainerAmt || 0;
+      document.getElementById("fLaunch").value = d.launchDate || "";
+      document.getElementById("fMarketing").checked = !!d.needsMarketing;
+      document.getElementById("fNotes").value = d.notes || "";
+      document.getElementById("formHeading").textContent = "Edit Deal: " + d.biz;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteDeal(id) {
+      deals = deals.filter(function (x) { return x.id !== id; });
+      persist();
+      showToast("Deal removed");
+    }
+
+    function resetForm() {
+      document.getElementById("editId").value = "";
+      document.getElementById("fBiz").value = "";
+      document.getElementById("fContact").value = "";
+      document.getElementById("fPhone").value = "";
+      document.getElementById("fStage").value = "Warm";
+      document.getElementById("fCurrency").value = "ZAR";
+      document.getElementById("fAmount").value = "3500";
+      document.getElementById("fRetainerAmt").value = "0";
+      document.getElementById("fLaunch").value = "";
+      document.getElementById("fMarketing").checked = false;
+      document.getElementById("fNotes").value = "";
+      document.getElementById("formHeading").textContent = "Add Warm Lead or Deal";
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll("#stageTabs .tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      render();
+    }
+
+    function render() {
+      let depositsZar = 0;
+      let owedZar = 0;
+      let retainersZar = 0;
+      let pipelineZar = 0;
+
+      deals.forEach(function (d) {
+        const z = toZarApprox(d.amount, d.currency);
+        const r = toZarApprox(d.retainerAmt, d.currency);
+        pipelineZar += z;
+        if (d.stage === "Deposit Paid" || d.stage === "Building") {
+          depositsZar += z * 0.5;
+          owedZar += z * 0.5;
+        } else if (d.stage === "Launched" || d.stage === "Retainer") {
+          depositsZar += z;
+        }
+        if (d.stage === "Retainer") {
+          retainersZar += (r > 0 ? r : 1500);
+        }
+      });
+
+      const target = Math.max(1000, Number(localStorage.getItem(TARGET_KEY) || "35000"));
+      const pct = Math.min(100, Math.round((depositsZar / target) * 100));
+
+      document.getElementById("statDeposits").textContent = fmtMoney(depositsZar, "ZAR");
+      document.getElementById("statOwed").textContent = fmtMoney(owedZar, "ZAR");
+      document.getElementById("statRetainers").textContent = fmtMoney(retainersZar, "ZAR");
+      document.getElementById("statPipeline").textContent = fmtMoney(pipelineZar, "ZAR");
+      document.getElementById("targetSummary").textContent = fmtMoney(depositsZar, "ZAR") + " collected of " + fmtMoney(target, "ZAR") + " target (" + pct + " percent)";
+      document.getElementById("targetBar").style.width = pct + "%";
+
+      const list = deals.filter(function (d) {
+        if (currentFilter === "All") return true;
+        if (currentFilter === "Marketing") return !!d.needsMarketing;
+        return d.stage === currentFilter;
+      });
+
+      const box = document.getElementById("dealList");
+      if (!list.length) {
+        box.innerHTML = '<div class="card"><p class="muted" style="margin:0;">No deals in this view yet. Add your first warm lead above and it saves automatically on your phone.</p></div>';
+        return;
+      }
+
+      box.innerHTML = list.map(function (d) {
+        const cls = (d.stage === "Deposit Paid" || d.stage === "Launched") ? "paid" : (d.stage === "Retainer" ? "retainer" : "");
+        const mkt = d.needsMarketing ? '<span class="pill" style="margin-left:6px;">Needs Marketing Pitch</span>' : "";
+        const launch = d.launchDate ? "Launch: " + d.launchDate : "Launch date pending";
+        const notesHtml = d.notes ? '<div class="code-box" style="margin-top:8px;">' + escapeHtml(d.notes) + '</div>' : "";
+        return '<div class="deal-card">' +
+          '<div class="deal-head">' +
+            '<div><h3 class="deal-title">' + escapeHtml(d.biz) + '</h3>' +
+            '<div class="muted">' + escapeHtml(d.contact || "Owner") + (d.phone ? " | " + escapeHtml(d.phone) : "") + '</div></div>' +
+            '<span class="stage-badge ' + cls + '">' + escapeHtml(d.stage) + '</span>' +
+          '</div>' +
+          '<div class="deal-meta">' +
+            '<strong>' + fmtMoney(d.amount, d.currency) + '</strong>' +
+            '<span>50 percent deposit: ' + fmtMoney(d.amount * 0.5, d.currency) + '</span>' +
+            '<span>' + escapeHtml(launch) + '</span>' +
+            mkt +
+          '</div>' +
+          notesHtml +
+          '<div class="btn-row">' +
+            (d.phone ? '<button class="btn btn-success btn-sm" onclick="waDeal(\'' + d.id + '\')">WhatsApp</button>' : '') +
+            '<button class="btn btn-secondary btn-sm" onclick="editDeal(\'' + d.id + '\')">Edit</button>' +
+            '<button class="btn btn-danger btn-sm" onclick="deleteDeal(\'' + d.id + '\')">Delete</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+
+    function waDeal(id) {
+      const d = deals.find(function (x) { return x.id === id; });
+      if (!d || !d.phone) return;
+      const msg = "Hi " + (d.contact || d.biz) + ", quick check in from our Sandton studio team on your website project for " + d.biz + ".";
+      openWa(d.phone, msg);
+    }
+
+    function copySharedSummary() {
+      const lines = ["Shared Capella Team Deal Sheet", ""];
+      if (!deals.length) {
+        lines.push("No warm deals added yet.");
+      } else {
+        deals.forEach(function (d, i) {
+          const mkt = d.needsMarketing ? " [Needs Marketing Pitch]" : "";
+          lines.push((i + 1) + ". " + d.biz + " (" + d.stage + ") | " + fmtMoney(d.amount, d.currency) + mkt);
+          if (d.contact || d.phone) lines.push("   Contact: " + (d.contact || "Owner") + (d.phone ? " " + d.phone : ""));
+          if (d.notes) lines.push("   Notes: " + d.notes);
+        });
+      }
+      copyText(lines.join("\n"), "Shared deal summary copied for WhatsApp");
+    }
+
+    function exportBackup() {
+      const payload = { exportedAt: new Date().toISOString(), target: localStorage.getItem(TARGET_KEY) || "35000", deals: deals };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "agency-pipeline-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded");
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.deals)) {
+            deals = data.deals;
+            if (data.target) localStorage.setItem(TARGET_KEY, String(data.target));
+            persist();
+            showToast("Pipeline restored (" + deals.length + " deals)");
+          } else {
+            showToast("Invalid backup file");
+          }
+        } catch (e) {
+          showToast("Could not read backup file");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    loadState();
+  </script>
+</body>
+</html>

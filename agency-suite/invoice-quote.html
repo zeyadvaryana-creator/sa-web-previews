@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>10 Second PDF Quote and Invoice Generator</title>
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .line-item {
+      display: grid;
+      grid-template-columns: 1fr 110px 38px;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .doc-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-top: 18px;
+      border: 1px solid #cbd5e1;
+    }
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .doc-brand { font-size: 20px; font-weight: 800; color: #0f172a; }
+    .doc-sub { font-size: 12px; color: #475569; }
+    .doc-type { font-size: 24px; font-weight: 900; color: #1d4ed8; letter-spacing: 0.04em; text-align: right; }
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .doc-table th {
+      text-align: left;
+      background: #f1f5f9;
+      padding: 9px 10px;
+      border-bottom: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+    .doc-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .doc-table th:last-child, .doc-table td:last-child { text-align: right; }
+    .doc-totals {
+      margin-left: auto;
+      max-width: 280px;
+      font-size: 14px;
+    }
+    .doc-totals-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+    }
+    .doc-totals-row.bold {
+      font-weight: 800;
+      font-size: 16px;
+      border-top: 2px solid #0f172a;
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+    .doc-pay {
+      margin-top: 18px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .doc-sheet { border: none !important; margin: 0 !important; padding: 14mm !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <a class="back-btn" href="index.html">Home</a>
+      <div class="brand-title">PDF Quote and Invoice</div>
+    </div>
+    <button id="themeBtn" class="theme-btn" onclick="toggleSuiteTheme()">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <div class="no-print">
+      <section class="hero">
+        <span class="pill">10 Second Branded PDF</span>
+        <h1 style="margin-top:8px;">Quote and Invoice Generator</h1>
+        <p>Tap a package preset, type the client name, and save a clean branded PDF or send the summary straight on WhatsApp.</p>
+      </section>
+
+      <div class="card">
+        <div class="row-2">
+          <div class="field">
+            <label>Document Type</label>
+            <select id="docType" onchange="renderDoc()">
+              <option value="QUOTE">Quote</option>
+              <option value="INVOICE">Invoice</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Currency</label>
+            <select id="docCurrency" onchange="renderDoc()">
+              <option value="ZAR">ZAR (R)</option>
+              <option value="USD">USD ($)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="AED">AED</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Client Name</label>
+            <input id="cName" class="input" placeholder="Example: Dr Sarah Ndlovu" oninput="renderDoc()" />
+          </div>
+          <div class="field">
+            <label>Business Name</label>
+            <input id="cBiz" class="input" placeholder="Example: Sandton Smile Studio" oninput="renderDoc()" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Client Phone or WhatsApp</label>
+            <input id="cPhone" class="input" placeholder="Example: +27 82 555 0192" oninput="renderDoc()" />
+          </div>
+          <div class="field">
+            <label>Client Email</label>
+            <input id="cEmail" class="input" placeholder="Example: info@client.co.za" oninput="renderDoc()" />
+          </div>
+        </div>
+
+        <div class="section-label" style="margin-top:8px;">Package Presets (Tap to Add)</div>
+        <div class="preset-row">
+          <button class="btn btn-secondary btn-sm" onclick="addPreset('Base Website Build (5 to 7 Days Delivery)', 3500)">Base R3,500</button>
+          <button class="btn btn-secondary btn-sm" onclick="addPreset('Growth Website Build (Multi Page and Booking)', 4500)">Growth R4,500</button>
+          <button class="btn btn-secondary btn-sm" onclick="addPreset('Flagship Website Build (Full Custom Suite)', 5500)">Flagship R5,500</button>
+          <button class="btn btn-secondary btn-sm" onclick="addPreset('Optional Basic Custom App Build', 5000)">Custom App R5,000</button>
+          <button class="btn btn-secondary btn-sm" onclick="addPreset('Monthly Care, Hosting, and Updates Retainer', 1500)">Retainer R1,500</button>
+        </div>
+
+        <div class="section-label" style="margin-top:8px;">Line Items</div>
+        <div id="itemsWrap"></div>
+        <button class="btn btn-secondary btn-sm" onclick="addItem('', 0)">Add Custom Line Item</button>
+
+        <div class="section-label">Paystack and EFT Payment Details (Saved on Your Phone)</div>
+        <div class="field">
+          <textarea id="payBlock" placeholder="Paste your Paystack link and FNB EFT banking details here once and tap Save Payment Details" oninput="renderDoc()"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-sm" onclick="savePayDetails()">Save Payment Details</button>
+          <button class="btn" onclick="window.print()">Save or Print as PDF</button>
+          <button class="btn btn-success" onclick="sendDocWa()">Send Summary on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="doc-sheet" id="docSheet">
+      <div class="doc-head">
+        <div>
+          <div class="doc-brand">Sandton Digital Studio</div>
+          <div class="doc-sub">Websites, Custom Apps, and Growth Systems | Sandton, Johannesburg</div>
+          <div class="doc-sub">WhatsApp: 071 638 0714 (+27716380714)</div>
+        </div>
+        <div>
+          <div class="doc-type" id="outType">QUOTE</div>
+          <div class="doc-sub" id="outRef">Ref: SDS 2026</div>
+          <div class="doc-sub" id="outDate">Date: Today</div>
+        </div>
+      </div>
+
+      <div class="doc-grid">
+        <div>
+          <strong>Prepared For</strong><br />
+          <span id="outBiz">Client Business</span><br />
+          <span id="outClient">Client Name</span><br />
+          <span id="outContact">Contact details</span>
+        </div>
+        <div>
+          <strong>Project Terms</strong><br />
+          50 percent deposit upfront to start<br />
+          50 percent balance due on launch<br />
+          Delivery timeline: 5 to 7 days
+        </div>
+      </div>
+
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="outRows"></tbody>
+      </table>
+
+      <div class="doc-totals">
+        <div class="doc-totals-row"><span>Total</span><span id="outTotal">R3,500</span></div>
+        <div class="doc-totals-row bold"><span>50 Percent Deposit Due Now</span><span id="outDeposit">R1,750</span></div>
+        <div class="doc-totals-row"><span>50 Percent Balance on Launch</span><span id="outBalance">R1,750</span></div>
+      </div>
+
+      <div class="doc-pay" id="outPay"></div>
+    </section>
+  </main>
+
+  <script src="suite.js"></script>
+  <script>
+    const PAY_KEY = "agency_suite_pay_details_v1";
+    let items = [{ desc: "Base Website Build (5 to 7 Days Delivery)", price: 3500 }];
+
+    function sym(c) {
+      if (c === "USD") return "$";
+      if (c === "GBP") return "£";
+      if (c === "AED") return "AED ";
+      return "R";
+    }
+
+    function fmt(val, cur) {
+      return sym(cur) + Math.round(Number(val) || 0).toLocaleString("en-ZA");
+    }
+
+    function init() {
+      const savedPay = localStorage.getItem(PAY_KEY) || "Payment Methods: Paystack Card Link or EFT\nBank: FNB South Africa\nAccount Name: Add your account name here\nAccount Number: Add your account number here\nPaystack Link: Add your Paystack link here\nReference: Business Name";
+      document.getElementById("payBlock").value = savedPay;
+      const now = new Date();
+      document.getElementById("outDate").textContent = "Date: " + now.toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
+      document.getElementById("outRef").textContent = "Ref: SDS " + String(now.getTime()).slice(-5);
+      renderItems();
+      renderDoc();
+    }
+
+    function savePayDetails() {
+      localStorage.setItem(PAY_KEY, document.getElementById("payBlock").value);
+      showToast("Payment details saved on your phone");
+      renderDoc();
+    }
+
+    function addPreset(desc, price) {
+      items.push({ desc: desc, price: price });
+      renderItems();
+      renderDoc();
+      showToast("Added " + desc);
+    }
+
+    function addItem(desc, price) {
+      items.push({ desc: desc, price: price });
+      renderItems();
+      renderDoc();
+    }
+
+    function removeItem(i) {
+      items.splice(i, 1);
+      if (!items.length) items.push({ desc: "Base Website Build (5 to 7 Days Delivery)", price: 3500 });
+      renderItems();
+      renderDoc();
+    }
+
+    function updateItem(i, field, val) {
+      items[i][field] = field === "price" ? (Number(val) || 0) : val;
+      renderDoc();
+    }
+
+    function renderItems() {
+      const wrap = document.getElementById("itemsWrap");
+      wrap.innerHTML = items.map(function (it, i) {
+        return '<div class="line-item">' +
+          '<input class="input" value="' + escapeAttr(it.desc) + '" placeholder="Item description" oninput="updateItem(' + i + ', \'desc\', this.value)" />' +
+          '<input class="input" type="number" value="' + it.price + '" oninput="updateItem(' + i + ', \'price\', this.value)" />' +
+          '<button class="btn btn-danger btn-sm" onclick="removeItem(' + i + ')">X</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function escapeAttr(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function renderDoc() {
+      const cur = document.getElementById("docCurrency").value;
+      const type = document.getElementById("docType").value;
+      const name = document.getElementById("cName").value.trim() || "Client Name";
+      const biz = document.getElementById("cBiz").value.trim() || "Client Business";
+      const phone = document.getElementById("cPhone").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+
+      document.getElementById("outType").textContent = type;
+      document.getElementById("outBiz").textContent = biz;
+      document.getElementById("outClient").textContent = name;
+      document.getElementById("outContact").textContent = [phone, email].filter(Boolean).join(" | ") || "Direct WhatsApp: 071 638 0714";
+
+      let total = 0;
+      document.getElementById("outRows").innerHTML = items.map(function (it) {
+        const p = Number(it.price) || 0;
+        total += p;
+        return '<tr><td>' + escapeAttr(it.desc || "Website Service") + '</td><td>' + fmt(p, cur) + '</td></tr>';
+      }).join("");
+
+      const dep = total * 0.5;
+      document.getElementById("outTotal").textContent = fmt(total, cur);
+      document.getElementById("outDeposit").textContent = fmt(dep, cur);
+      document.getElementById("outBalance").textContent = fmt(total - dep, cur);
+      document.getElementById("outPay").textContent = document.getElementById("payBlock").value;
+    }
+
+    function sendDocWa() {
+      const cur = document.getElementById("docCurrency").value;
+      const type = document.getElementById("docType").value;
+      const biz = document.getElementById("cBiz").value.trim() || "your business";
+      const name = document.getElementById("cName").value.trim() || "there";
+      const phone = document.getElementById("cPhone").value.trim() || "+27716380714";
+      let total = 0;
+      const lines = items.map(function (it) {
+        const p = Number(it.price) || 0;
+        total += p;
+        return "• " + (it.desc || "Website Service") + ": " + fmt(p, cur);
+      });
+      const msg = "Hi " + name + ", here is your " + type.toLowerCase() + " summary for " + biz + ":\n\n" +
+        lines.join("\n") + "\n\n" +
+        "Total: " + fmt(total, cur) + "\n" +
+        "50 percent deposit to start: " + fmt(total * 0.5, cur) + "\n" +
+        "50 percent balance on launch: " + fmt(total * 0.5, cur) + "\n" +
+        "Delivery: 5 to 7 days.\n\n" +
+        document.getElementById("payBlock").value;
+      openWa(phone, msg);
+    }
+
+    init();
+  </script>
+</body>
+</html>

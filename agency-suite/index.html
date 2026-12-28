@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mobile Agency Command Suite</title>
+  <link rel="stylesheet" href="suite.css" />
+  <style>
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .tool-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tool-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tool-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--tag-bg); color: var(--tag-text);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; flex-shrink: 0;
+    }
+    .tool-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .tool-desc { font-size: 13px; color: var(--muted); margin: 0; }
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 680px) {
+      .quick-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+    .quick-link {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+    .quick-link span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .quick-link.primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    .quick-link.primary span { color: rgba(255,255,255,0.85); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-title">Agency Command Suite</div>
+    </div>
+    <button id="themeBtn" class="theme-btn" onclick="toggleSuiteTheme()">Light Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Sandton Digital Studio</span>
+      <h1 style="margin-top:10px;">Mobile Agency Command Suite</h1>
+      <p>Run outreach, warm deals, PDF quotes, portfolio previews, WhatsApp follow ups, onboarding, and sales scripts straight from your phone.</p>
+    </section>
+
+    <div class="section-label">Core Daily Hubs</div>
+    <div class="quick-strip">
+      <a class="quick-link primary" href="../hub-master-combined/?tab=notsent">
+        Not Sent List
+        <span>Untouched leads ready now</span>
+      </a>
+      <a class="quick-link" href="../hub-master-combined/">
+        Master Hub
+        <span>Full outreach scoreboard</span>
+      </a>
+      <a class="quick-link" href="../close-kit/">
+        Close Kit
+        <span>Quick replies and deposit</span>
+      </a>
+      <a class="quick-link" href="../agency-toolkit/">
+        100 Skills and Tools
+        <span>Playbooks and calculators</span>
+      </a>
+    </div>
+
+    <div class="section-label">Command Suite Tools</div>
+    <div class="grid grid-2">
+      <a class="tool-card" href="pipeline.html">
+        <div class="tool-top">
+          <div class="tool-icon">01</div>
+          <span class="pill">Cash and Deals</span>
+        </div>
+        <h2 class="tool-title">Client Pipeline and Weekly Cash Tracker</h2>
+        <p class="tool-desc">Track warm leads, quoted values, deposits paid, balances owed, monthly retainers, shared Capella team deal summaries, and instant JSON backup.</p>
+      </a>
+
+      <a class="tool-card" href="invoice-quote.html">
+        <div class="tool-top">
+          <div class="tool-icon">02</div>
+          <span class="pill">10 Second PDF</span>
+        </div>
+        <h2 class="tool-title">Branded PDF Quote and Invoice Generator</h2>
+        <p class="tool-desc">Pick Base R3,500, Growth R4,500, Flagship R5,500, Custom App R5,000, or Retainer R1,500 with automatic 50 percent deposit math and print ready PDF.</p>
+      </a>
+
+      <a class="tool-card" href="portfolio.html">
+        <div class="tool-top">
+          <div class="tool-icon">03</div>
+          <span class="pill">12 Live Sites</span>
+        </div>
+        <h2 class="tool-title">Live Portfolio Showcase</h2>
+        <p class="tool-desc">Browse 12 verified bespoke preview websites across high ticket niches with a live Phone and Desktop Frame viewer and one tap copy links.</p>
+      </a>
+
+      <a class="tool-card" href="bot-demo.html">
+        <div class="tool-top">
+          <div class="tool-icon">04</div>
+          <span class="pill">Retainer Upsell</span>
+        </div>
+        <h2 class="tool-title">Interactive WhatsApp Booking Bot Demo</h2>
+        <p class="tool-desc">Live mobile chat simulator prospects can test on their own phone for clinics, salons, restaurants, dentists, and car detailing.</p>
+      </a>
+
+      <a class="tool-card" href="wa-followups.html">
+        <div class="tool-top">
+          <div class="tool-icon">05</div>
+          <span class="pill">2 Tap Outreach</span>
+        </div>
+        <h2 class="tool-title">WhatsApp Follow Up Hub</h2>
+        <p class="tool-desc">Every emailed business with a verified phone number ready for a two tap WhatsApp nudge linking straight to their custom website preview.</p>
+      </a>
+
+      <a class="tool-card" href="proposals-onboarding.html">
+        <div class="tool-top">
+          <div class="tool-icon">06</div>
+          <span class="pill">Close to Launch</span>
+        </div>
+        <h2 class="tool-title">Proposals, Onboarding, and 5 to 7 Day Launch</h2>
+        <p class="tool-desc">Build a 60 second personalised proposal, copy the client onboarding checklist, and run the interactive 5 to 7 day launch tracker per client.</p>
+      </a>
+
+      <a class="tool-card" href="sales-weapons.html">
+        <div class="tool-top">
+          <div class="tool-icon">07</div>
+          <span class="pill">Scripts and Domain</span>
+        </div>
+        <h2 class="tool-title">Sales Weapons, Battle Cards, and Domain Check</h2>
+        <p class="tool-desc">Top 10 niche battle cards, instant objection switcher, 20 second voice note script, review and case study templates, LinkedIn DMs, and domain check.</p>
+      </a>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3>Standard Agency Pricing Reference</h3>
+      <p class="muted" style="margin:0;">Base website R3,500 once off. Growth website R4,500 once off. Flagship website R5,500 once off. Optional basic custom app R5,000 once off. Terms: 50 percent deposit upfront and 50 percent on launch. Delivery: 5 to 7 days. Direct WhatsApp: 071 638 0714.</p>
+    </div>
+  </main>
+
+  <script src="suite.js"></script>
+</body>
+</html>
