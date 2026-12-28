@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Close Kit | One Tap Sales Replies</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1c2230;
+      --border: #262e40;
+      --text: #f3f5f9;
+      --muted: #98a2b3;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --tag-bg: rgba(59, 130, 246, 0.14);
+      --tag-text: #93c5fd;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #059669;
+      --tag-bg: rgba(37, 99, 235, 0.1);
+      --tag-text: #1d4ed8;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 0 0 88px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .jump-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .jump-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .script-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+      margin: 12px 0 14px;
+    }
+    .copy-btn {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .copy-btn:active { transform: scale(0.98); }
+    .copy-btn.copied { background: var(--success); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--success);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Close Kit</h1>
+        <p>7 one tap replies for phone Chrome and WhatsApp</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">Light mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="jump-pills" id="jumpPills"></nav>
+    <section id="cards"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const TEMPLATES = [
+  {
+    "id": "price",
+    "tag": "Quick Reply 1",
+    "title": "Asking for price",
+    "subtitle": "Fast pricing breakdown for website and optional app",
+    "text": "Hi there,\n\nOur websites start at R3,500 once off for a clean business site, or R4,500 to R5,500 for larger builds with extra pages and custom features. That includes connecting your domain, mobile setup, and your WhatsApp enquiry button.\n\nIf you ever want a basic custom app for bookings or client updates as well, that is an optional R5,000 once off.\n\nWe work on a 50 percent deposit to start your edits and the remaining 50 percent only once your site is live and you are happy with it.\n\nLet me know if you want to tweak anything on the preview and we can get started."
+  },
+  {
+    "id": "timeline",
+    "tag": "Quick Reply 2",
+    "title": "How long does it take",
+    "subtitle": "5 to 7 day turnaround from deposit to launch",
+    "text": "Hi there,\n\nFrom the day the deposit comes through, we take 5 to 7 days to customise everything with your exact wording, photos, logo, and services, then launch it live on your domain.\n\nMobile layout, speed setup, and your direct WhatsApp chat button are all included so new customers can reach you straight from their phones on day one.\n\nIf you send over any changes you want made to the preview, I can map out your launch date today."
+  },
+  {
+    "id": "more-info",
+    "tag": "Quick Reply 3",
+    "title": "Send more info",
+    "subtitle": "Short breakdown plus 10 minute walkthrough offer",
+    "text": "Hi there,\n\nHappy to share a quick breakdown. We already built your live preview so you can see the exact design, colours, and mobile layout upfront before paying a cent.\n\nOnce you approve the direction, we update your copy and photos, link your domain and business email, add a direct WhatsApp enquiry button, and launch it within 5 to 7 days. Websites start at R3,500 once off with a 50 percent deposit to begin.\n\nI can send you a quick 10 minute WhatsApp voice note walking through everything, or we can jump on a short Zoom walkthrough whenever suits you best. Which is easier for you?"
+  },
+  {
+    "id": "deposit",
+    "tag": "Closing",
+    "title": "50 percent deposit script",
+    "subtitle": "Friendly Paystack or EFT request before custom edits",
+    "text": "Awesome, really excited to get this live for you!\n\nTo lock in your slot and start the custom edits right away, we just take the 50 percent deposit upfront, and the balance is only due once your finished website is live and approved.\n\nI can send over a quick Paystack card link or our FNB EFT banking details, whichever you prefer. Once that reflects, I will start on your updates straight away and send your first revised link within 48 hours."
+  },
+  {
+    "id": "retainer",
+    "tag": "Upsell",
+    "title": "Post launch monthly retainer",
+    "subtitle": "Hosting, updates, WhatsApp booking bot, Google Maps",
+    "text": "Your new site is looking great live!\n\nMost of our clients keep us on a simple monthly care and growth plan after launch so they never have to touch tech again. We handle your hosting, monthly text and photo updates, a WhatsApp booking bot that answers enquiries automatically, and ongoing Google Maps ranking work so more local customers find you first.\n\nWant me to send over the simple monthly options so you can pick whichever fits your goals best?"
+  },
+  {
+    "id": "referral",
+    "tag": "Referrals",
+    "title": "Client referral ask",
+    "subtitle": "One free month of support or equal credit off next job",
+    "text": "So glad you are happy with how everything turned out!\n\nQuick favour while it is fresh: do you know one or two other business owners who could use a fresh website or more local enquiries?\n\nFor every referral you introduce who becomes a paying client, we give you one full free month of support on your plan, or an equal credit straight off your next upgrade with us. Just share my number or drop us in a quick WhatsApp group together."
+  },
+  {
+    "id": "team-pitch",
+    "tag": "Full Agency",
+    "title": "Unified team pitch",
+    "subtitle": "Website, app, automation, and ongoing marketing together",
+    "text": "Hi there,\n\nWe operate as one unified digital team so you do not have to juggle a separate web developer and marketing agency. We handle the full technical side including your custom website, optional booking app, and WhatsApp automation, plus ongoing social media, paid ads, branding, and Google review growth to bring new clients straight to your door.\n\nYou can see our full service breakdown here:\nhttps://zeyadvaryana-creator.github.io/sa-web-previews/capella-digital/\n\nIf you like what we put together in your preview, we would love to have a call this week and walk through a few simple ideas to grow your enquiries."
+  }
+];
+
+    const cardsEl = document.getElementById("cards");
+    const pillsEl = document.getElementById("jumpPills");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg || "Copied!";
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, btn) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        showToast("Copied!");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1600);
+      } catch (e) {
+        showToast("Tap and hold to copy");
+      }
+    }
+
+    TEMPLATES.forEach((item) => {
+      const pill = document.createElement("a");
+      pill.className = "pill";
+      pill.href = "#card-" + item.id;
+      pill.textContent = item.title;
+      pillsEl.appendChild(pill);
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.id = "card-" + item.id;
+      card.style.marginBottom = "14px";
+
+      const head = document.createElement("div");
+      head.className = "card-head";
+
+      const left = document.createElement("div");
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = item.tag;
+      const h2 = document.createElement("h2");
+      h2.textContent = item.title;
+      const sub = document.createElement("p");
+      sub.className = "subtitle";
+      sub.textContent = item.subtitle;
+      left.append(tag, h2, sub);
+      head.appendChild(left);
+
+      const box = document.createElement("div");
+      box.className = "script-box";
+      box.textContent = item.text;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = "Copy " + item.title;
+      btn.addEventListener("click", () => copyText(item.text, btn));
+
+      card.append(head, box, btn);
+      cardsEl.appendChild(card);
+    });
+
+    const toggle = document.getElementById("themeToggle");
+    const saved = localStorage.getItem("closeKitTheme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.setAttribute("data-theme", saved);
+      toggle.textContent = saved === "dark" ? "Light mode" : "Dark mode";
+    }
+    toggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("closeKitTheme", next);
+      toggle.textContent = next === "dark" ? "Light mode" : "Dark mode";
+    });
+  </script>
+</body>
+</html>
