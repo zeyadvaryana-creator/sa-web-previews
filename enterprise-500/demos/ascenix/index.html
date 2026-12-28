@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ascenix | Corporate Digital and AI Preview</title>
+<style>
+:root {
+  --primary: #c80000;
+  --accent: #ed502f;
+  --primary-rgb: 200,0,0;
+  --accent-rgb: 237,80,47;
+  --bg: #0b0e14;
+  --surface: #131822;
+  --surface2: #1b2230;
+  --border: rgba(255,255,255,0.09);
+  --text: #f5f7fa;
+  --muted: #9aa4b5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-bottom: 84px;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(11,14,20,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.brand-dot {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px;
+  box-shadow: 0 6px 18px rgba(var(--primary-rgb),0.4);
+}
+.pill {
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(var(--accent-rgb),0.16); color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb),0.35);
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px; }
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: 24px; padding: 38px 28px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(var(--accent-rgb),0.26), transparent 48%),
+    radial-gradient(circle at 12% 90%, rgba(var(--primary-rgb),0.35), transparent 55%),
+    linear-gradient(145deg, #121824, #0d1119);
+  border: 1px solid var(--border);
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding: 26px 18px; }
+}
+.eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+  background: rgba(var(--accent-rgb),0.12); border: 1px solid rgba(var(--accent-rgb),0.28);
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+}
+h1 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.14; margin-bottom: 14px; letter-spacing: -0.02em; }
+.lead { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; max-width: 560px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 14px;
+  text-decoration: none; cursor: pointer; border: none; transition: transform .15s, opacity .15s;
+}
+.btn:hover { transform: translateY(-1px); opacity: .95; }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: 0 10px 24px rgba(var(--primary-rgb),0.32); }
+.btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.metric { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+.m-val { font-size: 20px; font-weight: 800; color: var(--accent); }
+.m-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+/* Interactive WhatsApp AI Bot Phone */
+.phone-frame {
+  background: #0e141a; border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 26px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+}
+.wa-head {
+  background: linear-gradient(135deg, var(--primary), #0e3b2f);
+  padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+}
+.wa-av {
+  width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.18);
+  display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 14px;
+}
+.wa-title { font-size: 14px; font-weight: 700; color: #fff; }
+.wa-sub { font-size: 11px; color: rgba(255,255,255,0.8); }
+.wa-body {
+  padding: 14px; min-height: 225px; max-height: 290px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  background: #0b141a;
+}
+.msg {
+  max-width: 88%; padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45;
+}
+.msg.bot { background: #1d2830; color: #edf2f7; align-self: flex-start; border-top-left-radius: 4px; }
+.msg.user { background: #145c44; color: #fff; align-self: flex-end; border-top-right-radius: 4px; }
+.wa-chips {
+  padding: 10px 12px 14px; background: #111b21; border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; flex-wrap: wrap; gap: 7px;
+}
+.chip {
+  background: rgba(var(--accent-rgb),0.16); color: #fff;
+  border: 1px solid rgba(var(--accent-rgb),0.45);
+  border-radius: 999px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.chip:hover { background: var(--accent); color: #0b0e14; }
+
+/* Sections */
+.sec { margin-top: 34px; }
+.sec-h { font-size: 22px; margin-bottom: 6px; }
+.sec-sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
+.mod-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 20px;
+}
+.mod-num {
+  font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 8px;
+}
+.mod-card h3 { font-size: 16px; margin-bottom: 8px; }
+.mod-card p { font-size: 13.5px; color: var(--muted); }
+
+/* Executive Portal Preview Tabs */
+.portal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+}
+.ptabs {
+  display: flex; gap: 6px; padding: 12px; background: var(--surface2); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.ptab {
+  background: transparent; color: var(--muted); border: 1px solid transparent;
+  padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ptab.active { background: rgba(var(--primary-rgb),0.32); color: #fff; border-color: rgba(var(--accent-rgb),0.45); }
+.ppanel { padding: 22px; display: none; }
+.ppanel.active { display: block; }
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+@media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+.kpi { background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+.kpi b { display: block; font-size: 18px; color: var(--accent); }
+.kpi span { font-size: 12px; color: var(--muted); }
+
+/* Investment box */
+.invest {
+  margin-top: 34px; border-radius: 20px; padding: 26px;
+  background: linear-gradient(135deg, rgba(var(--primary-rgb),0.22), rgba(var(--accent-rgb),0.14));
+  border: 1px solid rgba(var(--accent-rgb),0.35);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+}
+.invest h2 { font-size: 20px; margin-bottom: 6px; }
+.invest p { color: var(--muted); font-size: 14px; max-width: 620px; }
+
+/* Floating Sandton WhatsApp Bar */
+.float-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: rgba(11,14,20,0.96); backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(var(--accent-rgb),0.4);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.float-txt { font-size: 12.5px; color: #e2e8f0; }
+.float-txt b { color: var(--accent); }
+.wa-cta {
+  background: #1faa59; color: #fff; text-decoration: none;
+  padding: 9px 15px; border-radius: 999px; font-weight: 700; font-size: 13px;
+  white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-dot">A</div>
+    <div>Ascenix</div>
+  </div>
+  <div class="pill">Corporate Enterprise Group</div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Custom Corporate Concept for Ascenix in Singapore</div>
+      <h1>Executive Digital Platform and WhatsApp AI Client Desk</h1>
+      <p class="lead">Built in your brand colours to show how Ascenix can turn mobile visitors into booked clients and automated corporate quotes using a modern web platform and a 24 hour WhatsApp AI assistant.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/27716380714?text=Hi%20Capella%20Digital%20Marketing%2C%20I%20just%20viewed%20the%20corporate%20preview%20built%20for%20Ascenix%20and%20would%20love%20to%20discuss%20a%20custom%20build." target="_blank" rel="noopener">Book a 15 Minute Walkthrough</a>
+        <a class="btn btn-ghost" href="#portal">Explore Executive Portal</a>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="m-val">3.2x</div>
+          <div class="m-lbl">Faster lead response</div>
+        </div>
+        <div class="metric">
+          <div class="m-val">50%</div>
+          <div class="m-lbl">Less manual admin</div>
+        </div>
+        <div class="metric">
+          <div class="m-val">24/7</div>
+          <div class="m-lbl">Enterprise AI coverage</div>
+        </div></div>
+    </div>
+
+    <div class="phone-frame" aria-label="Interactive WhatsApp AI Bot Demo">
+      <div class="wa-head">
+        <div class="wa-av">A</div>
+        <div>
+          <div class="wa-title">Enterprise Client AI</div>
+          <div class="wa-sub">Online now | Tap a button below to test live</div>
+        </div>
+      </div>
+      <div class="wa-body" id="waBody">
+        <div class="msg bot">Welcome to Ascenix in Singapore. I can connect you with our corporate sales team, share our service capabilities, or schedule an executive briefing.</div>
+      </div>
+      <div class="wa-chips" id="waChips"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2 class="sec-h">Tailored Digital Architecture for Ascenix</h2>
+    <p class="sec-sub">Delivered by Capella Digital Marketing in Sandown, Sandton as one unified websites, custom apps, AI bots, and digital growth team.</p>
+    <div class="grid3">
+        <div class="mod-card">
+          <div class="mod-num">01</div>
+          <h3>Executive Brand and Web Rebuild</h3>
+          <p>Fast, modern corporate web architecture built to convert enterprise buyers on desktop and mobile.</p>
+        </div>
+        <div class="mod-card">
+          <div class="mod-num">02</div>
+          <h3>WhatsApp AI Lead and Support Automation</h3>
+          <p>Instant 24 hour client qualification, FAQ handling, and CRM routing across departments.</p>
+        </div>
+        <div class="mod-card">
+          <div class="mod-num">03</div>
+          <h3>Custom Web App and Client Portal</h3>
+          <p>Tailored quote calculators, onboarding workflows, and live reporting dashboards.</p>
+        </div></div>
+  </section>
+
+  <section class="sec" id="portal">
+    <h2 class="sec-h">Interactive Executive Portal Concept</h2>
+    <p class="sec-sub">Switch tabs below to preview how your management team tracks incoming leads, automated quotes, and branch performance.</p>
+    <div class="portal">
+      <div class="ptabs">
+        <button class="ptab active" onclick="showTab(0,this)">Live Client Pipeline</button>
+        <button class="ptab" onclick="showTab(1,this)">Automated Quote Engine</button>
+        <button class="ptab" onclick="showTab(2,this)">Multi Branch Oversight</button>
+      </div>
+      <div class="ppanel active" id="p0">
+        <h3>Real Time Corporate Lead Capture</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Every website enquiry and WhatsApp conversation for Ascenix is qualified, logged, and routed to the right team member in under 60 seconds.</p>
+        <div class="kpi-row">
+          <div class="kpi"><b>Under 60 sec</b><span>First response on WhatsApp</span></div>
+          <div class="kpi"><b>Zero missed leads</b><span>After hours and weekend coverage</span></div>
+          <div class="kpi"><b>Direct CRM sync</b><span>Clean handover to your sales team</span></div>
+        </div>
+      </div>
+      <div class="ppanel" id="p1">
+        <h3>Instant Proposals and Bookings</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">Clients select their exact requirements on mobile, receive a branded summary immediately, and book a call or pay a deposit without waiting days for email replies.</p>
+        <div class="kpi-row">
+          <div class="kpi"><b>Branded PDFs</b><span>Instant quote and scope summary</span></div>
+          <div class="kpi"><b>Automated follow ups</b><span>Polite reminders on day 2 and day 5</span></div>
+          <div class="kpi"><b>Higher close rate</b><span>Speed wins corporate decisions</span></div>
+        </div>
+      </div>
+      <div class="ppanel" id="p2">
+        <h3>Unified Group Visibility</h3>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:6px;">One executive dashboard for Ascenix across Singapore and every regional branch, tracking enquiries, bookings, response times, and digital ROI.</p>
+        <div class="kpi-row">
+          <div class="kpi"><b>Branch comparison</b><span>See top performing locations live</span></div>
+          <div class="kpi"><b>Weekly executive digest</b><span>Clear numbers without spreadsheets</span></div>
+          <div class="kpi"><b>Built to scale</b><span>Add new branches or services anytime</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="invest">
+    <div>
+      <h2>Corporate Builds from USD 1,500 to USD 4,500+</h2>
+      <p>Custom web platforms, WhatsApp AI booking and customer support bots, automated quote workflows, and full digital rebuilds delivered in 2 to 4 weeks by Capella Digital Marketing. We would love to have a call and walk you through how this fits Ascenix.</p>
+    </div>
+    <a class="btn btn-primary" href="https://wa.me/27716380714?text=Hi%20Capella%20Digital%20Marketing%2C%20I%20just%20viewed%20the%20corporate%20preview%20built%20for%20Ascenix%20and%20would%20love%20to%20discuss%20a%20custom%20build." target="_blank" rel="noopener">Chat on WhatsApp Now</a>
+  </section>
+</div>
+
+<div class="float-bar">
+  <div class="float-txt">Custom corporate preview built for <b>Ascenix</b> by Capella Digital Marketing, Sandton</div>
+  <a class="wa-cta" href="https://wa.me/27716380714?text=Hi%20Capella%20Digital%20Marketing%2C%20I%20just%20viewed%20the%20corporate%20preview%20built%20for%20Ascenix%20and%20would%20love%20to%20discuss%20a%20custom%20build." target="_blank" rel="noopener">WhatsApp Our Sandton Team</a>
+</div>
+
+<script>
+const PROMPTS = [{"q": "Book an executive briefing", "a": "Tell me which division you need in Singapore and I will coordinate a 20 minute briefing with our account director."}, {"q": "Request corporate capability pack", "a": "I can send our latest company profile, case credentials, and service overview immediately."}, {"q": "Existing client support", "a": "Log a support or account query here and receive an instant reference number and SLA timeline."}];
+const waBody = document.getElementById("waBody");
+const waChips = document.getElementById("waChips");
+
+PROMPTS.forEach((p) => {
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.textContent = p.q;
+  b.onclick = () => {
+    const u = document.createElement("div");
+    u.className = "msg user";
+    u.textContent = p.q;
+    waBody.appendChild(u);
+    waBody.scrollTop = waBody.scrollHeight;
+    setTimeout(() => {
+      const r = document.createElement("div");
+      r.className = "msg bot";
+      r.textContent = p.a;
+      waBody.appendChild(r);
+      waBody.scrollTop = waBody.scrollHeight;
+    }, 260);
+  };
+  waChips.appendChild(b);
+});
+
+function showTab(idx, btn) {
+  document.querySelectorAll(".ptab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll(".ppanel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("p" + idx).classList.add("active");
+}
+</script>
+</body>
+</html>
