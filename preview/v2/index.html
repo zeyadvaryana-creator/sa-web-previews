@@ -534,16 +534,32 @@ async function boot(){
       render(map[k], {}, k);
       return;
     }
+    let v2x={};
+    try{ v2x=await loadJson("extra.json"); }catch(e){}
     const bucket=fnv1a(slug)%10;
-    const map=await loadJson(base+"data-"+bucket+".json");
-    const item=map[slug];
-    if(!item) throw new Error("unknown");
-    let extra={};
+    let item=null;
     try{
-      const xb=fnv1a(slug)%20;
-      const xm=await loadJson(base+"x/x-"+xb+".json");
-      extra=xm[slug]||{};
+      const map=await loadJson(base+"data-"+bucket+".json");
+      item=map[slug]||null;
     }catch(e){}
+    let extra={};
+    const own=(v2x.leads||{})[slug];
+    if(!item && own){ item=own.b; extra=Object.assign({}, own.x||{}); }
+    else if(item){
+      try{
+        const xb=fnv1a(slug)%20;
+        const xm=await loadJson(base+"x/x-"+xb+".json");
+        extra=xm[slug]||{};
+      }catch(e){}
+      const ov=(v2x.overrides||{})[slug];
+      if(ov){
+        item=Object.assign({}, item);
+        if(ov.n) item.n=ov.n;
+        if(ov.ph) item.ph=ov.ph;
+        if(ov.svc) extra=Object.assign({}, extra, {svc:ov.svc});
+      }
+    }
+    if(!item) throw new Error("unknown");
     render(item, extra, slug);
   }catch(e){
     document.getElementById("app").innerHTML='<div class="loading"><div><h1>Preview link not found</h1><p>This preview link may have a typo. Message Capella Digital Marketing on WhatsApp and we will send the right link.</p><p style="margin-top:16px"><a class="btn btn-main" href="https://wa.me/27716380714">Message Capella Digital Marketing</a></p></div></div>';

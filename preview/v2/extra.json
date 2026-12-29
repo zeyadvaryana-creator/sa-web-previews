@@ -1,0 +1,1294 @@
+{
+ "leads": {
+  "little-scotia": {
+   "b": {
+    "n": "Little Scotia",
+    "c": "Hotel and accommodation",
+    "city": "Rondebosch",
+    "co": "South Africa",
+    "ph": "+27 21 689 4852",
+    "em": "info@scotia.co.za",
+    "ig": "littlescotiagh",
+    "fb": "LittleScotiaUrbanHotel",
+    "li": "",
+    "si": "no_mobile"
+   },
+   "x": {
+    "p": "#7a6748",
+    "a": "#99815a",
+    "pd": "#605139",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f6f3ef",
+    "realColour": 1,
+    "logo": "assets/logos/little-scotia.webp",
+    "photo": "assets/photos/little-scotia.jpg",
+    "before": "assets/before/little-scotia.jpg",
+    "svc": [
+     "Guest Accommodation",
+     "Sports Groups"
+    ]
+   }
+  },
+  "hana": {
+   "b": {
+    "n": "Hana",
+    "c": "Hair salon",
+    "city": "Mayfair and Marylebone",
+    "co": "United Kingdom",
+    "ph": "+44(0)20 8075 5574",
+    "em": "mayfair@hanasalon.co.uk",
+    "ig": "hanasalonmayfair",
+    "fb": "",
+    "li": "",
+    "si": "no_ssl"
+   },
+   "x": {
+    "p": "#764a38",
+    "a": "#694438",
+    "pd": "#5a392b",
+    "onp": "#ffffff",
+    "ona": "#ffffff",
+    "soft": "#f7f0ee",
+    "realColour": 1,
+    "logo": "assets/logos/hana.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/hana.jpg",
+    "before": "assets/before/hana.jpg",
+    "svc": [
+     "Ladies Cut and Blow Dry",
+     "Gents Cut and Blow Dry",
+     "Shampoo and Blow Dry",
+     "Full Head Colour",
+     "Japanese Hair Manicure"
+    ]
+   }
+  },
+  "michael-charalambous": {
+   "b": {
+    "n": "Michael Charalambous",
+    "c": "Hair salon",
+    "city": "Kensington and Chelsea",
+    "co": "United Kingdom",
+    "ph": "+44 (0)207 408 1489",
+    "em": "info@nyumbasalon.com",
+    "ig": "nyumbasalon",
+    "fb": "",
+    "li": "",
+    "si": "no_https"
+   },
+   "x": {
+    "p": "#1c1c1c",
+    "a": "#625c54",
+    "pd": "#141414",
+    "onp": "#ffffff",
+    "ona": "#ffffff",
+    "soft": "#f2f2f2",
+    "realColour": 1,
+    "logo": "assets/logos/michael-charalambous.webp",
+    "before": "assets/before/michael-charalambous.jpg",
+    "svc": [
+     "Hair Cutting, Styling and Colouring",
+     "Barbering",
+     "Bridal",
+     "Make Up",
+     "Hands, Feet and Nail Care",
+     "Holistic Therapy"
+    ]
+   }
+  },
+  "jason-berchowitz-architect": {
+   "b": {
+    "n": "Jason Berchowitz Architect",
+    "c": "Architecture studio",
+    "city": "Sandton",
+    "co": "South Africa",
+    "ph": "011 786 6833",
+    "em": "jason@jb-architects.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "no_mobile"
+   },
+   "x": {
+    "p": "#492b05",
+    "a": "#dd963c",
+    "pd": "#261603",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f7f3ee",
+    "realColour": 1,
+    "logo": "assets/logos/jason-berchowitz-architect.webp",
+    "before": "assets/before/jason-berchowitz-architect.jpg",
+    "svc": [
+     "Residential",
+     "Public and Religious",
+     "Corporate Commercial",
+     "Alterations and Additions",
+     "Developments",
+     "Urban Renewal"
+    ]
+   }
+  },
+  "lr-service-center": {
+   "b": {
+    "n": "LR Service Center",
+    "c": "Motor business",
+    "city": "Constantia and Claremont",
+    "co": "South Africa",
+    "ph": "021 705 0474",
+    "em": "workshop.sf@lrservicecentre.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "not_mobile"
+   },
+   "x": {
+    "p": "#25443c",
+    "a": "#213e37",
+    "pd": "#172a25",
+    "onp": "#ffffff",
+    "ona": "#ffffff",
+    "soft": "#eef6f4",
+    "realColour": 1,
+    "logo": "assets/logos/lr-service-center.webp",
+    "photo": "assets/photos/lr-service-center.jpg",
+    "before": "assets/before/lr-service-center.jpg",
+    "svc": [
+     "Defender Spares",
+     "Discovery Spares",
+     "Freelander Spares",
+     "Range Rover Spares",
+     "Series 1 to 3 Spares"
+    ]
+   }
+  },
+  "macleay-optics": {
+   "b": {
+    "n": "Macleay Optics",
+    "c": "Optometry",
+    "city": "Sydney Eastern Suburbs",
+    "co": "Australia",
+    "ph": "(02) 9358 5426",
+    "em": "info@macleayoptics.com",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#517949",
+    "a": "#72b464",
+    "pd": "#40603a",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f0f5ef",
+    "realColour": 1,
+    "logo": "assets/logos/macleay-optics.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/macleay-optics.jpg",
+    "before": "assets/before/macleay-optics.jpg",
+    "svc": [
+     "Comprehensive Eye Examinations",
+     "Contact Lens Fitting",
+     "Same Day Glasses",
+     "Myopia Control",
+     "Dry Eye"
+    ]
+   }
+  },
+  "russell-court-hotel": {
+   "b": {
+    "n": "Russell Court Hotel",
+    "c": "Hotel and accommodation",
+    "city": "Dublin South",
+    "co": "Ireland",
+    "ph": "01 4784066",
+    "em": "reservations@russellcourthotel.ie",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#0e1a2d",
+    "a": "#c9a100",
+    "pd": "#0a121f",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eef1f7",
+    "realColour": 1,
+    "logo": "assets/logos/russell-court-hotel.webp",
+    "photo": "assets/photos/russell-court-hotel.jpg",
+    "before": "assets/before/russell-court-hotel.jpg",
+    "svc": [
+     "Standard Rooms",
+     "Deluxe Rooms",
+     "Family Rooms",
+     "Function Rooms"
+    ]
+   }
+  },
+  "shazi-cazi": {
+   "b": {
+    "n": "Shazi Cazi",
+    "c": "Interior design",
+    "city": "Sandton",
+    "co": "South Africa",
+    "ph": "+27 (0)82 804 4457",
+    "em": "admin@shazicazi.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#70201f",
+    "a": "#742120",
+    "pd": "#501716",
+    "onp": "#ffffff",
+    "ona": "#ffffff",
+    "soft": "#f7eeee",
+    "realColour": 1,
+    "logo": "assets/logos/shazi-cazi.webp",
+    "photo": "assets/photos/shazi-cazi.jpg",
+    "before": "assets/before/shazi-cazi.jpg",
+    "svc": [
+     "Curtains",
+     "Blinds",
+     "Soft Furnishings",
+     "Upholstery"
+    ]
+   }
+  },
+  "j-v-c-freight-carriers": {
+   "b": {
+    "n": "J V C Freight Carriers",
+    "c": "Local business",
+    "city": "Umhlanga",
+    "co": "South Africa",
+    "ph": "+27 31 536 8060",
+    "em": "jvc@ispace.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "https://za.linkedin.com/company/jvc-freight-carriers",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#c83529",
+    "a": "#d54233",
+    "pd": "#a62c22",
+    "onp": "#ffffff",
+    "ona": "#ffffff",
+    "soft": "#f7eeee",
+    "realColour": 1,
+    "logo": "assets/logos/j-v-c-freight-carriers.webp",
+    "before": "assets/before/j-v-c-freight-carriers.jpg",
+    "layout": "bold",
+    "svc": [
+     "Road Haulage, FCL Cargo",
+     "Cargo Terminal Order",
+     "Container Re positioning",
+     "Hazardous Cargo",
+     "Container Tracking",
+     "Storage and Staging"
+    ]
+   }
+  },
+  "ellis-coll-attorneys": {
+   "b": {
+    "n": "Ellis Coll Attorneys",
+    "c": "Law firm",
+    "city": "Johannesburg",
+    "co": "South Africa",
+    "ph": "+27 (0)11 706 1588",
+    "em": "info@eclaw.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "https://www.linkedin.com/company/ellis-coll-attorneys",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#e50b17",
+    "a": "#e4121d",
+    "pd": "#be0913",
+    "onp": "#ffffff",
+    "ona": "#ffffff",
+    "soft": "#f7eeee",
+    "realColour": 1,
+    "logo": "assets/logos/ellis-coll-attorneys.webp",
+    "logoDark": 1,
+    "before": "assets/before/ellis-coll-attorneys.jpg",
+    "svc": [
+     "Litigation",
+     "Commercial Law",
+     "Family Law",
+     "Estates",
+     "Conveyancing",
+     "Sports Law"
+    ]
+   }
+  },
+  "rivonia-optometrists": {
+   "b": {
+    "n": "Rivonia Optometrists",
+    "c": "Optometry",
+    "city": "Fourways and Bryanston",
+    "co": "South Africa",
+    "ph": "+27 (0)11 803 4052",
+    "em": "admin@rivoniaoptometrist.co.za",
+    "ig": "rivoniaoptometrists",
+    "fb": "rivonia.optometrist",
+    "li": "",
+    "si": "not_mobile"
+   },
+   "x": {
+    "p": "#5d6c18",
+    "a": "#c2dd4d",
+    "pd": "#404b11",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f5f7ee",
+    "realColour": 1,
+    "logo": "assets/logos/rivonia-optometrists.webp",
+    "photo": "assets/photos/rivonia-optometrists.jpg",
+    "before": "assets/before/rivonia-optometrists.jpg",
+    "svc": [
+     "Comprehensive Visual Examination",
+     "Glaucoma Screening",
+     "Prescription Glasses",
+     "Contact Lenses",
+     "Driving License Visual Certificate"
+    ]
+   }
+  },
+  "artwicker-malawi": {
+   "b": {
+    "n": "Artwicker Malawi",
+    "c": "Retail",
+    "city": "Stellenbosch and Franschhoek",
+    "co": "South Africa",
+    "ph": "+27 83 558 8515",
+    "em": "orders@artwicker.co.za",
+    "ig": "artwicker.malawi",
+    "fb": "artwicker.malawi",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#886b3a",
+    "a": "#ba985e",
+    "pd": "#6b542e",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f7f3ee",
+    "realColour": 1,
+    "logo": "assets/logos/artwicker-malawi.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/artwicker-malawi.jpg",
+    "before": "assets/before/artwicker-malawi.jpg",
+    "svc": [
+     "Baskets",
+     "Chairs",
+     "Handbags",
+     "Wall Baskets",
+     "Trays",
+     "Tables"
+    ]
+   }
+  },
+  "adriaan-venter": {
+   "b": {
+    "n": "Adriaan Venter",
+    "c": "Law firm",
+    "city": "Pretoria East",
+    "co": "South Africa",
+    "ph": "012 346 1075",
+    "em": "info@avatt.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "realColour": 0,
+    "logo": "assets/logos/adriaan-venter.webp",
+    "before": "assets/before/adriaan-venter.jpg"
+   }
+  },
+  "perles-par-rousseau": {
+   "b": {
+    "n": "Perles Par Rousseau",
+    "c": "Jewellery",
+    "city": "Stellenbosch and Franschhoek",
+    "co": "South Africa",
+    "ph": "082 658 0461",
+    "em": "rousseau@perles.co.za",
+    "ig": "",
+    "fb": "Perles-par-Rousseau-The-Pearl-Specialist-267673799975856",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#0c133e",
+    "a": "#f3ddce",
+    "pd": "#070a22",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eeeff7",
+    "realColour": 1,
+    "logo": "assets/logos/perles-par-rousseau.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/perles-par-rousseau.jpg",
+    "before": "assets/before/perles-par-rousseau.jpg"
+   }
+  },
+  "coetzenburg-real-estate": {
+   "b": {
+    "n": "Coetzenburg Real Estate",
+    "c": "Property",
+    "city": "Stellenbosch and Franschhoek",
+    "co": "South Africa",
+    "ph": "+27 21 854 4098",
+    "em": "ivy@mmax.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#0076c2",
+    "a": "#3c9edd",
+    "pd": "#005d99",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eef3f7",
+    "realColour": 1,
+    "logo": "assets/logos/coetzenburg-real-estate.webp",
+    "photo": "assets/photos/coetzenburg-real-estate.jpg",
+    "before": "assets/before/coetzenburg-real-estate.jpg"
+   }
+  },
+  "the-junction-boutique-hotel": {
+   "b": {
+    "n": "The Junction Boutique Hotel",
+    "c": "Hotel and accommodation",
+    "city": "Knysna and Plettenberg Bay",
+    "co": "South Africa",
+    "ph": "+27 (0)83 400 1009",
+    "em": "info@thejunctionhotel.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#795a49",
+    "a": "#e9d5c9",
+    "pd": "#60473a",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f5f1ef",
+    "realColour": 1,
+    "logo": "assets/logos/the-junction-boutique-hotel.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/the-junction-boutique-hotel.jpg",
+    "before": "assets/before/the-junction-boutique-hotel.jpg",
+    "svc": [
+     "Deluxe King Suite",
+     "Studio Rooms",
+     "Double Rooms",
+     "Superior King/Twin Room"
+    ]
+   }
+  },
+  "waterkloof": {
+   "b": {
+    "n": "Waterkloof",
+    "c": "Hotel and accommodation",
+    "city": "Pretoria East",
+    "co": "South Africa",
+    "ph": "012 460 2014",
+    "em": "info@waterkloofguesthouse.com",
+    "ig": "",
+    "fb": "WaterkloofGuestHouse",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#59790c",
+    "a": "#88bb0e",
+    "pd": "#3e5408",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f4f7ee",
+    "realColour": 1,
+    "logo": "assets/logos/waterkloof.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/waterkloof.jpg",
+    "before": "assets/before/waterkloof.jpg",
+    "svc": [
+     "King Suite",
+     "Executive Suite",
+     "Family Rooms",
+     "Standard Rooms",
+     "Self Catering Rooms",
+     "Conferencing"
+    ]
+   }
+  },
+  "energy-to-seek": {
+   "b": {
+    "n": "Energy To Seek",
+    "c": "Retail",
+    "city": "London",
+    "co": "United Kingdom",
+    "ph": "07831043583",
+    "em": "info@energytoseek.com",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#d80001",
+    "a": "#219749",
+    "pd": "#af0001",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f7eeee",
+    "realColour": 1,
+    "logo": "assets/logos/energy-to-seek.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/energy-to-seek.jpg",
+    "before": "assets/before/energy-to-seek.jpg"
+   }
+  },
+  "london-habitat": {
+   "b": {
+    "n": "London Habitat",
+    "c": "Property",
+    "city": "Hampstead and St Johns Wood",
+    "co": "United Kingdom",
+    "ph": "020 7794 4041",
+    "em": "bler@londonhabitat.co.uk",
+    "ig": "",
+    "fb": "LondonHabitat",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#7e5f43",
+    "a": "#c8a788",
+    "pd": "#634b35",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f6f2ee",
+    "realColour": 1,
+    "logo": "assets/logos/london-habitat.webp",
+    "photo": "assets/photos/london-habitat.jpg",
+    "before": "assets/before/london-habitat.jpg",
+    "svc": [
+     "Lettings",
+     "Sales",
+     "Management",
+     "Development"
+    ]
+   }
+  },
+  "neville": {
+   "b": {
+    "n": "Neville",
+    "c": "Hair salon",
+    "city": "Kensington and Chelsea",
+    "co": "United Kingdom",
+    "ph": "+44 (0) 20 7235 3654",
+    "em": "info@nevillehairandbeauty.net",
+    "ig": "nevillehairandbeautyofficial",
+    "fb": "NevilleHairAndBeauty",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#282419",
+    "a": "#d6a688",
+    "pd": "#191710",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f5f4ef",
+    "realColour": 1,
+    "logo": "assets/logos/neville.webp",
+    "photo": "assets/photos/neville.jpg",
+    "before": "assets/before/neville.jpg",
+    "svc": [
+     "Cut and Styling",
+     "Hair Treatments",
+     "Hair Extensions",
+     "Colour",
+     "Manicure"
+    ]
+   }
+  },
+  "anna-harper-lettings": {
+   "b": {
+    "n": "Anna Harper Lettings",
+    "c": "Property",
+    "city": "Edinburgh New Town",
+    "co": "United Kingdom",
+    "ph": "0131 202 0495",
+    "em": "info@annaharperlettings.com",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "realColour": 0,
+    "before": "assets/before/anna-harper-lettings.jpg",
+    "svc": [
+     "Property Management",
+     "Let Only Service",
+     "HMO Management"
+    ]
+   }
+  },
+  "back2-international": {
+   "b": {
+    "n": "Back2 International",
+    "c": "Retail",
+    "city": "Mayfair and Marylebone",
+    "co": "United Kingdom",
+    "ph": "020 7935 0351",
+    "em": "sales@back2.co.uk",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "not_mobile"
+   },
+   "x": {
+    "p": "#2f8302",
+    "a": "#a2fe6c",
+    "pd": "#215b01",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f1f7ee",
+    "realColour": 1,
+    "logo": "assets/logos/back2-international.webp",
+    "before": "assets/before/back2-international.jpg",
+    "svc": [
+     "Ergonomic Office Chairs",
+     "Sit Stand Desks",
+     "Recliners and Sofas"
+    ]
+   }
+  },
+  "ordovas": {
+   "b": {
+    "n": "Ordovas",
+    "c": "Design",
+    "city": "Mayfair and Marylebone",
+    "co": "United Kingdom",
+    "ph": "+44 (0)20 7287 5013",
+    "em": "london@ordovasart.com",
+    "ig": "ordovasgallery",
+    "fb": "",
+    "li": "",
+    "si": "broken"
+   },
+   "x": {
+    "p": "#8c5d35",
+    "a": "#e1c3a8",
+    "pd": "#6e492a",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f7f2ee",
+    "realColour": 1,
+    "logo": "assets/logos/ordovas.webp",
+    "photo": "assets/photos/ordovas.jpg",
+    "before": "assets/before/ordovas.jpg"
+   }
+  },
+  "redhed": {
+   "b": {
+    "n": "Redhed",
+    "c": "Hair salon",
+    "city": "Mayfair and Marylebone",
+    "co": "United Kingdom",
+    "ph": "+44 207 436 8099",
+    "em": "info@redhedlondon.co.uk",
+    "ig": "",
+    "fb": "Redhedlondon",
+    "li": "",
+    "si": "no_ssl"
+   },
+   "x": {
+    "p": "#1a73e8",
+    "a": "#3c81dd",
+    "pd": "#1461c5",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eef2f7",
+    "realColour": 1,
+    "logo": "assets/logos/redhed.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/redhed.jpg",
+    "before": "assets/before/redhed.jpg",
+    "svc": [
+     "Cutting and Styling",
+     "Treatments",
+     "Foils"
+    ]
+   }
+  },
+  "braude-at-gordon-and-co": {
+   "b": {
+    "n": "Braude at Gordon and Co",
+    "c": "Professional services",
+    "city": "Cape Town",
+    "co": "South Africa",
+    "ph": "+27 (0)21 674 1115",
+    "em": "general@bgc.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#2d4a3c",
+    "a": "#afcac2",
+    "pd": "#1e3127",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eff5f2",
+    "realColour": 1,
+    "logo": "assets/logos/braude-at-gordon-and-co.webp",
+    "photo": "assets/photos/braude-at-gordon-and-co.jpg",
+    "before": "assets/before/braude-at-gordon-and-co.jpg",
+    "svc": [
+     "Accounting and Bookkeeping Services",
+     "Audits and Independent Reviews",
+     "Company Secretarial Services",
+     "Taxation Consulting Services",
+     "Payroll",
+     "Wills and Trusts"
+    ]
+   }
+  },
+  "colinton-surgery": {
+   "b": {
+    "n": "Colinton Surgery",
+    "c": "Clinic",
+    "city": "Cape Town",
+    "co": "South Africa",
+    "ph": "021 674 2136",
+    "em": "admin@colinton.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "realColour": 0,
+    "logo": "assets/logos/colinton-surgery.webp",
+    "photo": "assets/photos/colinton-surgery.jpg",
+    "before": "assets/before/colinton-surgery.jpg"
+   }
+  },
+  "allingham-solicitors": {
+   "b": {
+    "n": "Allingham Solicitors",
+    "c": "Law firm",
+    "city": "Edinburgh",
+    "co": "United Kingdom",
+    "ph": "0131 447 9341",
+    "em": "info@allingham.co.uk",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#06727f",
+    "a": "#3ccbdd",
+    "pd": "#044f58",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eef6f7",
+    "realColour": 1,
+    "logo": "assets/logos/allingham-solicitors.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/allingham-solicitors.jpg",
+    "before": "assets/before/allingham-solicitors.jpg",
+    "svc": [
+     "Wills",
+     "Powers of Attorney",
+     "Living Wills",
+     "Executries",
+     "Selling a Property",
+     "Buying Property"
+    ]
+   }
+  },
+  "dmod-architects": {
+   "b": {
+    "n": "DMOD Architects",
+    "c": "Architecture studio",
+    "city": "Dublin South",
+    "co": "Ireland",
+    "ph": "+353 1 878 2666",
+    "em": "mail@dmod.ie",
+    "ig": "dmodarchitects",
+    "fb": "",
+    "li": "https://www.linkedin.com/company/dmodarchitects",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#48617a",
+    "a": "#b7c5d3",
+    "pd": "#394d60",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eff2f6",
+    "realColour": 1,
+    "logo": "assets/logos/dmod-architects.webp",
+    "photo": "assets/photos/dmod-architects.jpg",
+    "before": "assets/before/dmod-architects.jpg"
+   }
+  },
+  "milson-serviced-apartments": {
+   "b": {
+    "n": "Milson Serviced Apartments",
+    "c": "Hotel and accommodation",
+    "city": "Sydney",
+    "co": "Australia",
+    "ph": "+61 2 9959 3450",
+    "em": "reservations@milsonsa.com.au",
+    "ig": "milson.sa",
+    "fb": "MilsonServicedApts",
+    "li": "https://au.linkedin.com/company/milson-serviced-apartments",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#98550b",
+    "a": "#183b5d",
+    "pd": "#724008",
+    "onp": "#ffffff",
+    "ona": "#ffffff",
+    "soft": "#f7f2ee",
+    "realColour": 1,
+    "logo": "assets/logos/milson-serviced-apartments.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/milson-serviced-apartments.jpg",
+    "before": "assets/before/milson-serviced-apartments.jpg",
+    "svc": [
+     "Serviced Apartments",
+     "Furnished Rentals"
+    ]
+   }
+  },
+  "holden-manz": {
+   "b": {
+    "n": "Holden Manz",
+    "c": "Hotel and accommodation",
+    "city": "Stellenbosch and Franschhoek",
+    "co": "South Africa",
+    "ph": "+27 21 876 2738",
+    "em": "events@holdenmanz.com",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "not_mobile"
+   },
+   "x": {
+    "p": "#11736e",
+    "a": "#3cddd4",
+    "pd": "#0c4f4c",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#eef7f6",
+    "realColour": 1,
+    "photo": "assets/photos/holden-manz.jpg",
+    "before": "assets/before/holden-manz.jpg",
+    "svc": [
+     "Wines",
+     "Country House"
+    ]
+   }
+  },
+  "city-living": {
+   "b": {
+    "n": "City Living",
+    "c": "Property",
+    "city": "Sydney",
+    "co": "Australia",
+    "ph": "+61 2 9299 0990",
+    "em": "info@cityliving.com.au",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#52752e",
+    "a": "#8dbe5a",
+    "pd": "#3d5822",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f2f7ee",
+    "realColour": 1,
+    "logo": "assets/logos/city-living.webp",
+    "logoDark": 1,
+    "before": "assets/before/city-living.jpg",
+    "svc": [
+     "Residential and Commercial Sales",
+     "Leasing"
+    ]
+   }
+  },
+  "choromanski": {
+   "b": {
+    "n": "Choromanski",
+    "c": "Architecture studio",
+    "city": "Durban",
+    "co": "South Africa",
+    "ph": "082 466 6504",
+    "em": "admin@choromanski.com",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#66681d",
+    "a": "#f6f7c9",
+    "pd": "#474814",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f6f7ee",
+    "realColour": 1,
+    "logo": "assets/logos/choromanski.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/choromanski.jpg",
+    "before": "assets/before/choromanski.jpg",
+    "svc": [
+     "Eco Sensitive",
+     "Urban and Commercial",
+     "Sport",
+     "Heritage",
+     "Institutional"
+    ]
+   }
+  },
+  "constantia-manor-guesthouse": {
+   "b": {
+    "n": "Constantia Manor Guesthouse",
+    "c": "Hotel and accommodation",
+    "city": "Pretoria East",
+    "co": "South Africa",
+    "ph": "012 993 0790",
+    "em": "info@constantiamanor.com",
+    "ig": "constantiamanorguesthouse",
+    "fb": "constantia.manor",
+    "li": "",
+    "si": "ok"
+   },
+   "x": {
+    "p": "#946c2d",
+    "a": "#c6d7e3",
+    "pd": "#755523",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f7f3ee",
+    "realColour": 1,
+    "logo": "assets/logos/constantia-manor-guesthouse.webp",
+    "photo": "assets/photos/constantia-manor-guesthouse.jpg",
+    "before": "assets/before/constantia-manor-guesthouse.jpg"
+   }
+  },
+  "tv3-architects": {
+   "b": {
+    "n": "TV3 Architects",
+    "c": "Architecture studio",
+    "city": "Stellenbosch and Franschhoek",
+    "co": "South Africa",
+    "ph": "021 861 3800",
+    "em": "info@tv3.co.za",
+    "ig": "",
+    "fb": "",
+    "li": "",
+    "si": "slow"
+   },
+   "x": {
+    "p": "#6d7c46",
+    "a": "#819453",
+    "pd": "#566237",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f4f6ef",
+    "realColour": 1,
+    "logo": "assets/logos/tv3-architects.webp",
+    "photo": "assets/photos/tv3-architects.jpg",
+    "before": "assets/before/tv3-architects.jpg",
+    "svc": [
+     "Architecture",
+     "Urban Design",
+     "Town Planning"
+    ]
+   }
+  },
+  "sweet-pea": {
+   "b": {
+    "n": "Sweet Pea",
+    "c": "Jewellery",
+    "city": "Hampstead and St Johns Wood",
+    "co": "United Kingdom",
+    "ph": "07835 314422",
+    "em": "mail@sweetpeajewellery.com",
+    "ig": "sweetpea_finejewellery",
+    "fb": "sweetpeajewellerylondon",
+    "li": "",
+    "si": "not_mobile"
+   },
+   "x": {
+    "p": "#88681b",
+    "a": "#f3e7c8",
+    "pd": "#664e14",
+    "onp": "#ffffff",
+    "ona": "#111111",
+    "soft": "#f7f4ee",
+    "realColour": 1,
+    "logo": "assets/logos/sweet-pea.webp",
+    "logoDark": 1,
+    "photo": "assets/photos/sweet-pea.jpg",
+    "before": "assets/before/sweet-pea.jpg",
+    "svc": [
+     "Earrings",
+     "Rings",
+     "Necklaces",
+     "Bracelets",
+     "Bespoke"
+    ]
+   }
+  }
+ },
+ "overrides": {
+  "matthew-hanlon": {
+   "svc": [
+    "Business Startup",
+    "Accounts and Audit",
+    "Taxation",
+    "Regulatory Issues",
+    "Contract Work"
+   ]
+  },
+  "jp-odonohoe-and-co": {
+   "svc": [
+    "Business Start Up",
+    "Auditing and Accounting",
+    "Payroll Services",
+    "Book Keeping Services",
+    "Taxation",
+    "Company Secretarial"
+   ]
+  },
+  "cork-film-services": {
+   "svc": [
+    "Audio Visual Equipment Rental",
+    "Video Redaction Face Blurring Services"
+   ]
+  },
+  "morris-and-co-chartered-surveyors": {
+   "ph": "01225 446644",
+   "svc": [
+    "Sales",
+    "Lettings"
+   ]
+  },
+  "the-upbeat-fitness-studio": {
+   "svc": [
+    "Supertone",
+    "Body Sculpt",
+    "Beat Box"
+   ]
+  },
+  "thai-garden": {
+   "ph": "01 89 99 000"
+  },
+  "galway-property-management": {
+   "ph": "091 531500",
+   "svc": [
+    "Property Management",
+    "Property Letting",
+    "Property Sales",
+    "Facility Management"
+   ]
+  },
+  "le-saigon": {
+   "svc": [
+    "Vietnamese Kitchen",
+    "Venue Hire for Your Private Party"
+   ]
+  },
+  "kanteen": {
+   "svc": [
+    "All Day Breakfast",
+    "Lunch",
+    "Functions and Catering"
+   ]
+  },
+  "sir-breadwins": {
+   "ph": "04 4724803"
+  },
+  "la-casa-reyneke": {
+   "svc": [
+    "Chalets",
+    "Rooms",
+    "Camping",
+    "Venues"
+   ]
+  },
+  "president-hotel-bloemfontain": {
+   "svc": [
+    "Accommodation",
+    "Conferences",
+    "Restaurants",
+    "Bar"
+   ],
+   "n": "President Hotel Bloemfontein"
+  },
+  "sirocco": {
+   "svc": [
+    "Food",
+    "Drinks",
+    "Groups",
+    "Functions"
+   ]
+  },
+  "cobham-pilates": {
+   "svc": [
+    "Pilates Mat",
+    "Reformer",
+    "Tower",
+    "Private Lessons"
+   ]
+  },
+  "the-gainsborough-bath-spa": {
+   "ph": "+44 (0) 1225 358 888",
+   "svc": [
+    "Accommodation",
+    "Dining"
+   ]
+  },
+  "maas-gallery": {
+   "ph": "+44 (0) 20 7930 9511"
+  },
+  "waddington-custot-galleries": {
+   "ph": "+44 (0)20 7851 2200"
+  },
+  "prahlad-bubbar": {
+   "ph": "+44 (0) 207 494 3144",
+   "svc": [
+    "Appraisal",
+    "Advice on Buying",
+    "Advice on Selling"
+   ]
+  },
+  "redpoint-law": {
+   "svc": [
+    "Governance",
+    "Litigation",
+    "Employee Relations",
+    "Advisory",
+    "Compliance Audits"
+   ]
+  },
+  "london-autism-service": {
+   "ph": "+44 (0) 203 475 7543",
+   "svc": [
+    "Clinical Psychology",
+    "Speech and Language Therapy",
+    "Occupational Therapy",
+    "Family Therapy",
+    "Workshops"
+   ]
+  },
+  "powderhall-bronze-editions": {
+   "ph": "0131 629 1840",
+   "svc": [
+    "Bespoke Services",
+    "Foundry Tours"
+   ]
+  },
+  "redfern-gallery": {
+   "ph": "+44 (0)207 734 1732"
+  },
+  "percy-place-b-and-b": {
+   "ph": "07729002822"
+  },
+  "the-edgar-town-house": {
+   "ph": "01225 420619"
+  },
+  "chapter-one": {
+   "ph": "0131 322 3106",
+   "svc": [
+    "General Dentistry",
+    "Composite Bonding",
+    "Invisalign",
+    "Family Care",
+    "Implants",
+    "Biomimetic Dentistry"
+   ]
+  },
+  "back-to-health": {
+   "ph": "+44 7405 956926",
+   "svc": [
+    "Boiler Install, Service and Repair",
+    "Heat Pump Design and Install",
+    "Commercial Gas, Boilers and Plant Rooms Services"
+   ]
+  },
+  "annely-juda-fine-art": {
+   "ph": "+44 (0) 207 629 7578"
+  },
+  "property-link-estates": {
+   "ph": "01225 447 440",
+   "svc": [
+    "Lettings",
+    "Property Management",
+    "Sales",
+    "Block Management"
+   ]
+  },
+  "bath-orthodontics": {
+   "ph": "01225 481890"
+  },
+  "cuttlefish": {
+   "svc": [
+    "Café, Bar and Grill",
+    "Take Out and Deliveroo",
+    "Events"
+   ]
+  },
+  "horrocks-and-boyd": {
+   "svc": [
+    "Eye Examinations",
+    "Eye Wear",
+    "Contact Lenses",
+    "Dry Eyes"
+   ]
+  },
+  "grey-lynn-medical-centre": {
+   "svc": [
+    "Doctor Consultations",
+    "Nurse Consultations"
+   ]
+  },
+  "ozzy-hair-design": {
+   "svc": [
+    "Facials",
+    "Advanced Skin Treatments",
+    "Body Treatments"
+   ]
+  }
+ }
+}
