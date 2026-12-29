@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 729 410" width="4096" height="2304">
+  <defs>
+    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.15" result="blur"/>
+      <feOffset dx="0" dy="0" result="offset"/>
+      <feMerge><feMergeNode in="offset"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- left tricolour bar -->
+  <g filter="url(#soft)">
+    <rect x="18" y="184" width="50" height="72" fill="#009246"/>
+    <rect x="68" y="184" width="50" height="72" fill="#ffffff"/>
+    <rect x="118" y="184" width="50" height="72" fill="#e31d3b"/>
+  </g>
+
+  <!-- right tricolour bar -->
+  <g filter="url(#soft)">
+    <rect x="560" y="184" width="50" height="72" fill="#009246"/>
+    <rect x="610" y="184" width="50" height="72" fill="#ffffff"/>
+    <rect x="660" y="184" width="50" height="72" fill="#e31d3b"/>
+  </g>
+
+  <!-- left wine glass -->
+  <path filter="url(#soft)" fill="#ffffff" d="
+    M193 100
+    C203 86 267 86 277 100
+    C285 126 281 157 264 180
+    C256 191 246 198 238 201
+    L238 321
+    C250 324 262 329 269 337
+    C276 345 267 350 235 350
+    C203 350 194 345 201 337
+    C208 329 220 324 232 321
+    L232 201
+    C224 198 214 191 206 180
+    C189 157 185 126 193 100
+    Z"/>
+
+  <!-- bottle -->
+  <path filter="url(#soft)" fill="#ffffff" d="
+    M339 0
+    C339 0 339 54 339 78
+    C339 91 332 96 326 101
+    C316 109 309 118 309 136
+    L309 342
+    C309 351 316 358 325 358
+    L404 358
+    C413 358 420 351 420 342
+    L420 136
+    C420 118 413 109 403 101
+    C396 96 390 91 390 78
+    C390 54 390 0 390 0
+    Z"/>
+
+  <!-- right wine glass -->
+  <path filter="url(#soft)" fill="#ffffff" d="
+    M452 100
+    C462 86 526 86 536 100
+    C544 126 540 157 523 180
+    C515 191 505 198 497 201
+    L497 321
+    C509 324 521 329 528 337
+    C535 345 526 350 494 350
+    C462 350 453 345 460 337
+    C467 329 479 324 491 321
+    L491 201
+    C483 198 473 191 465 180
+    C448 157 444 126 452 100
+    Z"/>
+</svg>

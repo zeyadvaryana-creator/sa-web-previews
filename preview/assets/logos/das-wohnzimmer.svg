@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="678px" height="375px" viewBox="0 0 678 375" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 61 (89581) - https://sketch.com -->
+    <title>Group</title>
+    <desc>Created with Sketch.</desc>
+    <defs>
+        <linearGradient x1="0.00178180069%" y1="50.0536906%" x2="100.000356%" y2="50.0536906%" id="linearGradient-1">
+            <stop stop-color="#1E432C" offset="0%"></stop>
+            <stop stop-color="#618F7A" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="0.00178180069%" y1="50.0536906%" x2="100.000356%" y2="50.0536906%" id="linearGradient-2">
+            <stop stop-color="#1E432C" offset="0%"></stop>
+            <stop stop-color="#618F7A" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Artboard-Copy-4" transform="translate(-200.000000, -353.000000)">
+            <g id="Group" transform="translate(200.000000, 352.131796)">
+                <polyline id="Fill-40" fill="url(#linearGradient-1)" points="677.701446 308.718782 677.701446 0.868204283 612.290917 0.868204283 612.290917 308.718782 522.787961 308.718782 479 375.526312 612.290917 375.526312 612.290917 375.868204 677.701446 375.868204 677.701446 375.526312 678 375.526312 678 308.718782 677.701446 308.718782"></polyline>
+                <polyline id="Fill-41" fill="url(#linearGradient-2)" points="470 309.019176 374.890512 309.019176 374.890512 111.247476 308.164339 111.247476 308.164339 309.019176 66.9753923 309.019176 66.9753923 0.868204283 0.239989002 0.868204283 0.239989002 309.019176 0 309.019176 0 375.683793 0.239989002 375.683793 0.239989002 375.868204 66.9753923 375.868204 66.9753923 375.683793 425.334355 375.683793 470 309.019176"></polyline>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000002483">
+<foreignObject x="-55" y="-55" width="160" height="160"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(27.5px);clip-path:url(#bgblur_0_12344_9291_clip_path);height:100%;width:100%"></div></foreignObject><rect id="Rectangle 72" data-figma-bg-blur-radius="55" width="50" height="50" rx="25" fill="#00A5C0"/>
+<g id="Group 149">
+<rect id="Rectangle 100" x="16.666" y="18.3333" width="16.6667" height="1.66667" fill="white"/>
+<rect id="Rectangle 101" x="16.666" y="24.1667" width="16.6667" height="1.66667" fill="white"/>
+<rect id="Rectangle 102" x="16.666" y="30" width="16.6667" height="1.66667" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_0_12344_9291_clip_path"><rect transform="translate(55 55)" width="50" height="50" rx="25"/>
+</clipPath></defs>
+</svg>

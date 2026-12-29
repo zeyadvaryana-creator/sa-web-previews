@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Website Preview | Capella Digital Marketing</title>
+<style>
+:root{
+  --p:#1f2933; --a:#8a6a3b; --p-dark:#141a20; --on-p:#ffffff; --on-a:#111111;
+  --soft:#f4f5f6; --ink:#17202a; --muted:#56606b; --line:#e3e6ea; --paper:#ffffff;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:var(--serif);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;padding-bottom:96px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 36px);margin:0 auto}
+.note{background:#111827;color:#f3f4f6;font-size:12.5px;text-align:center;padding:8px 14px;letter-spacing:.01em}
+.note b{color:#fff}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%;overflow:hidden}
+.logo{max-height:46px;max-width:112px;width:auto;height:auto;object-fit:contain}
+.logo-plate{display:flex;align-items:center;justify-content:center;padding:4px 6px;border-radius:8px}
+.logo-plate.dark{background:var(--p-dark)}
+.mono{width:44px;height:44px;border-radius:50%;flex:0 0 44px;background:var(--p);color:var(--on-p);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.bname{font-weight:750;font-size:16px;line-height:1.2;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bsub{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.top-cta{display:none!important;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;border:1.5px solid transparent}
+.btn-main{background:var(--p);color:var(--on-p)}
+.btn-acc{background:var(--a);color:var(--on-a)}
+.btn-line{background:transparent;color:inherit;border-color:currentColor}
+.btn-light{background:#fff;color:var(--p)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;font-weight:700}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.hero{background:var(--p);color:var(--on-p);padding:46px 0 42px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(34px,8vw,64px);margin:12px 0 14px}
+.lead{font-size:17px;max-width:560px;opacity:.92}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-photo{margin-top:26px;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.08)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.place{display:inline-block;margin-top:18px;font-size:14px;opacity:.9}
+section{padding:46px 0}
+.sec-head{margin-bottom:22px;max-width:640px}
+.sec-head h2{font-size:clamp(26px,5vw,40px);margin-top:6px}
+.sec-head p{color:var(--muted);margin-top:8px}
+.svc{display:grid;gap:12px}
+.svc-item{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;display:flex;gap:14px;align-items:flex-start}
+.svc-n{font-family:var(--display);color:var(--a);font-weight:700;min-width:28px}
+.svc-item h3{font-size:18px;font-family:var(--sans)}
+.about{background:var(--soft)}
+.facts{display:grid;gap:10px}
+.fact{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.fact small{display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ba{background:#f7f5f2}
+.ba-grid{display:grid;gap:16px}
+.ba figure{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ba figcaption{padding:12px 14px;font-weight:700;font-size:14px}
+.ba img{width:100%;height:auto;background:#eee}
+.ba .after-live{padding:18px;background:var(--p);color:var(--on-p);min-height:280px}
+.ba .after-live h3{font-size:28px;margin:8px 0}
+.contact{display:grid;gap:12px}
+.yes{background:var(--p-dark);color:#fff;border-radius:22px;padding:26px 20px;margin-top:8px}
+.yes h2{font-size:28px;margin-bottom:8px}
+.yes p{opacity:.9;margin-bottom:16px}
+.yes .small{font-size:13px;opacity:.8;margin-top:12px}
+footer{padding:28px 0 18px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+.bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;background:#111827;color:#fff;border-radius:16px;padding:10px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.bar .btn{flex:1;min-height:46px;font-size:14px;padding:10px 12px}
+.bar .mail{flex:0 0 auto;background:#fff;color:#111827}
+.loading{min-height:70vh;display:grid;place-items:center;text-align:center;padding:30px}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.soc a{border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:650}
+
+/* Layout 1 editorial: restaurants and hotels */
+body.l-editorial .hero{padding:58px 0 48px}
+body.l-editorial .hero h1{font-style:italic;font-weight:500}
+body.l-editorial .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+body.l-editorial .svc-item{border-radius:0;border-left:3px solid var(--a);border-top:0;border-right:0;border-bottom:1px solid var(--line)}
+
+/* Layout 2 clinic: medical, dental, wellness */
+body.l-clinic{--display:var(--sans)}
+body.l-clinic .hero{background:var(--soft);color:var(--ink)}
+body.l-clinic .hero .lead{color:var(--muted);opacity:1}
+body.l-clinic .kicker{color:var(--p)}
+body.l-clinic .hero-cardline{height:6px;width:72px;background:var(--a);border-radius:9px;margin-bottom:16px}
+body.l-clinic .svc-item{border-radius:20px;background:var(--soft);border-color:transparent}
+body.l-clinic .mono{border-radius:14px}
+
+/* Layout 3 professional: law, accounting, advisory */
+body.l-pro .hero{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding-top:42px}
+body.l-pro .hero h1{font-weight:500}
+body.l-pro .hero .lead{color:var(--muted)}
+body.l-pro .rule{width:100%;height:1px;background:var(--p);margin:18px 0 0}
+body.l-pro .svc{counter-reset:s}
+body.l-pro .svc-item{border-radius:0;border:0;border-top:1px solid var(--line);padding-left:0}
+body.l-pro header.top{border-bottom:3px solid var(--p)}
+body.l-pro .btn{border-radius:4px}
+
+/* Layout 4 studio: beauty, salons, fitness */
+body.l-studio .hero{background:linear-gradient(180deg,var(--soft),#fff);color:var(--ink);text-align:center}
+body.l-studio .hero .lead, body.l-studio .cta-row{margin-left:auto;margin-right:auto}
+body.l-studio .cta-row{justify-content:center}
+body.l-studio .hero h1{font-weight:500}
+body.l-studio .svc-item{border-radius:999px;padding:16px 22px}
+body.l-studio .mono{background:var(--a);color:var(--on-a)}
+
+/* Layout 5 bold: auto, trades, construction */
+body.l-bold{--display:var(--sans)}
+body.l-bold .hero{background:var(--p-dark);color:#fff}
+body.l-bold .hero h1{text-transform:uppercase;letter-spacing:-.02em;font-weight:800}
+body.l-bold .kicker{color:var(--a)}
+body.l-bold .svc-item{border-radius:6px;border-left:6px solid var(--a)}
+body.l-bold .btn{border-radius:6px}
+body.l-bold .mono{border-radius:6px}
+
+/* Layout 6 gallery: design, property, jewellery, retail */
+body.l-gallery .hero{background:#fff;color:var(--ink);padding-bottom:20px}
+body.l-gallery .hero h1{font-weight:500;letter-spacing:-.03em}
+body.l-gallery .hero .lead{color:var(--muted)}
+body.l-gallery .frame{border:1px solid var(--ink);padding:18px}
+body.l-gallery .svc{grid-template-columns:1fr 1fr}
+body.l-gallery .svc-item{border-radius:0;min-height:110px;flex-direction:column}
+body.l-gallery .btn{border-radius:0}
+
+
+body.l-clinic .hero{border-top:10px solid var(--p)}
+body.l-clinic .hero h1{color:var(--p)}
+body.l-pro .hero{background:var(--p);color:var(--on-p)}
+body.l-pro .hero .lead{color:var(--on-p);opacity:.9}
+body.l-pro .hero h1{font-family:var(--serif);letter-spacing:.01em}
+body.l-pro .kicker{color:var(--a)}
+body.l-studio .hero{background:var(--p);color:var(--on-p)}
+body.l-studio .hero .lead{color:var(--on-p)}
+body.l-studio .hero h1{font-family:var(--serif);font-style:italic}
+body.l-bold .hero{border-bottom:12px solid var(--a)}
+body.l-gallery .hero{background:var(--soft)}
+body.l-gallery .frame{background:#fff}
+body.l-editorial .hero h1{letter-spacing:-.02em}
+
+@media(min-width:820px){
+  .top-cta{display:inline-flex!important;white-space:nowrap}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .hero-photo{margin-top:0}
+  .svc{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .ba-grid{grid-template-columns:1fr 1fr}
+  body.l-studio .hero-grid{grid-template-columns:1fr;text-align:center}
+  body.l-gallery .svc{grid-template-columns:repeat(3,1fr)}
+}
+
+body.l-editorial .kicker, body.l-clinic .kicker, body.l-pro .kicker, body.l-studio .kicker, body.l-bold .kicker, body.l-gallery .kicker{color:var(--k-light,var(--a))}
+body .hero .kicker{color:var(--k-hero,var(--a))}
+body .about .kicker{color:var(--k-soft,var(--a))}
+body .after-live .kicker{color:var(--k-after,var(--a))}
+body .btn-acc{background:var(--a-btn,var(--a));color:var(--on-a-btn,var(--on-a))}
+body .svc-n{color:var(--k-white,var(--a))}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading"><div><h1>Loading the preview</h1><p>One moment.</p></div></div></div>
+<script>
+const ASSET_BASE=(/\/v2(\/(index\.html)?)?$/.test(location.pathname)?'../':'./');
+function asset(u){return (!u||/^https?:/.test(u))?u:ASSET_BASE+u;}
+function fnv1a(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
+function initials(name){
+  const parts=String(name||"").replace(/[^a-zA-Z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean);
+  if(parts.length>=2) return (parts[0][0]+parts[1][0]).toUpperCase();
+  return (parts[0]||"C").slice(0,2).toUpperCase();
+}
+function layoutFor(cat){
+  const c=String(cat||"").toLowerCase();
+  if(/dent|medic|clinic|physio|vet|wellness|health|optom|eye/.test(c)) return "clinic";
+  if(/law|legal|account|audit|wealth|financ|consult|attorney|professional|tax/.test(c)) return "pro";
+  if(/hair|salon|beauty|spa|skin|aesthetic|fitness|pilates|yoga|nail/.test(c)) return "studio";
+  if(/auto|motor|plumb|electric|build|construct|panel|clean|lock|roof|garden|landscap|trade/.test(c)) return "bold";
+  if(/design|architect|interior|jewel|gallery|retail|property|estate|photo/.test(c)) return "gallery";
+  return "editorial";
+}
+function logoHtml(b, x){
+  const name='<div><span class="bname">'+esc(b.n)+'</span><span class="bsub">'+esc(b.c||"")+'</span></div>';
+  if(x && x.logo){
+    const plate=x.logoDark?' logo-plate dark':' logo-plate';
+    return '<a class="brand" href="#top"><span class="'+plate.trim()+'"><img class="logo" src="'+esc(asset(x.logo))+'" alt="'+esc(b.n)+' logo" onerror="this.parentElement.outerHTML=\'<div class=mono>'+esc(initials(b.n))+'</div>\'"></span>'+name+'</a>';
+  }
+  return '<a class="brand" href="#top"><div class="mono">'+esc(initials(b.n))+'</div>'+name+'</a>';
+}
+
+function rgbOf(hex){hex=String(hex||"").trim().replace("#","");if(hex.length===3)hex=hex.split("").map(c=>c+c).join("");if(!/^[0-9a-f]{6}$/i.test(hex))return null;return [0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));}
+function hexOf(c){return "#"+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");}
+function lumOf(c){const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]);}
+function crOf(a,b){const l1=lumOf(a),l2=lumOf(b);return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);}
+function mixOf(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t);}
+function readableOn(col, bg, target){
+  if(!col||!bg) return col;
+  if(crOf(col,bg)>=target) return col;
+  const end=crOf([255,255,255],bg)>=crOf([0,0,0],bg)?[255,255,255]:[0,0,0];
+  for(let t=0.08;t<=1.001;t+=0.08){const c=mixOf(col,end,t); if(crOf(c,bg)>=target) return c;}
+  return end;
+}
+function fixContrast(layout){
+  const root=document.documentElement;
+  const cs=getComputedStyle(root);
+  const v=n=>rgbOf(cs.getPropertyValue(n).trim());
+  const p=v("--p"), pd=v("--p-dark"), a=v("--a"), ink=rgbOf("#17202a"), white=[255,255,255];
+  const soft=v("--soft")||rgbOf("#f4f5f6");
+  if(!p||!a) return;
+  let heroBg=p;
+  if(layout==="clinic") heroBg=soft;
+  else if(layout==="bold") heroBg=pd||p;
+  else if(layout==="gallery") heroBg=soft;
+  const set=(n,c)=>root.style.setProperty(n, hexOf(c));
+  set("--k-hero", layout==="clinic" ? readableOn(p, heroBg, 4.5) : readableOn(a, heroBg, 4.8));
+  set("--k-light", readableOn(a, rgbOf("#f7f5f2"), 4.8));
+  set("--k-soft", readableOn(a, soft, 4.8));
+  set("--k-white", readableOn(a, white, 4.8));
+  set("--k-after", readableOn(a, p, 4.8));
+  let btn=a.slice();
+  const dark=rgbOf("#111111");
+  let txt=crOf(btn,dark)>=crOf(btn,white)?dark:white;
+  if(crOf(btn,txt)<4.5){
+    const end=txt===white?[0,0,0]:white;
+    for(let t=0.06;t<=1.001;t+=0.06){const c=mixOf(btn,end,t); if(crOf(c,txt)>=4.6){btn=c;break;}}
+  }
+  set("--a-btn", btn); set("--on-a-btn", txt);
+}
+function render(b, x, slug){
+  x=x||{};
+  const clean=t=>String(t==null?"":t).replace(/\s*&\s*/g," and ");
+  b=Object.assign({}, b, {n:clean(b.n), c:clean(b.c)});
+  const layout=x.layout||layoutFor(b.c);
+  document.body.className="l-"+layout;
+  const root=document.documentElement.style;
+  if(x.p){root.setProperty("--p", x.p); root.setProperty("--p-dark", x.pd||x.p); root.setProperty("--on-p", x.onp||"#ffffff"); root.setProperty("--soft", x.soft||"#f4f5f6");}
+  if(x.a){root.setProperty("--a", x.a); root.setProperty("--on-a", x.ona||"#111111");}
+  fixContrast(layout);
+  document.title=b.n+" | Website Preview by Capella Digital Marketing";
+  const loc=[b.city,b.co].filter(Boolean).join(", ");
+  const msg="Hi Capella Digital Marketing, yes, please build this website for "+b.n+".";
+  const wa="https://wa.me/27716380714?text="+encodeURIComponent(msg);
+  const mail="mailto:zeyadshustle@gmail.com?subject="+encodeURIComponent("Yes, build this for "+b.n)+"&body="+encodeURIComponent(msg);
+  const services=(x.svc&&x.svc.length)?x.svc:[];
+  const photo=x.photo||"";
+  const before=x.before||"";
+  const colourLine=x.realColour ? "This unofficial preview uses colours taken from the "+b.n+" website." : "This unofficial preview uses a neutral colour set, because a clear brand colour was not found on the current website.";
+  const socials=[];
+  if(b.ig) socials.push('<a target="_blank" rel="noopener" href="https://instagram.com/'+esc(b.ig)+'">Instagram</a>');
+  if(b.fb) socials.push('<a target="_blank" rel="noopener" href="https://facebook.com/'+esc(b.fb)+'">Facebook</a>');
+  if(b.li) socials.push('<a target="_blank" rel="noopener" href="'+esc(b.li)+'">LinkedIn</a>');
+
+  let heroExtra="";
+  if(layout==="clinic") heroExtra='<div class="hero-cardline"></div>';
+  const photoHtml=photo?'<div class="hero-photo"><img src="'+esc(asset(photo))+'" alt="Photo from the '+esc(b.n)+' website" loading="lazy"></div>':"";
+  const heroInner='<div>'+heroExtra+'<div class="kicker">'+esc(b.c||"Business")+(b.city?" in "+esc(b.city):"")+'</div><h1>'+esc(b.n)+'</h1><p class="lead">A website preview prepared for '+esc(b.n)+(loc?" in "+esc(loc):"")+', so you can see a clearer layout on your phone.</p><div class="cta-row">'+(b.ph?'<a class="btn btn-acc" href="tel:'+esc(b.ph)+'">Call '+esc(b.ph)+'</a>':'')+'<a class="btn btn-line" href="#yes">Yes, build this for me</a></div>'+(loc?'<div class="place">'+esc(loc)+'</div>':'')+'</div>'+(photoHtml||"");
+
+  let svcHtml="";
+  if(services.length){
+    svcHtml='<section id="services"><div class="wrap"><div class="sec-head"><div class="kicker">From your website</div><h2>Services listed on your current site</h2><p>These names are taken from the '+esc(b.n)+' website.</p></div><div class="svc">'+services.map((s,i)=>'<div class="svc-item"><div class="svc-n">'+String(i+1).padStart(2,"0")+'</div><h3>'+esc(s)+'</h3></div>').join("")+'</div></div></section>';
+  }
+
+  let baHtml="";
+  if(before){
+    baHtml='<section class="ba" id="compare"><div class="wrap"><div class="sec-head"><div class="kicker">Before and after</div><h2>Your current site and this preview</h2><p>The first image is a phone screenshot of the current website. Next to it is this new preview.</p></div><div class="ba-grid"><figure><img src="'+esc(asset(before))+'" alt="Phone screenshot of the current '+esc(b.n)+' website" loading="lazy"><figcaption>Current website</figcaption></figure><figure>'+(x.after?'<img src="'+esc(asset(x.after))+'" alt="Phone screenshot of this new preview for '+esc(b.n)+'" loading="lazy">':'<div class="after-live"><div class="kicker">This preview</div><h3>'+esc(b.n)+'</h3><p>The new layout is the page you are viewing.</p></div>')+'<figcaption>New preview</figcaption></figure></div></div></section>';
+  }
+
+  const html=''+
+  '<div class="note">Unofficial preview by <b>Capella Digital Marketing</b>, Sandown, Sandton. Not the official '+esc(b.n)+' website.</div>'+
+  '<header class="top"><div class="wrap top-in">'+logoHtml(b,x)+'<a class="btn btn-main top-cta" href="#yes">Yes, build this for me</a></div></header>'+
+  '<section class="hero" id="top"><div class="wrap'+(photo?' hero-grid':'')+'">'+(layout==="gallery"?'<div class="frame">'+heroInner+'</div>':heroInner)+'</div>'+(layout==="pro"?'<div class="wrap"><div class="rule"></div></div>':'')+'</section>'+
+  svcHtml+
+  '<section class="about"><div class="wrap"><div class="sec-head"><div class="kicker">Details</div><h2>'+esc(b.n)+'</h2><p>Contact details from the business listing.</p></div><div class="facts">'+
+    (loc?'<div class="fact"><small>Location</small>'+esc(loc)+'</div>':'')+
+    (b.ph?'<div class="fact"><small>Phone</small><a href="tel:'+esc(b.ph)+'">'+esc(b.ph)+'</a></div>':'')+
+    (b.em?'<div class="fact"><small>Email</small><a href="mailto:'+esc(b.em)+'">'+esc(b.em)+'</a></div>':'')+
+  '</div>'+(socials.length?'<div class="soc">'+socials.join("")+'</div>':'')+'</div></section>'+
+  baHtml+
+  '<section id="yes"><div class="wrap"><div class="yes"><h2>Yes, build this for me</h2><p>If you would like this preview built as your website, send a message and we will reply from Capella Digital Marketing.</p><div class="cta-row"><a class="btn btn-acc" target="_blank" rel="noopener" href="'+wa+'">Yes, build this for me</a><a class="btn btn-light" href="'+mail+'">Email instead</a></div><p class="small">Zeyad, Capella Digital Marketing, Sandown, Sandton.</p></div></div></section>'+
+  '<footer><div class="wrap"><div><strong>'+esc(b.n)+'</strong>'+(loc?" in "+esc(loc):"")+'</div><div>'+colourLine+'</div><div>Unofficial preview made by Capella Digital Marketing, Sandown, Sandton.</div></div></footer>'+
+  '<div class="bar"><a class="btn btn-acc" target="_blank" rel="noopener" href="'+wa+'">Yes, build this for me</a><a class="btn mail" href="'+mail+'">Email</a></div>';
+  document.getElementById("app").innerHTML=html;
+}
+async function loadJson(url){
+  const r=await fetch(url);
+  if(!r.ok) throw new Error("missing");
+  return r.json();
+}
+async function boot(){
+  const slug=(new URLSearchParams(location.search).get("id")||"").trim().toLowerCase();
+  const base=ASSET_BASE;
+  try{
+    if(!slug){
+      const map=await loadJson(base+"data-0.json");
+      const k=Object.keys(map)[0];
+      render(map[k], {}, k);
+      return;
+    }
+    const bucket=fnv1a(slug)%10;
+    const map=await loadJson(base+"data-"+bucket+".json");
+    const item=map[slug];
+    if(!item) throw new Error("unknown");
+    let extra={};
+    try{
+      const xb=fnv1a(slug)%20;
+      const xm=await loadJson(base+"x/x-"+xb+".json");
+      extra=xm[slug]||{};
+    }catch(e){}
+    render(item, extra, slug);
+  }catch(e){
+    document.getElementById("app").innerHTML='<div class="loading"><div><h1>Preview link not found</h1><p>This preview link may have a typo. Message Capella Digital Marketing on WhatsApp and we will send the right link.</p><p style="margin-top:16px"><a class="btn btn-main" href="https://wa.me/27716380714">Message Capella Digital Marketing</a></p></div></div>';
+  }
+}
+boot();
+</script>
+</body>
+</html>
