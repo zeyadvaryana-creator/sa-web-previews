@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Website Preview | Capella Digital Marketing</title>
+<title>Website Preview</title>
 <style>
 :root{
   --p:#1f2933; --a:#8a6a3b; --p-dark:#141a20; --on-p:#ffffff; --on-a:#111111;
@@ -417,6 +417,18 @@ function issueList(b, x){
   if(!out.some(o=>o[0]==="Speed"||o[0]==="Mobile"||o[0]==="Security"||o[0]==="Working site"||o[0]==="Website")) out.push(["Layout","A clear first screen","This preview puts the name, location and contact buttons on the first screen."]);
   return out.slice(0,3);
 }
+function isCellPhone(ph){
+  const d=String(ph||"").replace(/[^0-9]/g,"");
+  if(!d||d.length<9) return "";
+  if(/^27[678][0-9]{8}$/.test(d)) return d;
+  if(/^0[678][0-9]{8}$/.test(d)) return "27"+d.slice(1);
+  if(/^447[0-9]{9}$/.test(d)) return d;
+  if(/^614[0-9]{8}$/.test(d)) return d;
+  if(/^642[0-9]{7,9}$/.test(d)) return d;
+  if(/^3538[0-9]{8}$/.test(d)) return d;
+  if(/^9715[0-9]{8}$/.test(d)) return d;
+  return "";
+}
 function render(b, x, slug){
   x=x||{};
   const clean=t=>String(t==null?"":t).replace(/\s*&\s*/g," and ").replace(/(\w)\s*[-\u2013\u2014]\s*(\w)/g,"$1 $2");
@@ -427,12 +439,25 @@ function render(b, x, slug){
   if(x.p){root.setProperty("--p", x.p); root.setProperty("--p-dark", x.pd||x.p); root.setProperty("--on-p", x.onp||"#ffffff"); root.setProperty("--soft", x.soft||"#f4f5f6");}
   if(x.a){root.setProperty("--a", x.a); root.setProperty("--on-a", x.ona||"#111111");}
   fixContrast(layout);
-  document.title=b.n+" | Website Preview by Capella Digital Marketing";
+  const brandParam=(new URLSearchParams(location.search).get("brand")||"").trim().toLowerCase();
+  const isOnyx=(brandParam==="onyx");
+  const brandName=isOnyx?"Onyx Growth Partners":"Capella Digital Marketing";
+  const brandLoc=isOnyx?"":", Sandown, Sandton";
+  const brandEmail=isOnyx?"onxygrowthsa@gmail.com":"zeyadshustle@gmail.com";
+  const brandSig=isOnyx?"Zeyad, Onyx Growth Partners.":"Zeyad, Capella Digital Marketing, Sandown, Sandton.";
+  document.title=b.n+" | Website Preview by "+brandName;
   const label=plainCat(b.c, layout);
   const loc=[b.city,b.co].filter(Boolean).join(", ");
-  const msg="Hi Capella Digital Marketing, yes, please build this website for "+b.n+".";
+  const cellDigits=isCellPhone(b.ph);
+  const bizWa=cellDigits?("https://wa.me/"+cellDigits+"?text="+encodeURIComponent("Hi "+b.n+", I found you on your website and would like to enquire.")):"";
+  const hours=clean(x.hours||b.hours||"");
+  const mapUrl=x.mapUrl||(loc?("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((b.n+" "+loc).trim())):"");
+  const ratingVal=Number(x.rating||b.rating||0);
+  const reviewsVal=Number(x.reviews||b.reviews||0);
+  const ratingHtml=(ratingVal>0&&reviewsVal>0)?('<div class="place" style="margin-top:8px">Rated '+ratingVal.toFixed(1)+' out of 5 from '+reviewsVal+' Google reviews</div>'):'';
+  const msg="Hi "+brandName+", yes, please build this website for "+b.n+".";
   const wa="https://wa.me/27716380714?text="+encodeURIComponent(msg);
-  const mail="mailto:zeyadshustle@gmail.com?subject="+encodeURIComponent("Yes, build this for "+b.n)+"&body="+encodeURIComponent(msg);
+  const mail="mailto:"+brandEmail+"?subject="+encodeURIComponent("Yes, build this for "+b.n)+"&body="+encodeURIComponent(msg);
   const services=(x.svc&&x.svc.length)?x.svc.map(clean):[];
   const photo=x.photo||"";
   const before=x.before||"";
@@ -449,7 +474,7 @@ function render(b, x, slug){
   const heroLogo=(x.logo && !x.logoDark)?'<div class="hero-logo"><img src="'+esc(asset(x.logo))+'" alt="" onerror="this.parentElement.remove()"></div>':(x.logo?'<div class="hero-logo dark"><img src="'+esc(asset(x.logo))+'" alt="" onerror="this.parentElement.remove()"></div>':'');
   const deco='<div class="deco"><div class="v"></div><div class="blob"></div><div class="cols"></div><div class="o"></div><div class="stripe"></div></div>';
 
-  const hero='<section class="hero'+(photo?' has-photo':'')+'" id="top"'+(photo?' style="--heroimg:url(&quot;'+esc(asset(photo))+'&quot;)"':'')+'>'+deco+'<div class="wrap hero-in"><div class="hero-copy">'+heroLogo+'<div class="kicker">Website preview for '+esc(label.toLowerCase()).replace(/^./,m=>m)+'</div><h1>'+esc(b.n)+'</h1><p class="lead">A new website design prepared for '+esc(b.n)+(loc?" in "+esc(loc):"")+', made to look right on a phone and make it easy for customers to get in touch.</p><div class="cta-row">'+(b.ph?'<a class="btn btn-acc" href="tel:'+esc(b.ph)+'">Call '+esc(b.ph)+'</a>':'')+'<a class="btn btn-line" href="#demo">See the enquiry demo</a></div>'+(loc?'<div class="place">'+esc(loc)+'</div>':'')+'</div><div class="hero-media">'+media+'</div></div></section>';
+  const hero='<section class="hero'+(photo?' has-photo':'')+'" id="top"'+(photo?' style="--heroimg:url(&quot;'+esc(asset(photo))+'&quot;)"':'')+'>'+deco+'<div class="wrap hero-in"><div class="hero-copy">'+heroLogo+'<div class="kicker">Website preview for '+esc(label.toLowerCase()).replace(/^./,m=>m)+'</div><h1>'+esc(b.n)+'</h1><p class="lead">A new website design prepared for '+esc(b.n)+(loc?" in "+esc(loc):"")+', made to look right on a phone and make it easy for customers to get in touch.</p><div class="cta-row">'+(bizWa?'<a class="btn btn-acc" target="_blank" rel="noopener" href="'+bizWa+'">WhatsApp '+esc(b.n)+'</a>':'')+(b.ph?'<a class="btn '+(bizWa?'btn-line':'btn-acc')+'" href="tel:'+esc(b.ph)+'">Call '+esc(b.ph)+'</a>':'')+'<a class="btn btn-line" href="#demo">See the enquiry demo</a></div>'+(loc?'<div class="place">'+esc(loc)+'</div>':'')+ratingHtml+'</div><div class="hero-media">'+media+'</div></div></section>';
 
   let svcBody, svcIntro, svcNote="";
   if(services.length){
@@ -476,11 +501,13 @@ function render(b, x, slug){
   const demo='<section id="demo"><div class="wrap demo-wrap"><div class="demo-side rv"><div class="idx"><span class="num">03</span><span class="kicker">Enquiry demo</span></div><h2 style="font-size:clamp(30px,6vw,48px);margin:8px 0 12px">Try the enquiry demo</h2><span class="demo-tag">Demo only, nothing is sent</span><h3 style="margin-top:18px">A simple request from any phone</h3><p style="color:var(--muted)">Pick an option and a time, then tap send to see the confirmation a customer would get. This is a mock up for the preview.</p><ul><li>Works with one thumb on a phone</li><li>'+(services.length?"Uses the service names from your website":"Uses example options until the real services are added")+'</li><li>Sits next to the call button</li></ul></div><div class="phone rv"><div class="screen"><div class="screen-top"><small>Demo enquiry</small><b>'+esc(b.n)+'</b></div><div class="screen-body"><div class="fld"><small>'+(services.length?"Service":"Example options")+'</small><div class="chips" data-group="svc">'+chips+'</div></div><div class="fld"><small>When</small><div class="chips days" data-group="day">'+days+'</div></div><div class="fld"><small>Name</small><div class="fake">Your name</div></div><div class="fld"><small>Phone</small><div class="fake">Your phone number</div></div><button type="button" class="btn btn-acc demo-send">Send demo request</button><div class="demo-out" role="status"></div></div></div></div></div></section>';
 
   const facts=[];
-  if(loc) facts.push('<div class="fact"><div><small>Location</small><b>'+esc(loc)+'</b></div></div>');
+  if(loc) facts.push(mapUrl?'<a class="fact" target="_blank" rel="noopener" href="'+esc(mapUrl)+'"><div><small>Location</small><b>'+esc(loc)+'</b></div><span class="go">Open map</span></a>':'<div class="fact"><div><small>Location</small><b>'+esc(loc)+'</b></div></div>');
+  if(hours) facts.push('<div class="fact"><div><small>Opening hours</small><b>'+esc(hours)+'</b></div></div>');
+  if(bizWa) facts.push('<a class="fact" target="_blank" rel="noopener" href="'+bizWa+'"><div><small>WhatsApp</small><b>Message '+esc(b.n)+'</b></div><span class="go">Open WhatsApp</span></a>');
   if(b.ph) facts.push('<a class="fact" href="tel:'+esc(b.ph)+'"><div><small>Phone</small><b>'+esc(b.ph)+'</b></div><span class="go">Tap to call</span></a>');
   if(b.em) facts.push('<a class="fact" href="mailto:'+esc(b.em)+'"><div><small>Email</small><b>'+esc(b.em)+'</b></div><span class="go">Email</span></a>');
   if(!facts.length) facts.push('<div class="fact"><div><small>Contact</small><b>Contact details would go here</b></div></div>');
-  const contact='<section class="contact" id="contact"><div class="wrap"><div class="sec-head rv"><div class="idx"><span class="num">04</span><span class="kicker">Find and contact</span></div><h2>Location and contact</h2><p>Details from the business listing.</p></div><div class="c-grid rv"><div class="c-card"><div class="kicker">'+esc(label)+'</div><h3>'+esc(b.n)+'</h3><p>'+(loc?esc(loc):"Location not listed")+'</p>'+(b.ph?'<div class="cta-row"><a class="btn btn-acc" href="tel:'+esc(b.ph)+'">Call '+esc(b.ph)+'</a></div>':'')+'</div><div><div class="facts">'+facts.join("")+'</div>'+(socials.length?'<div class="soc">'+socials.join("")+'</div>':'')+'</div></div></div></section>';
+  const contact='<section class="contact" id="contact"><div class="wrap"><div class="sec-head rv"><div class="idx"><span class="num">04</span><span class="kicker">Find and contact</span></div><h2>Location and contact</h2><p>Details from the business listing.</p></div><div class="c-grid rv"><div class="c-card"><div class="kicker">'+esc(label)+'</div><h3>'+esc(b.n)+'</h3><p>'+(loc?esc(loc):"Location not listed")+'</p>'+((bizWa||b.ph)?'<div class="cta-row">'+(bizWa?'<a class="btn btn-acc" target="_blank" rel="noopener" href="'+bizWa+'">WhatsApp</a>':'')+(b.ph?'<a class="btn '+(bizWa?'btn-line':'btn-acc')+'" href="tel:'+esc(b.ph)+'">Call '+esc(b.ph)+'</a>':'')+'</div>':'')+'</div><div><div class="facts">'+facts.join("")+'</div>'+(socials.length?'<div class="soc">'+socials.join("")+'</div>':'')+'</div></div></div></section>';
 
   const mini='<div class="mini"><div class="m-top"><span>'+esc(b.n)+'</span><span>'+ini+'</span></div><div class="m-hero"><small>'+esc(label)+'</small><b>'+esc(b.n)+'</b>'+(b.ph?'<span class="m-btn">Call '+esc(b.ph)+'</span>':'<span class="m-btn">See the enquiry demo</span>')+'</div>'+(photo?'<div class="m-photo"><img src="'+esc(asset(photo))+'" alt="" loading="lazy"></div>':'<div class="m-row"><i></i><i></i><i></i></div>')+'</div>';
   const ba='<section class="ba" id="compare"><div class="wrap"><div class="sec-head rv"><div class="idx"><span class="num">05</span><span class="kicker">Before and after</span></div><h2>Your current site and this preview</h2><p>'+(before?"The first image is a phone screenshot of the current website. Next to it is the first screen of this preview.":"No screenshot of the current website is included here. The panel on the right is the first screen of this preview.")+'</p></div><div class="ba-grid rv">'+(before?'<figure class="shot"><div class="cap">Current website<span>Before</span></div><img src="'+esc(asset(before))+'" alt="Phone screenshot of the current '+esc(b.n)+' website" loading="lazy"></figure>':'<div class="nobefore"><b>No current screenshot</b>A screenshot of the current website is not included in this preview.</div>')+'<figure class="shot"><div class="cap">This preview<span>After</span></div>'+mini+'</figure></div></div></section>';
@@ -488,13 +515,13 @@ function render(b, x, slug){
   const fixes=issueList(b,x);
   const fix='<section id="fixes"><div class="wrap"><div class="sec-head rv"><div class="idx"><span class="num">06</span><span class="kicker">What we fix</span></div><h2>What this preview improves</h2><p>Based on the check of the current website and what this preview adds.</p></div><div class="fix-grid rv">'+fixes.map(f=>'<div class="fix"><div class="lbl">'+esc(f[0])+'</div><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p></div>').join("")+'</div></div></section>';
 
-  const yes='<section class="yes-sec" id="yes"><div class="wrap"><div class="yes rv"><div class="kicker">Capella Digital Marketing</div><h2>Yes, build this for me</h2><p>If you would like this preview built as your website, send a message and we will reply from Capella Digital Marketing.</p><div class="cta-row"><a class="btn btn-acc" target="_blank" rel="noopener" href="'+wa+'">Yes, build this for me</a><a class="btn btn-light" href="'+mail+'">Email instead</a></div><p class="small">Zeyad, Capella Digital Marketing, Sandown, Sandton.</p></div></div></section>';
+  const yes='<section class="yes-sec" id="yes"><div class="wrap"><div class="yes rv"><div class="kicker">'+esc(brandName)+'</div><h2>Yes, build this for me</h2><p>If you would like this preview built as your website, send a message and we will reply from '+esc(brandName)+'.</p><div class="cta-row"><a class="btn btn-acc" target="_blank" rel="noopener" href="'+wa+'">Yes, build this for me</a><a class="btn btn-light" href="'+mail+'">Email instead</a></div><p class="small">'+esc(brandSig)+'</p></div></div></section>';
 
   const html=''+
-  '<div class="note">Unofficial preview by <b>Capella Digital Marketing</b>, Sandown, Sandton. Not the official '+esc(b.n)+' website.</div>'+
-  '<header class="top"><div class="wrap top-in">'+logoHtml(b,x,label)+'<a class="btn btn-main top-cta" href="#yes">Yes, build this for me</a></div></header>'+
+  '<div class="note">Unofficial preview by <b>'+esc(brandName)+'</b>'+esc(brandLoc)+'. Not the official '+esc(b.n)+' website.</div>'+
+  '<header class="top"><div class="wrap top-in">'+logoHtml(b,x,label)+'<a class="btn btn-main top-cta" target="_blank" rel="noopener" href="'+wa+'">Yes, build this for me</a></div></header>'+
   hero+svc+how+demo+contact+ba+fix+yes+
-  '<footer><div class="wrap"><div><strong>'+esc(b.n)+'</strong>'+(loc?" in "+esc(loc):"")+'</div><div>'+esc(colourLine)+'</div><div>Unofficial preview made by Capella Digital Marketing, Sandown, Sandton.</div></div></footer>'+
+  '<footer><div class="wrap"><div><strong>'+esc(b.n)+'</strong>'+(loc?" in "+esc(loc):"")+'</div><div>'+esc(colourLine)+'</div><div>Unofficial preview made by '+esc(brandName)+esc(brandLoc)+'.</div></div></footer>'+
   '<div class="bar"><a class="btn btn-acc" target="_blank" rel="noopener" href="'+wa+'">Yes, build this for me</a><a class="btn mail" href="'+mail+'">Email</a></div>';
   document.getElementById("app").innerHTML=html;
 
@@ -557,12 +584,16 @@ async function boot(){
         if(ov.n) item.n=ov.n;
         if(ov.ph) item.ph=ov.ph;
         if(ov.svc) extra=Object.assign({}, extra, {svc:ov.svc});
+        if(ov.hours) extra=Object.assign({}, extra, {hours:ov.hours});
+        if(ov.mapUrl) extra=Object.assign({}, extra, {mapUrl:ov.mapUrl});
+        if(ov.rating) extra=Object.assign({}, extra, {rating:ov.rating});
+        if(ov.reviews) extra=Object.assign({}, extra, {reviews:ov.reviews});
       }
     }
     if(!item) throw new Error("unknown");
     render(item, extra, slug);
   }catch(e){
-    document.getElementById("app").innerHTML='<div class="loading"><div><h1>Preview link not found</h1><p>This preview link may have a typo. Message Capella Digital Marketing on WhatsApp and we will send the right link.</p><p style="margin-top:16px"><a class="btn btn-main" href="https://wa.me/27716380714">Message Capella Digital Marketing</a></p></div></div>';
+    document.getElementById("app").innerHTML='<div class="loading"><div><h1>Preview link not found</h1><p>This preview link may have a typo. Message '+((new URLSearchParams(location.search).get("brand")||"").toLowerCase()==="onyx"?"Onyx Growth Partners":"Capella Digital Marketing")+' on WhatsApp and we will send the right link.</p><p style="margin-top:16px"><a class="btn btn-main" href="https://wa.me/27716380714">Message Capella Digital Marketing</a></p></div></div>';
   }
 }
 boot();
