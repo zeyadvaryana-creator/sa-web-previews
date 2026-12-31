@@ -1087,6 +1087,328 @@
           "Bespoke"
         ]
       }
+    },
+    "hunt-and-gaunt-optometrists": {
+      "b": {
+        "n": "Hunt and Gaunt Optometrists",
+        "c": "Opticians",
+        "city": "Auckland",
+        "co": "New Zealand",
+        "ph": "+6498174380",
+        "em": "huntandgaunt@gmail.com",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#b3380f",
+        "a": "#c09854",
+        "pd": "#8f2c0c",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#faf3f0",
+        "realColour": 1
+      }
+    },
+    "daker-estate": {
+      "b": {
+        "n": "Daker Estate",
+        "c": "Luxury Real Estate",
+        "city": "Kensington and Chelsea",
+        "co": "United Kingdom",
+        "ph": "+442077231444",
+        "em": "info@daker.co.uk",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#b00b0b",
+        "a": "#ed8729",
+        "pd": "#8c0808",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#faf0f0",
+        "realColour": 1
+      }
+    },
+    "macleay-street-medical-practice": {
+      "b": {
+        "n": "Macleay Street Medical Practice",
+        "c": "Private Medical and Aesthetic Clinic",
+        "city": "Sydney Eastern Suburbs",
+        "co": "Australia",
+        "ph": "+61293585511",
+        "em": "reception@macleaystmedical.com.au",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#12538c",
+        "a": "#3366ff",
+        "pd": "#0e4270",
+        "onp": "#ffffff",
+        "ona": "#ffffff",
+        "soft": "#f0f4f8",
+        "realColour": 1
+      }
+    },
+    "richmond-bridge-mot-centre": {
+      "b": {
+        "n": "Richmond Bridge MOT Centre",
+        "c": "Luxury Auto and Detailing",
+        "city": "Richmond and Wimbledon",
+        "co": "United Kingdom",
+        "ph": "+442088910202",
+        "em": "enquiries@richmondbridgemot.co.uk",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#1d2e2b",
+        "a": "#c2934b",
+        "pd": "#172422",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#f1f2f2",
+        "realColour": 1
+      }
+    },
+    "fergus-flanagan-architects": {
+      "b": {
+        "n": "Fergus Flanagan Architects",
+        "c": "Architecture Studio",
+        "city": "Dublin",
+        "co": "Ireland",
+        "ph": "+35319065404",
+        "em": "infoffarch@gmail.com",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#006ba1",
+        "a": "#f1b144",
+        "pd": "#005580",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#eff6f9",
+        "realColour": 1
+      }
+    },
+    "bowlers-barber-shop": {
+      "b": {
+        "n": "Bowlers Barber Shop",
+        "c": "Luxury Hair Salon",
+        "city": "Dublin",
+        "co": "Ireland",
+        "ph": "+35314764928",
+        "em": "bowlersbarbers@gmail.com",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#5c2c3d",
+        "a": "#c99b7c",
+        "pd": "#492330",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#f5f2f3",
+        "realColour": 1
+      }
+    },
+    "portobello-bed-and-breakfast": {
+      "b": {
+        "n": "Portobello Bed and Breakfast",
+        "c": "Boutique Hotel and Hospitality",
+        "city": "Dublin",
+        "co": "Ireland",
+        "ph": "+35314543259",
+        "em": "ecoughlin77@yahoo.ie",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#1e2d40",
+        "a": "#b89558",
+        "pd": "#182433",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#f1f2f3",
+        "realColour": 1
+      }
+    },
+    "elgin-villa": {
+      "b": {
+        "n": "Elgin Villa",
+        "c": "Boutique Hotel and Hospitality",
+        "city": "Bath",
+        "co": "United Kingdom",
+        "ph": "+441225424557",
+        "em": "elginvilla@hotmail.co.uk",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#4d4420",
+        "a": "#990000",
+        "pd": "#3d3619",
+        "onp": "#ffffff",
+        "ona": "#ffffff",
+        "soft": "#f4f3f1",
+        "realColour": 1
+      }
+    },
+    "collard-maxwell-architects-cm-a": {
+      "b": {
+        "n": "Collard Maxwell Architects",
+        "c": "Architecture Studio",
+        "city": "Sydney",
+        "co": "Australia",
+        "ph": "+61299550637",
+        "em": "admin@collard.com.au",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#112244",
+        "a": "#c09854",
+        "pd": "#0d1b36",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#f0f1f3",
+        "realColour": 1
+      }
+    },
+    "paul-ryan": {
+      "b": {
+        "n": "Paul Ryan",
+        "c": "Wealth and Accounting",
+        "city": "Dublin",
+        "co": "Ireland",
+        "ph": "+35314546730",
+        "em": "info@paulryan.ie",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#cc3366",
+        "a": "#3b6ba6",
+        "pd": "#a32851",
+        "onp": "#ffffff",
+        "ona": "#ffffff",
+        "soft": "#fbf2f5",
+        "realColour": 1
+      }
+    },
+    "performance-rx": {
+      "b": {
+        "n": "Performance RX",
+        "c": "Private Fitness and Pilates",
+        "city": "Hampstead",
+        "co": "United Kingdom",
+        "ph": "+442076253420",
+        "em": "info@performancerx.co.uk",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#2c2a40",
+        "a": "#c49358",
+        "pd": "#232133",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#f2f2f3",
+        "realColour": 1
+      }
+    },
+    "nw-smiles": {
+      "b": {
+        "n": "NW Smiles",
+        "c": "Cosmetic Dentistry",
+        "city": "Marylebone",
+        "co": "United Kingdom",
+        "ph": "+442077243003",
+        "em": "enquiries@nwsmiles.co.uk",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#2ea3f2",
+        "a": "#467b9b",
+        "pd": "#2482c1",
+        "onp": "#ffffff",
+        "ona": "#ffffff",
+        "soft": "#f2f9fe",
+        "realColour": 1
+      }
+    },
+    "fortune-green-dental": {
+      "b": {
+        "n": "Fortune Green Dental",
+        "c": "Cosmetic Dentistry",
+        "city": "Hampstead",
+        "co": "United Kingdom",
+        "ph": "+442074359258",
+        "em": "info@fortunegreendental.co.uk",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#006daa",
+        "a": "#2145e6",
+        "pd": "#005788",
+        "onp": "#ffffff",
+        "ona": "#ffffff",
+        "soft": "#eff6f9",
+        "realColour": 1
+      }
+    },
+    "brian-crowe-co-solicitors": {
+      "b": {
+        "n": "Brian Crowe and Co. Solicitors",
+        "c": "Law Firm",
+        "city": "Dublin",
+        "co": "Ireland",
+        "ph": "+35314911380",
+        "em": "info@bcrowe.ie",
+        "ig": "",
+        "fb": "",
+        "li": "",
+        "si": "ok"
+      },
+      "x": {
+        "p": "#232938",
+        "a": "#b38a4c",
+        "pd": "#1c202c",
+        "onp": "#ffffff",
+        "ona": "#111111",
+        "soft": "#f1f2f3",
+        "realColour": 1
+      }
     }
   },
   "overrides": {
